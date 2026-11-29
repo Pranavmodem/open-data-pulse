@@ -1,0 +1,174 @@
+{
+  "run_date": "2026-11-29",
+  "finished_at": "2026-11-29T21:21:02+00:00",
+  "results": [
+    {
+      "source": "arxiv_agent_papers",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.43,
+      "highlight": "30 new papers. Newest: [Attack Policy Selection can Mislead Monitor Evaluators](<https://arxiv.org/abs/2611.34934v1>)",
+      "error": null
+    },
+    {
+      "source": "hf_daily_papers",
+      "status": "ok",
+      "rows": 50,
+      "seconds": 0.2,
+      "highlight": "Top: [Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability](<https://huggingface.co/papers/2611.34051>) (140 upvotes)",
+      "error": null
+    },
+    {
+      "source": "hf_trending_models",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.13,
+      "highlight": "#1: [thinkingmachines/Inkling-2-Mini](<https://huggingface.co/thinkingmachines/Inkling-2-Mini>) (image-text-to-text, 6.7K likes)",
+      "error": null
+    },
+    {
+      "source": "hf_trending_datasets",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.15,
+      "highlight": "#1: [Vyber07/cyber-security](<https://huggingface.co/datasets/Vyber07/cyber-security>) (122.3K downloads)",
+      "error": null
+    },
+    {
+      "source": "llm_catalog",
+      "status": "ok",
+      "rows": 475,
+      "seconds": 0.11,
+      "highlight": "475 models. Newest: inclusionAI: LingSante 3.1 Air VL (131.1K context, $0.06 in / $0.18 out per 1M tokens)",
+      "error": null
+    },
+    {
+      "source": "github_agent_repos",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 4.45,
+      "highlight": "Top new repo: [nexu-io/opengame](<https://github.com/nexu-io/opengame>) (3.5K stars in under a week)",
+      "error": null
+    },
+    {
+      "source": "ai_framework_releases",
+      "status": "ok",
+      "rows": 13,
+      "seconds": 3.25,
+      "highlight": "Latest: [Pydantic AI v2.77.0](<https://github.com/pydantic/pydantic-ai/releases/tag/v2.77.0>) (2d ago)",
+      "error": null
+    },
+    {
+      "source": "ai_sdk_downloads",
+      "status": "ok",
+      "rows": 11,
+      "seconds": 3.46,
+      "highlight": "Most downloaded: `@modelcontextprotocol/sdk` 7.7M, `@anthropic-ai/sdk` 7.0M, `openai` 5.7M",
+      "error": null
+    },
+    {
+      "source": "data_tool_releases",
+      "status": "ok",
+      "rows": 13,
+      "seconds": 5.53,
+      "highlight": "Latest: [ClickHouse v26.9.42.15-stable](<https://github.com/ClickHouse/ClickHouse/releases/tag/v26.9.42.15-stable>) (today)",
+      "error": null
+    },
+    {
+      "source": "pypi_downloads",
+      "status": "ok",
+      "rows": 16,
+      "seconds": 19.11,
+      "highlight": "Yesterday: `pandas` 19.6M, `pyarrow` 9.5M, `openai` 9.4M, `mcp` 9.2M",
+      "error": null
+    },
+    {
+      "source": "docker_pulls",
+      "status": "ok",
+      "rows": 11,
+      "seconds": 1.22,
+      "highlight": "Most pulled since the last run: `library/postgres` (+17.2M)",
+      "error": null
+    },
+    {
+      "source": "devto_data_engineering",
+      "status": "ok",
+      "rows": 20,
+      "seconds": 0.14,
+      "highlight": "Top: [Engineering a UK Council Tax Analytics Engine: Normalizing 363 Authorities & 1991 HPI Deflators](<https://dev.to/dp_phong_edb7dfb4e72a9ed4/engineering-a-uk-council-tax-analytics-engine-normalizing-363-authorities-1991-hpi-deflators-5b50>) (1 reactions)",
+      "error": null
+    },
+    {
+      "source": "hackernews_front_page",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.29,
+      "highlight": "Top: [Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token](<https://news.ycombinator.com/item?id=50686688>) (545 points)",
+      "error": null
+    },
+    {
+      "source": "cloud_status",
+      "status": "ok",
+      "rows": 8,
+      "seconds": 2.07,
+      "highlight": "Degraded: [Cloudflare: Partially Degraded Service](<https://www.cloudflarestatus.com>); [Anthropic: Partially Degraded Service](<https://status.anthropic.com>)",
+      "error": null
+    },
+    {
+      "source": "cisa_kev",
+      "status": "ok",
+      "rows": 20,
+      "seconds": 0.41,
+      "highlight": "18 added in the week to 2026-11-27. Newest: [CVE-2026-136716](<https://nvd.nist.gov/vuln/detail/CVE-2026-136716>) (Drupal Core)",
+      "error": null
+    },
+    {
+      "source": "wikipedia_top_pages",
+      "status": "ok",
+      "rows": 25,
+      "seconds": 0.13,
+      "highlight": "Most read: [Bronson Reed](<https://en.wikipedia.org/wiki/Bronson_Reed>) (705.4K), [Archaic smile](<https://en.wikipedia.org/wiki/Archaic_smile>) (262.7K), [Ramayana: Part 1](<https://en.wikipedia.org/wiki/Ramayana%3A_Part_1>) (248.7K)",
+      "error": null
+    },
+    {
+      "source": "cloud_region_weather",
+      "status": "ok",
+      "rows": 10,
+      "seconds": 0.55,
+      "highlight": "Dallas 19°C / 6°C, overcast. Hottest: Mumbai (ap-south-1) 34°C. Coldest: Frankfurt (eu-central-1) -0°C",
+      "error": null
+    },
+    {
+      "source": "air_quality",
+      "status": "ok",
+      "rows": 10,
+      "seconds": 0.52,
+      "highlight": "Worst air: Mumbai (AQI 117). Cleanest: Boardman, OR (AQI 27)",
+      "error": null
+    },
+    {
+      "source": "earthquakes",
+      "status": "ok",
+      "rows": 51,
+      "seconds": 0.07,
+      "highlight": "51 quakes of M2.5+ in 24h. Largest: [M5.4 170 km NW of Tobelo, Indonesia](<https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue8i>)",
+      "error": null
+    },
+    {
+      "source": "natural_events",
+      "status": "ok",
+      "rows": 4,
+      "seconds": 0.27,
+      "highlight": "4 open events: 4 sea and lake ice",
+      "error": null
+    },
+    {
+      "source": "fx_rates",
+      "status": "ok",
+      "rows": 29,
+      "seconds": 0.19,
+      "highlight": "1 USD = 0.9127 EUR, 0.7621 GBP, 93 INR, 159.5 JPY, 19.51 MXN (ECB, 2026-11-27)",
+      "error": null
+    }
+  ]
+}
