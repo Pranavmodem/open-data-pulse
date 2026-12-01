@@ -1,0 +1,174 @@
+{
+  "run_date": "2026-12-01",
+  "finished_at": "2026-12-01T03:56:44+00:00",
+  "results": [
+    {
+      "source": "arxiv_agent_papers",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.5,
+      "highlight": "30 new papers. Newest: [STRING: A Schema-Thinking Robot Agent That Learns from Embodied Experience in a Multiphysics World](<https://arxiv.org/abs/2611.39251v1>)",
+      "error": null
+    },
+    {
+      "source": "hf_daily_papers",
+      "status": "ok",
+      "rows": 50,
+      "seconds": 0.15,
+      "highlight": "Top: [REE: A Scientific Research Entrance Exam for AI Agents](<https://huggingface.co/papers/2611.34646>) (35 upvotes)",
+      "error": null
+    },
+    {
+      "source": "hf_trending_models",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.13,
+      "highlight": "#1: [thinkingmachines/Inkling-2-Mini](<https://huggingface.co/thinkingmachines/Inkling-2-Mini>) (image-text-to-text, 7.0K likes)",
+      "error": null
+    },
+    {
+      "source": "hf_trending_datasets",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.13,
+      "highlight": "#1: [Vyber07/cyber-security](<https://huggingface.co/datasets/Vyber07/cyber-security>) (127.1K downloads)",
+      "error": null
+    },
+    {
+      "source": "llm_catalog",
+      "status": "ok",
+      "rows": 472,
+      "seconds": 0.13,
+      "highlight": "472 models, 6 new since the last run: Google: Gemini Hydrogen Latest, Google: Gemini Carbon Latest, Google: Gemini Neon Latest and 3 more",
+      "error": null
+    },
+    {
+      "source": "github_agent_repos",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 5.7,
+      "highlight": "Top new repo: [nexu-io/opengame](<https://github.com/nexu-io/opengame>) (4.2K stars in under a week)",
+      "error": null
+    },
+    {
+      "source": "ai_framework_releases",
+      "status": "ok",
+      "rows": 13,
+      "seconds": 4.16,
+      "highlight": "Latest: [CrewAI 1.15.47](<https://github.com/crewAIInc/crewAI/releases/tag/1.15.47>) (1d ago)",
+      "error": null
+    },
+    {
+      "source": "ai_sdk_downloads",
+      "status": "ok",
+      "rows": 11,
+      "seconds": 1.56,
+      "highlight": "Most downloaded: `@modelcontextprotocol/sdk` 7.8M, `@anthropic-ai/sdk` 7.0M, `openai` 5.7M",
+      "error": null
+    },
+    {
+      "source": "data_tool_releases",
+      "status": "ok",
+      "rows": 13,
+      "seconds": 6.85,
+      "highlight": "Latest: [ClickHouse v26.3.76.2-lts](<https://github.com/ClickHouse/ClickHouse/releases/tag/v26.3.76.2-lts>) (1d ago)",
+      "error": null
+    },
+    {
+      "source": "pypi_downloads",
+      "status": "ok",
+      "rows": 16,
+      "seconds": 19.79,
+      "highlight": "Yesterday: `pandas` 27.2M, `openai` 14.5M, `mcp` 14.4M, `pyarrow` 14.2M",
+      "error": null
+    },
+    {
+      "source": "docker_pulls",
+      "status": "ok",
+      "rows": 11,
+      "seconds": 1.6,
+      "highlight": "Most pulled since the last run: `library/postgres` (+35.2M)",
+      "error": null
+    },
+    {
+      "source": "devto_data_engineering",
+      "status": "ok",
+      "rows": 20,
+      "seconds": 0.26,
+      "highlight": "Top: [Novidades re:Invent para Quick, Kiro e Dados: Day 1](<https://dev.to/dati-labs/novidades-reinvent-para-quick-kiro-e-dados-day-1-3j8c>) (2 reactions)",
+      "error": null
+    },
+    {
+      "source": "hackernews_front_page",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.26,
+      "highlight": "Top: [Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs](<https://news.ycombinator.com/item?id=50698903>) (831 points)",
+      "error": null
+    },
+    {
+      "source": "cloud_status",
+      "status": "ok",
+      "rows": 8,
+      "seconds": 2.19,
+      "highlight": "Degraded: [Cloudflare: Partially Degraded Service](<https://www.cloudflarestatus.com>)",
+      "error": null
+    },
+    {
+      "source": "cisa_kev",
+      "status": "ok",
+      "rows": 20,
+      "seconds": 0.33,
+      "highlight": "18 added in the week to 2026-11-30. Newest: [CVE-2026-61500](<https://nvd.nist.gov/vuln/detail/CVE-2026-61500>) (Rejetto HTTP File Server (HFS))",
+      "error": null
+    },
+    {
+      "source": "wikipedia_top_pages",
+      "status": "ok",
+      "rows": 25,
+      "seconds": 0.23,
+      "highlight": "Most read: [Mike Love](<https://en.wikipedia.org/wiki/Mike_Love>) (428.2K), [Survivor Series: WarGames (2026)](<https://en.wikipedia.org/wiki/Survivor_Series%3A_WarGames_%282026%29>) (385.0K), [2026 Spanish general election](<https://en.wikipedia.org/wiki/2026_Spanish_general_election>) (275.0K)",
+      "error": null
+    },
+    {
+      "source": "cloud_region_weather",
+      "status": "ok",
+      "rows": 10,
+      "seconds": 0.17,
+      "highlight": "Dallas 16°C / 1°C, mostly clear. Hottest: Mumbai (ap-south-1) 33°C. Coldest: Dallas (DFW) 1°C",
+      "error": null
+    },
+    {
+      "source": "air_quality",
+      "status": "ok",
+      "rows": 10,
+      "seconds": 0.6,
+      "highlight": "Worst air: Mumbai (AQI 183). Cleanest: Boardman, OR (AQI 21)",
+      "error": null
+    },
+    {
+      "source": "earthquakes",
+      "status": "ok",
+      "rows": 139,
+      "seconds": 0.06,
+      "highlight": "139 quakes of M2.5+ in 24h. Largest: [M6.8 4 km ESE of Nueva Palestina, Mexico](<https://earthquake.usgs.gov/earthquakes/eventpage/us6000uei4>)",
+      "error": null
+    },
+    {
+      "source": "natural_events",
+      "status": "ok",
+      "rows": 7,
+      "seconds": 0.6,
+      "highlight": "7 open events: 4 sea and lake ice, 3 wildfires",
+      "error": null
+    },
+    {
+      "source": "fx_rates",
+      "status": "ok",
+      "rows": 29,
+      "seconds": 0.63,
+      "highlight": "1 USD = 0.9179 EUR, 0.7664 GBP, 92.31 INR, 159.6 JPY, 19.7 MXN (ECB, 2026-11-30)",
+      "error": null
+    }
+  ]
+}
