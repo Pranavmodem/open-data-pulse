@@ -1,0 +1,174 @@
+{
+  "run_date": "2026-12-02",
+  "finished_at": "2026-12-02T11:51:20+00:00",
+  "results": [
+    {
+      "source": "arxiv_agent_papers",
+      "status": "failed",
+      "rows": 0,
+      "seconds": 0.34,
+      "highlight": "",
+      "error": "HTTPError: HTTP Error 403: Forbidden"
+    },
+    {
+      "source": "hf_daily_papers",
+      "status": "ok",
+      "rows": 50,
+      "seconds": 0.16,
+      "highlight": "Top: [Freehand: The Bitter Lesson Comes to Agent Harnesses](<https://huggingface.co/papers/2612.02442>) (123 upvotes)",
+      "error": null
+    },
+    {
+      "source": "hf_trending_models",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.09,
+      "highlight": "#1: [Amazon-FMR/Ergo](<https://huggingface.co/Amazon-FMR/Ergo>) (text-generation, 1.1K likes)",
+      "error": null
+    },
+    {
+      "source": "hf_trending_datasets",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.1,
+      "highlight": "#1: [Vyber07/cyber-security](<https://huggingface.co/datasets/Vyber07/cyber-security>) (136.4K downloads)",
+      "error": null
+    },
+    {
+      "source": "llm_catalog",
+      "status": "ok",
+      "rows": 465,
+      "seconds": 0.12,
+      "highlight": "465 models, 3 new since the last run: Z.ai: GLM 5.4, Amazon Ergo, ScaleDown: Toolcall (free)",
+      "error": null
+    },
+    {
+      "source": "github_agent_repos",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 6.39,
+      "highlight": "Top new repo: [nexu-io/opengame](<https://github.com/nexu-io/opengame>) (4.8K stars in under a week)",
+      "error": null
+    },
+    {
+      "source": "ai_framework_releases",
+      "status": "ok",
+      "rows": 13,
+      "seconds": 3.0,
+      "highlight": "Latest: [LangGraph 1.2.25](<https://github.com/langchain-ai/langgraph/releases/tag/1.2.25>) (1d ago)",
+      "error": null
+    },
+    {
+      "source": "ai_sdk_downloads",
+      "status": "ok",
+      "rows": 11,
+      "seconds": 2.22,
+      "highlight": "Most downloaded: `@modelcontextprotocol/sdk` 17.3M, `@anthropic-ai/sdk` 14.0M, `openai` 10.3M",
+      "error": null
+    },
+    {
+      "source": "data_tool_releases",
+      "status": "ok",
+      "rows": 13,
+      "seconds": 5.18,
+      "highlight": "Latest: [dbt Core v1.12.8](<https://github.com/dbt-labs/dbt/releases/tag/v1.12.8>) (today)",
+      "error": null
+    },
+    {
+      "source": "pypi_downloads",
+      "status": "ok",
+      "rows": 16,
+      "seconds": 18.77,
+      "highlight": "Yesterday: `pandas` 27.7M, `openai` 16.1M, `pyarrow` 14.8M, `mcp` 14.8M",
+      "error": null
+    },
+    {
+      "source": "docker_pulls",
+      "status": "ok",
+      "rows": 11,
+      "seconds": 1.14,
+      "highlight": "Most pulled since the last run: `library/postgres` (+42.8M)",
+      "error": null
+    },
+    {
+      "source": "devto_data_engineering",
+      "status": "ok",
+      "rows": 20,
+      "seconds": 0.2,
+      "highlight": "Top: [Probabilistic Where It Adds Insight, Deterministic Where It Counts](<https://dev.to/revos/probabilistic-where-it-adds-insight-deterministic-where-it-counts-3bhk>) (1 reactions)",
+      "error": null
+    },
+    {
+      "source": "hackernews_front_page",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.33,
+      "highlight": "Top: [Warren Buffett has died](<https://news.ycombinator.com/item?id=50722317>) (1905 points)",
+      "error": null
+    },
+    {
+      "source": "cloud_status",
+      "status": "ok",
+      "rows": 8,
+      "seconds": 1.68,
+      "highlight": "Degraded: [Cloudflare: Partially Degraded Service](<https://www.cloudflarestatus.com>)",
+      "error": null
+    },
+    {
+      "source": "cisa_kev",
+      "status": "ok",
+      "rows": 20,
+      "seconds": 0.34,
+      "highlight": "18 added in the week to 2026-11-30. Newest: [CVE-2026-61500](<https://nvd.nist.gov/vuln/detail/CVE-2026-61500>) (Rejetto HTTP File Server (HFS))",
+      "error": null
+    },
+    {
+      "source": "wikipedia_top_pages",
+      "status": "ok",
+      "rows": 25,
+      "seconds": 0.11,
+      "highlight": "Most read: [Michael Caine](<https://en.wikipedia.org/wiki/Michael_Caine>) (2.1M), [Michael Caine filmography](<https://en.wikipedia.org/wiki/Michael_Caine_filmography>) (501.5K), [Haloti Ngata](<https://en.wikipedia.org/wiki/Haloti_Ngata>) (454.7K)",
+      "error": null
+    },
+    {
+      "source": "cloud_region_weather",
+      "status": "ok",
+      "rows": 10,
+      "seconds": 0.12,
+      "highlight": "Dallas 21°C / 13°C, overcast. Hottest: Mumbai (ap-south-1) 33°C. Coldest: Ashburn, VA (us-east-1) -3°C",
+      "error": null
+    },
+    {
+      "source": "air_quality",
+      "status": "ok",
+      "rows": 10,
+      "seconds": 0.52,
+      "highlight": "Worst air: Mumbai (AQI 163). Cleanest: Dublin (AQI 21)",
+      "error": null
+    },
+    {
+      "source": "earthquakes",
+      "status": "ok",
+      "rows": 48,
+      "seconds": 0.11,
+      "highlight": "48 quakes of M2.5+ in 24h. Largest: [M5.3 71 km N of Isangel, Vanuatu](<https://earthquake.usgs.gov/earthquakes/eventpage/us6000uezw>)",
+      "error": null
+    },
+    {
+      "source": "natural_events",
+      "status": "failed",
+      "rows": 0,
+      "seconds": 21.77,
+      "highlight": "",
+      "error": "HTTPError: HTTP Error 500: Internal Server Error"
+    },
+    {
+      "source": "fx_rates",
+      "status": "ok",
+      "rows": 29,
+      "seconds": 0.16,
+      "highlight": "1 USD = 0.9168 EUR, 0.766 GBP, 92.5 INR, 159.9 JPY, 19.58 MXN (ECB, 2026-12-01)",
+      "error": null
+    }
+  ]
+}
