@@ -1,0 +1,174 @@
+{
+  "run_date": "2026-12-05",
+  "finished_at": "2026-12-05T21:19:47+00:00",
+  "results": [
+    {
+      "source": "arxiv_agent_papers",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.47,
+      "highlight": "30 new papers. Newest: [Agentic Geometric Perception](<https://arxiv.org/abs/2612.06322v1>)",
+      "error": null
+    },
+    {
+      "source": "hf_daily_papers",
+      "status": "ok",
+      "rows": 50,
+      "seconds": 0.16,
+      "highlight": "Top: [Agentic Geometric Perception](<https://huggingface.co/papers/2612.06322>) (77 upvotes)",
+      "error": null
+    },
+    {
+      "source": "hf_trending_models",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.13,
+      "highlight": "#1: [Qwen/Qwen4-35B-A3B](<https://huggingface.co/Qwen/Qwen4-35B-A3B>) (image-text-to-text, 5.1K likes)",
+      "error": null
+    },
+    {
+      "source": "hf_trending_datasets",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.13,
+      "highlight": "#1: [Vyber07/cyber-security](<https://huggingface.co/datasets/Vyber07/cyber-security>) (143.2K downloads)",
+      "error": null
+    },
+    {
+      "source": "llm_catalog",
+      "status": "ok",
+      "rows": 464,
+      "seconds": 0.13,
+      "highlight": "464 models, 1 new since the last run: Tinsel Alpha",
+      "error": null
+    },
+    {
+      "source": "github_agent_repos",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 4.65,
+      "highlight": "Top new repo: [wrong-nebula/forma](<https://github.com/wrong-nebula/forma>) (9.5K stars in under a week)",
+      "error": null
+    },
+    {
+      "source": "ai_framework_releases",
+      "status": "ok",
+      "rows": 13,
+      "seconds": 4.05,
+      "highlight": "Latest: [LangChain langchain-core==1.9.1](<https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.1>) (1d ago)",
+      "error": null
+    },
+    {
+      "source": "ai_sdk_downloads",
+      "status": "ok",
+      "rows": 11,
+      "seconds": 1.85,
+      "highlight": "Most downloaded: `@modelcontextprotocol/sdk` 15.5M, `@anthropic-ai/sdk` 12.5M, `openai` 10.6M",
+      "error": null
+    },
+    {
+      "source": "data_tool_releases",
+      "status": "ok",
+      "rows": 13,
+      "seconds": 6.49,
+      "highlight": "Latest: [ClickHouse v26.9.47.10-stable](<https://github.com/ClickHouse/ClickHouse/releases/tag/v26.9.47.10-stable>) (today)",
+      "error": null
+    },
+    {
+      "source": "pypi_downloads",
+      "status": "ok",
+      "rows": 16,
+      "seconds": 21.06,
+      "highlight": "Yesterday: `pandas` 28.3M, `openai` 15.9M, `mcp` 15.1M, `pyarrow` 15.1M",
+      "error": null
+    },
+    {
+      "source": "docker_pulls",
+      "status": "ok",
+      "rows": 11,
+      "seconds": 1.16,
+      "highlight": "Most pulled since the last run: `library/postgres` (+20.5M)",
+      "error": null
+    },
+    {
+      "source": "devto_data_engineering",
+      "status": "ok",
+      "rows": 16,
+      "seconds": 0.18,
+      "highlight": "Top: [8, 32 or 64 GiB? We let an AI agent find out what big sandboxes are really for](<https://dev.to/thomasmetz/8-32-or-64-gib-we-let-an-ai-agent-find-out-what-big-sandboxes-are-really-for-3c6f>) (0 reactions)",
+      "error": null
+    },
+    {
+      "source": "hackernews_front_page",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.31,
+      "highlight": "Top: [Your Attention Costs $100k](<https://news.ycombinator.com/item?id=50772169>) (935 points)",
+      "error": null
+    },
+    {
+      "source": "cloud_status",
+      "status": "ok",
+      "rows": 8,
+      "seconds": 1.8,
+      "highlight": "Degraded: [Cloudflare: Partially Degraded Service](<https://www.cloudflarestatus.com>)",
+      "error": null
+    },
+    {
+      "source": "cisa_kev",
+      "status": "ok",
+      "rows": 20,
+      "seconds": 0.44,
+      "highlight": "6 added in the week to 2026-12-04. Newest: [CVE-2026-80326](<https://nvd.nist.gov/vuln/detail/CVE-2026-80326>) (Ping Identity PingIDM)",
+      "error": null
+    },
+    {
+      "source": "wikipedia_top_pages",
+      "status": "ok",
+      "rows": 25,
+      "seconds": 0.11,
+      "highlight": "Most read: [Warren Buffett](<https://en.wikipedia.org/wiki/Warren_Buffett>) (209.0K), [Michael Caine](<https://en.wikipedia.org/wiki/Michael_Caine>) (208.0K), [Jensen Huang](<https://en.wikipedia.org/wiki/Jensen_Huang>) (175.8K)",
+      "error": null
+    },
+    {
+      "source": "cloud_region_weather",
+      "status": "ok",
+      "rows": 10,
+      "seconds": 0.14,
+      "highlight": "Dallas 28°C / 17°C, overcast. Hottest: Mumbai (ap-south-1) 33°C. Coldest: Frankfurt (eu-central-1) -1°C",
+      "error": null
+    },
+    {
+      "source": "air_quality",
+      "status": "ok",
+      "rows": 10,
+      "seconds": 0.46,
+      "highlight": "Worst air: Tokyo (AQI 155). Cleanest: Dublin (AQI 21)",
+      "error": null
+    },
+    {
+      "source": "earthquakes",
+      "status": "ok",
+      "rows": 51,
+      "seconds": 0.11,
+      "highlight": "51 quakes of M2.5+ in 24h. Largest: [M6.4 Fiji region](<https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufsm>)",
+      "error": null
+    },
+    {
+      "source": "natural_events",
+      "status": "ok",
+      "rows": 12,
+      "seconds": 0.34,
+      "highlight": "12 open events: 7 sea and lake ice, 3 wildfires, 2 severe storms",
+      "error": null
+    },
+    {
+      "source": "fx_rates",
+      "status": "ok",
+      "rows": 29,
+      "seconds": 0.15,
+      "highlight": "1 USD = 0.9258 EUR, 0.7723 GBP, 92.98 INR, 161.1 JPY, 19.8 MXN (ECB, 2026-12-04)",
+      "error": null
+    }
+  ]
+}
