@@ -1,0 +1,10 @@
+{"city": "Dallas", "conditions": "rain", "date": "2026-12-06", "precipitation_mm": 10.1, "region": "DFW", "temp_max_c": 23.7, "temp_min_c": 9.8, "wind_max_kmh": 30.7}
+{"city": "Ashburn, VA", "conditions": "drizzle", "date": "2026-12-06", "precipitation_mm": 4.4, "region": "us-east-1", "temp_max_c": 13.4, "temp_min_c": 10.4, "wind_max_kmh": 15.6}
+{"city": "Columbus, OH", "conditions": "rain", "date": "2026-12-06", "precipitation_mm": 25.9, "region": "us-east-2", "temp_max_c": 15.1, "temp_min_c": 10.6, "wind_max_kmh": 22.9}
+{"city": "Boardman, OR", "conditions": "overcast", "date": "2026-12-06", "precipitation_mm": 0.0, "region": "us-west-2", "temp_max_c": 5.6, "temp_min_c": 3.1, "wind_max_kmh": 8.9}
+{"city": "São Paulo", "conditions": "thunderstorms", "date": "2026-12-06", "precipitation_mm": 28.0, "region": "sa-east-1", "temp_max_c": 22.7, "temp_min_c": 15.7, "wind_max_kmh": 13.2}
+{"city": "Dublin", "conditions": "overcast", "date": "2026-12-06", "precipitation_mm": 0.0, "region": "eu-west-1", "temp_max_c": 11.1, "temp_min_c": 7.0, "wind_max_kmh": 7.9}
+{"city": "Frankfurt", "conditions": "fog", "date": "2026-12-06", "precipitation_mm": 0.0, "region": "eu-central-1", "temp_max_c": -0.0, "temp_min_c": -1.9, "wind_max_kmh": 7.4}
+{"city": "Mumbai", "conditions": "clear", "date": "2026-12-07", "precipitation_mm": 0.0, "region": "ap-south-1", "temp_max_c": 33.3, "temp_min_c": 23.6, "wind_max_kmh": 12.1}
+{"city": "Singapore", "conditions": "drizzle", "date": "2026-12-07", "precipitation_mm": 5.0, "region": "ap-southeast-1", "temp_max_c": 33.1, "temp_min_c": 24.3, "wind_max_kmh": 7.9}
+{"city": "Tokyo", "conditions": "rain", "date": "2026-12-07", "precipitation_mm": 4.3, "region": "ap-northeast-1", "temp_max_c": 12.4, "temp_min_c": 11.3, "wind_max_kmh": 5.5}

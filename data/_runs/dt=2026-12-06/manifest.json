@@ -1,0 +1,174 @@
+{
+  "run_date": "2026-12-06",
+  "finished_at": "2026-12-06T21:20:43+00:00",
+  "results": [
+    {
+      "source": "arxiv_agent_papers",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.42,
+      "highlight": "30 new papers. Newest: [Agentic Geometric Perception](<https://arxiv.org/abs/2612.06322v1>)",
+      "error": null
+    },
+    {
+      "source": "hf_daily_papers",
+      "status": "ok",
+      "rows": 50,
+      "seconds": 0.24,
+      "highlight": "Top: [Agentic Geometric Perception](<https://huggingface.co/papers/2612.06322>) (80 upvotes)",
+      "error": null
+    },
+    {
+      "source": "hf_trending_models",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.16,
+      "highlight": "#1: [Qwen/Qwen4-35B-A3B](<https://huggingface.co/Qwen/Qwen4-35B-A3B>) (image-text-to-text, 5.8K likes)",
+      "error": null
+    },
+    {
+      "source": "hf_trending_datasets",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.16,
+      "highlight": "#1: [Vyber07/cyber-security](<https://huggingface.co/datasets/Vyber07/cyber-security>) (144.3K downloads)",
+      "error": null
+    },
+    {
+      "source": "llm_catalog",
+      "status": "ok",
+      "rows": 464,
+      "seconds": 0.14,
+      "highlight": "464 models. Newest: Tinsel Alpha (1.0M context, $0 in / $0 out per 1M tokens)",
+      "error": null
+    },
+    {
+      "source": "github_agent_repos",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 5.98,
+      "highlight": "Top new repo: [wrong-nebula/forma](<https://github.com/wrong-nebula/forma>) (11.1K stars in under a week)",
+      "error": null
+    },
+    {
+      "source": "ai_framework_releases",
+      "status": "ok",
+      "rows": 13,
+      "seconds": 5.5,
+      "highlight": "Latest: [LangChain langchain-core==1.9.1](<https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.1>) (2d ago)",
+      "error": null
+    },
+    {
+      "source": "ai_sdk_downloads",
+      "status": "ok",
+      "rows": 11,
+      "seconds": 1.42,
+      "highlight": "Most downloaded: `@modelcontextprotocol/sdk` 9.1M, `@anthropic-ai/sdk` 7.9M, `openai` 6.5M",
+      "error": null
+    },
+    {
+      "source": "data_tool_releases",
+      "status": "ok",
+      "rows": 13,
+      "seconds": 8.42,
+      "highlight": "Latest: [ClickHouse v26.9.48.3-stable](<https://github.com/ClickHouse/ClickHouse/releases/tag/v26.9.48.3-stable>) (today)",
+      "error": null
+    },
+    {
+      "source": "pypi_downloads",
+      "status": "ok",
+      "rows": 16,
+      "seconds": 19.61,
+      "highlight": "Yesterday: `pandas` 22.0M, `pyarrow` 11.2M, `openai` 11.1M, `mcp` 10.8M",
+      "error": null
+    },
+    {
+      "source": "docker_pulls",
+      "status": "ok",
+      "rows": 11,
+      "seconds": 1.57,
+      "highlight": "Most pulled since the last run: `library/postgres` (+19.8M)",
+      "error": null
+    },
+    {
+      "source": "devto_data_engineering",
+      "status": "ok",
+      "rows": 19,
+      "seconds": 0.16,
+      "highlight": "Top: [AWS Data Engineer Associate (DEA-C01) Notes \\#1: Data Engineering Fundamentals](<https://dev.to/techmahato/aws-data-engineer-associate-dea-c01-notes-1-data-engineering-fundamentals-34ln>) (0 reactions)",
+      "error": null
+    },
+    {
+      "source": "hackernews_front_page",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.29,
+      "highlight": "Top: [Making open-source models reliable research assistants for mathematicians](<https://news.ycombinator.com/item?id=50784883>) (634 points)",
+      "error": null
+    },
+    {
+      "source": "cloud_status",
+      "status": "ok",
+      "rows": 8,
+      "seconds": 1.73,
+      "highlight": "Degraded: [Cloudflare: Partially Degraded Service](<https://www.cloudflarestatus.com>)",
+      "error": null
+    },
+    {
+      "source": "cisa_kev",
+      "status": "ok",
+      "rows": 20,
+      "seconds": 0.18,
+      "highlight": "6 added in the week to 2026-12-04. Newest: [CVE-2026-80326](<https://nvd.nist.gov/vuln/detail/CVE-2026-80326>) (Ping Identity PingIDM)",
+      "error": null
+    },
+    {
+      "source": "wikipedia_top_pages",
+      "status": "ok",
+      "rows": 25,
+      "seconds": 0.11,
+      "highlight": "Most read: [Nidal Hasan](<https://en.wikipedia.org/wiki/Nidal_Hasan>) (525.7K), [Maatrubhumi: May War Rest in Peace](<https://en.wikipedia.org/wiki/Maatrubhumi%3A_May_War_Rest_in_Peace>) (218.2K), [Eetha](<https://en.wikipedia.org/wiki/Eetha>) (156.3K)",
+      "error": null
+    },
+    {
+      "source": "cloud_region_weather",
+      "status": "ok",
+      "rows": 10,
+      "seconds": 0.12,
+      "highlight": "Dallas 24°C / 10°C, rain. Hottest: Mumbai (ap-south-1) 33°C. Coldest: Frankfurt (eu-central-1) -2°C",
+      "error": null
+    },
+    {
+      "source": "air_quality",
+      "status": "ok",
+      "rows": 10,
+      "seconds": 0.6,
+      "highlight": "Worst air: Mumbai (AQI 145). Cleanest: Dublin (AQI 25)",
+      "error": null
+    },
+    {
+      "source": "earthquakes",
+      "status": "ok",
+      "rows": 50,
+      "seconds": 0.09,
+      "highlight": "50 quakes of M2.5+ in 24h. Largest: [M5.6 D'Entrecasteaux Islands region](<https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug3j>)",
+      "error": null
+    },
+    {
+      "source": "natural_events",
+      "status": "ok",
+      "rows": 12,
+      "seconds": 0.6,
+      "highlight": "12 open events: 7 sea and lake ice, 3 wildfires, 2 severe storms",
+      "error": null
+    },
+    {
+      "source": "fx_rates",
+      "status": "ok",
+      "rows": 29,
+      "seconds": 0.2,
+      "highlight": "1 USD = 0.9258 EUR, 0.7723 GBP, 92.98 INR, 161.1 JPY, 19.8 MXN (ECB, 2026-12-04)",
+      "error": null
+    }
+  ]
+}
