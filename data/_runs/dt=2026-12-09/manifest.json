@@ -1,0 +1,174 @@
+{
+  "run_date": "2026-12-09",
+  "finished_at": "2026-12-09T00:08:52+00:00",
+  "results": [
+    {
+      "source": "arxiv_agent_papers",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 10.07,
+      "highlight": "30 new papers. Newest: [MedNav: Navigating Guideline Graphs for Evidence-Grounded Surgical Procedure Coding](<https://arxiv.org/abs/2612.11687v1>)",
+      "error": null
+    },
+    {
+      "source": "hf_daily_papers",
+      "status": "ok",
+      "rows": 50,
+      "seconds": 0.2,
+      "highlight": "Top: [Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds](<https://huggingface.co/papers/2612.11222>) (105 upvotes)",
+      "error": null
+    },
+    {
+      "source": "hf_trending_models",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.15,
+      "highlight": "#1: [Qwen/Qwen4-35B-A3B](<https://huggingface.co/Qwen/Qwen4-35B-A3B>) (image-text-to-text, 7.0K likes)",
+      "error": null
+    },
+    {
+      "source": "hf_trending_datasets",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.13,
+      "highlight": "#1: [Vyber07/cyber-security](<https://huggingface.co/datasets/Vyber07/cyber-security>) (147.3K downloads)",
+      "error": null
+    },
+    {
+      "source": "llm_catalog",
+      "status": "ok",
+      "rows": 476,
+      "seconds": 0.1,
+      "highlight": "476 models, 9 new since the last run: Google: Nano Banana 3, Meta: Muse Ember 1.1 (free), Amazon Ergo (TEE) and 6 more",
+      "error": null
+    },
+    {
+      "source": "github_agent_repos",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 5.88,
+      "highlight": "Top new repo: [wrong-nebula/sculta](<https://github.com/wrong-nebula/sculta>) (14.0K stars in under a week)",
+      "error": null
+    },
+    {
+      "source": "ai_framework_releases",
+      "status": "ok",
+      "rows": 13,
+      "seconds": 4.99,
+      "highlight": "Latest: [Pydantic AI v2.80.0](<https://github.com/pydantic/pydantic-ai/releases/tag/v2.80.0>) (today)",
+      "error": null
+    },
+    {
+      "source": "ai_sdk_downloads",
+      "status": "ok",
+      "rows": 11,
+      "seconds": 1.27,
+      "highlight": "Most downloaded: `@modelcontextprotocol/sdk` 15.9M, `@anthropic-ai/sdk` 12.9M, `openai` 10.7M",
+      "error": null
+    },
+    {
+      "source": "data_tool_releases",
+      "status": "ok",
+      "rows": 13,
+      "seconds": 7.04,
+      "highlight": "Latest: [ClickHouse v26.9.50.8-stable](<https://github.com/ClickHouse/ClickHouse/releases/tag/v26.9.50.8-stable>) (1d ago)",
+      "error": null
+    },
+    {
+      "source": "pypi_downloads",
+      "status": "ok",
+      "rows": 16,
+      "seconds": 19.95,
+      "highlight": "Yesterday: `pandas` 28.4M, `openai` 15.9M, `mcp` 15.7M, `pyarrow` 15.0M",
+      "error": null
+    },
+    {
+      "source": "docker_pulls",
+      "status": "ok",
+      "rows": 11,
+      "seconds": 1.47,
+      "highlight": "Most pulled since the last run: `library/postgres` (+29.9M)",
+      "error": null
+    },
+    {
+      "source": "devto_data_engineering",
+      "status": "ok",
+      "rows": 20,
+      "seconds": 0.19,
+      "highlight": "Top: [Four things I learned building a data pipeline on Jobber's CSV exports](<https://dev.to/rene_renehaase_0d007d98f/four-things-i-learned-building-a-data-pipeline-on-jobbers-csv-exports-5cgf>) (1 reactions)",
+      "error": null
+    },
+    {
+      "source": "hackernews_front_page",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.27,
+      "highlight": "Top: [Tell HN: Ten years ago I asked HN for help](<https://news.ycombinator.com/item?id=50805617>) (1402 points)",
+      "error": null
+    },
+    {
+      "source": "cloud_status",
+      "status": "ok",
+      "rows": 8,
+      "seconds": 1.74,
+      "highlight": "Degraded: [Cloudflare: Partially Degraded Service](<https://www.cloudflarestatus.com>)",
+      "error": null
+    },
+    {
+      "source": "cisa_kev",
+      "status": "ok",
+      "rows": 20,
+      "seconds": 0.15,
+      "highlight": "5 added in the week to 2026-12-07. Newest: [CVE-2026-145693](<https://nvd.nist.gov/vuln/detail/CVE-2026-145693>) (Microsoft Exchange Server)",
+      "error": null
+    },
+    {
+      "source": "wikipedia_top_pages",
+      "status": "ok",
+      "rows": 25,
+      "seconds": 0.26,
+      "highlight": "Most read: [Killing of Jacky Jie Cai Liang](<https://en.wikipedia.org/wiki/Killing_of_Jacky_Jie_Cai_Liang>) (164.7K), [Eetha](<https://en.wikipedia.org/wiki/Eetha>) (160.3K), [Ramayana (2026 film)](<https://en.wikipedia.org/wiki/Ramayana_%282026_film%29>) (146.0K)",
+      "error": null
+    },
+    {
+      "source": "cloud_region_weather",
+      "status": "ok",
+      "rows": 10,
+      "seconds": 0.1,
+      "highlight": "Dallas 15°C / 2°C, overcast. Hottest: Mumbai (ap-south-1) 33°C. Coldest: Columbus, OH (us-east-2) -3°C",
+      "error": null
+    },
+    {
+      "source": "air_quality",
+      "status": "ok",
+      "rows": 10,
+      "seconds": 0.61,
+      "highlight": "Worst air: São Paulo (AQI 119). Cleanest: Dublin (AQI 27)",
+      "error": null
+    },
+    {
+      "source": "earthquakes",
+      "status": "ok",
+      "rows": 35,
+      "seconds": 0.07,
+      "highlight": "35 quakes of M2.5+ in 24h. Largest: [M5.4 262 km SE of Attu Station, Alaska](<https://earthquake.usgs.gov/earthquakes/eventpage/us6000uh2w>)",
+      "error": null
+    },
+    {
+      "source": "natural_events",
+      "status": "ok",
+      "rows": 11,
+      "seconds": 0.56,
+      "highlight": "11 open events: 7 sea and lake ice, 3 severe storms, 1 wildfires",
+      "error": null
+    },
+    {
+      "source": "fx_rates",
+      "status": "ok",
+      "rows": 29,
+      "seconds": 0.12,
+      "highlight": "1 USD = 0.922 EUR, 0.7698 GBP, 92.54 INR, 160.7 JPY, 19.9 MXN (ECB, 2026-12-08)",
+      "error": null
+    }
+  ]
+}
