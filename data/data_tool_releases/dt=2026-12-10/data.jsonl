@@ -1,0 +1,13 @@
+{"days_since_release": 27, "published_at": "2026-11-13T01:36:21Z", "repo": "apache/spark", "tool": "Apache Spark", "url": "https://github.com/apache/spark/releases/tag/v3.5.10", "version": "v3.5.10"}
+{"days_since_release": 34, "published_at": "2026-11-06T13:08:22Z", "repo": "apache/airflow", "tool": "Apache Airflow", "url": "https://github.com/apache/airflow/releases/tag/3.4.0", "version": "3.4.0"}
+{"days_since_release": 60, "published_at": "2026-10-11T02:31:51Z", "repo": "apache/kafka", "tool": "Apache Kafka", "url": "https://github.com/apache/kafka/releases/tag/4.3.2", "version": "4.3.2"}
+{"days_since_release": 10, "published_at": "2026-11-30T05:41:48Z", "repo": "apache/flink", "tool": "Apache Flink", "url": "https://github.com/apache/flink/releases/tag/release-2.2.2", "version": "release-2.2.2"}
+{"days_since_release": 71, "published_at": "2026-09-30T01:52:18Z", "repo": "apache/iceberg", "tool": "Apache Iceberg", "url": "https://github.com/apache/iceberg/releases/tag/apache-iceberg-1.12.0", "version": "apache-iceberg-1.12.0"}
+{"days_since_release": 37, "published_at": "2026-11-03T08:52:12Z", "repo": "apache/arrow", "tool": "Apache Arrow", "url": "https://github.com/apache/arrow/releases/tag/apache-arrow-26.0.1", "version": "apache-arrow-26.0.1"}
+{"days_since_release": 66, "published_at": "2026-10-05T23:25:36Z", "repo": "delta-io/delta", "tool": "Delta Lake", "url": "https://github.com/delta-io/delta/releases/tag/v4.4.1", "version": "v4.4.1"}
+{"days_since_release": 7, "published_at": "2026-12-03T09:55:57Z", "repo": "dbt-labs/dbt-core", "tool": "dbt Core", "url": "https://github.com/dbt-labs/dbt/releases/tag/v2.0.15", "version": "v2.0.15"}
+{"days_since_release": 20, "published_at": "2026-11-20T13:34:16Z", "repo": "duckdb/duckdb", "tool": "DuckDB", "url": "https://github.com/duckdb/duckdb/releases/tag/v2.0.1", "version": "v2.0.1"}
+{"days_since_release": 16, "published_at": "2026-11-24T18:19:22Z", "repo": "pola-rs/polars", "tool": "Polars", "url": "https://github.com/pola-rs/polars/releases/tag/py-2.2.0", "version": "py-2.2.0"}
+{"days_since_release": 55, "published_at": "2026-10-16T00:08:12Z", "repo": "trinodb/trino", "tool": "Trino", "url": "https://github.com/trinodb/trino/releases/tag/484", "version": "484"}
+{"days_since_release": 1, "published_at": "2026-12-09T16:37:32Z", "repo": "ClickHouse/ClickHouse", "tool": "ClickHouse", "url": "https://github.com/ClickHouse/ClickHouse/releases/tag/v26.9.51.8-stable", "version": "v26.9.51.8-stable"}
+{"days_since_release": 6, "published_at": "2026-12-04T20:32:34Z", "repo": "dagster-io/dagster", "tool": "Dagster", "url": "https://github.com/dagster-io/dagster/releases/tag/1.13.32", "version": "1.13.32"}

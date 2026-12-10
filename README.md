@@ -9,42 +9,42 @@ A small data pipeline that takes a daily snapshot of 21 public feeds: AI researc
 
 A GitHub Actions job runs it every morning. It fetches the feeds in parallel, retries what fails, writes one date-partitioned JSONL file per feed, records a run manifest, and rebuilds this README.
 
-**Last run:** 2026-12-09 00:08 UTC
+**Last run:** 2026-12-10 04:16 UTC
 
 ## Today's digest
 
 ### AI and agents
 
-- **arXiv agent papers**: 30 new papers. Newest: [MedNav: Navigating Guideline Graphs for Evidence-Grounded Surgical Procedure Coding](<https://arxiv.org/abs/2612.11687v1>)
-- **Hugging Face daily papers**: Top: [Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds](<https://huggingface.co/papers/2612.11222>) (105 upvotes)
-- **Hugging Face trending models**: #1: [Qwen/Qwen4-35B-A3B](<https://huggingface.co/Qwen/Qwen4-35B-A3B>) (image-text-to-text, 7.0K likes)
+- **arXiv agent papers**: 30 new papers. Newest: [EvoHint: Evolving Agent Harnesses through a Learnable Hint Generator](<https://arxiv.org/abs/2612.15347v1>)
+- **Hugging Face daily papers**: Top: [ECOS: Exploration-Calibrated On-Policy Self-Distillation](<https://huggingface.co/papers/2612.09310>) (86 upvotes)
+- **Hugging Face trending models**: #1: [Qwen/Qwen4-35B-A3B](<https://huggingface.co/Qwen/Qwen4-35B-A3B>) (image-text-to-text, 7.6K likes)
 - **Hugging Face trending datasets**: #1: [Vyber07/cyber-security](<https://huggingface.co/datasets/Vyber07/cyber-security>) (147.3K downloads)
-- **LLM catalog and prices**: 476 models, 9 new since the last run: Google: Nano Banana 3, Meta: Muse Ember 1.1 (free), Amazon Ergo (TEE) and 6 more
-- **New agent and MCP repos**: Top new repo: [wrong-nebula/sculta](<https://github.com/wrong-nebula/sculta>) (14.0K stars in under a week)
-- **Agent framework releases**: Latest: [Pydantic AI v2.80.0](<https://github.com/pydantic/pydantic-ai/releases/tag/v2.80.0>) (today)
-- **AI SDK downloads (npm)**: Most downloaded: `@modelcontextprotocol/sdk` 15.9M, `@anthropic-ai/sdk` 12.9M, `openai` 10.7M
+- **LLM catalog and prices**: 474 models. Newest: Google: Nano Banana 3 (131.1K context, $1.5 in / $7.5 out per 1M tokens)
+- **New agent and MCP repos**: Top new repo: [HKUDS/Game-Anything](<https://github.com/HKUDS/Game-Anything>) (5.0K stars in under a week)
+- **Agent framework releases**: Latest: [LangGraph 1.3.1](<https://github.com/langchain-ai/langgraph/releases/tag/1.3.1>) (today)
+- **AI SDK downloads (npm)**: Most downloaded: `@modelcontextprotocol/sdk` 17.0M, `@anthropic-ai/sdk` 13.8M, `openai` 11.5M
 
 ### Data engineering
 
-- **Data tool releases**: Latest: [ClickHouse v26.9.50.8-stable](<https://github.com/ClickHouse/ClickHouse/releases/tag/v26.9.50.8-stable>) (1d ago)
-- **Python package downloads**: Yesterday: `pandas` 28.4M, `openai` 15.9M, `mcp` 15.7M, `pyarrow` 15.0M
-- **Docker image pulls**: Most pulled since the last run: `library/postgres` (+29.9M)
-- **Data engineering articles**: Top: [Four things I learned building a data pipeline on Jobber's CSV exports](<https://dev.to/rene_renehaase_0d007d98f/four-things-i-learned-building-a-data-pipeline-on-jobbers-csv-exports-5cgf>) (1 reactions)
+- **Data tool releases**: Latest: [ClickHouse v26.9.51.8-stable](<https://github.com/ClickHouse/ClickHouse/releases/tag/v26.9.51.8-stable>) (1d ago)
+- **Python package downloads**: Yesterday: `pandas` 27.0M, `mcp` 15.4M, `openai` 15.4M, `pyarrow` 14.8M
+- **Docker image pulls**: Most pulled since the last run: `library/postgres` (+37.4M)
+- **Data engineering articles**: Top: [Cómo evitar un +40 % de error al cruzar datos abiertos: construí VíaSegura (OLAP) con DuckDB](<https://dev.to/bykiaramurillo/como-evitar-un-40-de-error-al-cruzar-datos-abiertos-construi-viasegura-olap-con-duckdb-2mg1>) (3 reactions)
 
 ### Tech pulse
 
-- **Hacker News front page**: Top: [Tell HN: Ten years ago I asked HN for help](<https://news.ycombinator.com/item?id=50805617>) (1402 points)
+- **Hacker News front page**: Top: [The internet needs new locks. Don't let NSA pick them](<https://news.ycombinator.com/item?id=50826306>) (855 points)
 - **Platform status**: Degraded: [Cloudflare: Partially Degraded Service](<https://www.cloudflarestatus.com>)
-- **Known exploited vulnerabilities**: 5 added in the week to 2026-12-07. Newest: [CVE-2026-145693](<https://nvd.nist.gov/vuln/detail/CVE-2026-145693>) (Microsoft Exchange Server)
-- **Most-read Wikipedia articles**: Most read: [Killing of Jacky Jie Cai Liang](<https://en.wikipedia.org/wiki/Killing_of_Jacky_Jie_Cai_Liang>) (164.7K), [Eetha](<https://en.wikipedia.org/wiki/Eetha>) (160.3K), [Ramayana (2026 film)](<https://en.wikipedia.org/wiki/Ramayana_%282026_film%29>) (146.0K)
+- **Known exploited vulnerabilities**: 11 added in the week to 2026-12-09. Newest: [CVE-2026-52910](<https://nvd.nist.gov/vuln/detail/CVE-2026-52910>) (Linux Kernel)
+- **Most-read Wikipedia articles**: Most read: [Primitive accumulation](<https://en.wikipedia.org/wiki/Primitive_accumulation>) (329.4K), [Frank Miller](<https://en.wikipedia.org/wiki/Frank_Miller>) (233.4K), [Killing of Jacky Jie Cai Liang](<https://en.wikipedia.org/wiki/Killing_of_Jacky_Jie_Cai_Liang>) (185.8K)
 
 ### World signals
 
-- **Weather in cloud-region cities**: Dallas 15°C / 2°C, overcast. Hottest: Mumbai (ap-south-1) 33°C. Coldest: Columbus, OH (us-east-2) -3°C
-- **Air quality in cloud-region cities**: Worst air: São Paulo (AQI 119). Cleanest: Dublin (AQI 27)
-- **Earthquakes**: 35 quakes of M2.5+ in 24h. Largest: [M5.4 262 km SE of Attu Station, Alaska](<https://earthquake.usgs.gov/earthquakes/eventpage/us6000uh2w>)
-- **Natural hazards**: 11 open events: 7 sea and lake ice, 3 severe storms, 1 wildfires
-- **Exchange rates**: 1 USD = 0.922 EUR, 0.7698 GBP, 92.54 INR, 160.7 JPY, 19.9 MXN (ECB, 2026-12-08)
+- **Weather in cloud-region cities**: Dallas 19°C / 6°C, overcast. Hottest: Mumbai (ap-south-1) 33°C. Coldest: Columbus, OH (us-east-2) -3°C
+- **Air quality in cloud-region cities**: Worst air: Mumbai (AQI 130). Cleanest: Boardman, OR (AQI 29)
+- **Earthquakes**: 44 quakes of M2.5+ in 24h. Largest: [M5.9 western Indian-Antarctic Ridge](<https://earthquake.usgs.gov/earthquakes/eventpage/us6000uh7x>)
+- **Natural hazards**: 10 open events: 7 sea and lake ice, 3 severe storms
+- **Exchange rates**: 1 USD = 0.9191 EUR, 0.7664 GBP, 92.5 INR, 161.2 JPY, 19.8 MXN (ECB, 2026-12-09)
 
 ## Sources
 
@@ -54,7 +54,7 @@ A GitHub Actions job runs it every morning. It fetches the feeds in parallel, re
 | [`hf_daily_papers`](data/hf_daily_papers) | Papers the Hugging Face community picked today, with upvotes and linked code. [↗](<https://huggingface.co/papers>) | 50 | ✅ ok |
 | [`hf_trending_models`](data/hf_trending_models) | The 30 models trending on the Hugging Face Hub. [↗](<https://huggingface.co/models?sort=trending>) | 30 | ✅ ok |
 | [`hf_trending_datasets`](data/hf_trending_datasets) | The 30 datasets trending on the Hugging Face Hub. [↗](<https://huggingface.co/datasets?sort=trending>) | 30 | ✅ ok |
-| [`llm_catalog`](data/llm_catalog) | Every model on OpenRouter with context window and price per million tokens; flags new models. [↗](<https://openrouter.ai/models>) | 476 | ✅ ok |
+| [`llm_catalog`](data/llm_catalog) | Every model on OpenRouter with context window and price per million tokens; flags new models. [↗](<https://openrouter.ai/models>) | 474 | ✅ ok |
 | [`github_agent_repos`](data/github_agent_repos) | Repos created this week under agent and MCP topics on GitHub, ranked by stars. [↗](<https://github.com/topics/ai-agents>) | 30 | ✅ ok |
 | [`ai_framework_releases`](data/ai_framework_releases) | Latest release of the main agent, LLM-serving and model frameworks. [↗](<https://github.com/>) | 13 | ✅ ok |
 | [`ai_sdk_downloads`](data/ai_sdk_downloads) | Yesterday's npm downloads for the main LLM and agent SDKs. [↗](<https://www.npmjs.com/>) | 11 | ✅ ok |
@@ -68,8 +68,8 @@ A GitHub Actions job runs it every morning. It fetches the feeds in parallel, re
 | [`wikipedia_top_pages`](data/wikipedia_top_pages) | Yesterday's 25 most-viewed English Wikipedia articles, from the Wikimedia pageviews API. [↗](<https://wikimedia.org/api/rest_v1/>) | 25 | ✅ ok |
 | [`cloud_region_weather`](data/cloud_region_weather) | Today's forecast for Dallas and the cities behind nine major AWS regions. [↗](<https://open-meteo.com/>) | 10 | ✅ ok |
 | [`air_quality`](data/air_quality) | Current US AQI, PM2.5, PM10 and ozone for the same cities. [↗](<https://open-meteo.com/en/docs/air-quality-api>) | 10 | ✅ ok |
-| [`earthquakes`](data/earthquakes) | Every magnitude 2.5+ earthquake in the past 24 hours, from the USGS feed. [↗](<https://earthquake.usgs.gov/earthquakes/feed/>) | 35 | ✅ ok |
-| [`natural_events`](data/natural_events) | Open wildfires, storms, volcanoes and other events NASA EONET tracked this week. [↗](<https://eonet.gsfc.nasa.gov/>) | 11 | ✅ ok |
+| [`earthquakes`](data/earthquakes) | Every magnitude 2.5+ earthquake in the past 24 hours, from the USGS feed. [↗](<https://earthquake.usgs.gov/earthquakes/feed/>) | 44 | ✅ ok |
+| [`natural_events`](data/natural_events) | Open wildfires, storms, volcanoes and other events NASA EONET tracked this week. [↗](<https://eonet.gsfc.nasa.gov/>) | 10 | ✅ ok |
 | [`fx_rates`](data/fx_rates) | European Central Bank reference rates against the US dollar. [↗](<https://frankfurter.dev/>) | 29 | ✅ ok |
 
 ## Pipeline health
@@ -78,6 +78,7 @@ Last 14 runs, newest first.
 
 | Date | Sources ok | Rows | Failed |
 | --- | ---: | ---: | --- |
+| 2026-12-10 | 21/21 | 914 | none |
 | 2026-12-09 | 21/21 | 908 | none |
 | 2026-12-08 | 21/21 | 918 | none |
 | 2026-12-06 | 21/21 | 911 | none |
@@ -91,7 +92,6 @@ Last 14 runs, newest first.
 | 2026-11-27 | 21/21 | 890 | none |
 | 2026-11-26 | 21/21 | 913 | none |
 | 2026-11-25 | 21/21 | 910 | none |
-| 2026-11-24 | 21/21 | 926 | none |
 
 ## How it works
 
