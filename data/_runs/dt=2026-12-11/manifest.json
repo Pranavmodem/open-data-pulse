@@ -1,0 +1,174 @@
+{
+  "run_date": "2026-12-11",
+  "finished_at": "2026-12-11T06:38:53+00:00",
+  "results": [
+    {
+      "source": "arxiv_agent_papers",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.36,
+      "highlight": "30 new papers. Newest: [MI-MMSearch: Multi-Image Vision Centric Benchmark for Multimodal Agentic Search](<https://arxiv.org/abs/2612.17347v1>)",
+      "error": null
+    },
+    {
+      "source": "hf_daily_papers",
+      "status": "ok",
+      "rows": 50,
+      "seconds": 0.11,
+      "highlight": "Top: [Object Anchor:Scaling Instance-Centric Generative Video Rendering](<https://huggingface.co/papers/2612.14777>) (61 upvotes)",
+      "error": null
+    },
+    {
+      "source": "hf_trending_models",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.06,
+      "highlight": "#1: [Qwen/Qwen4-35B-A3B](<https://huggingface.co/Qwen/Qwen4-35B-A3B>) (image-text-to-text, 8.1K likes)",
+      "error": null
+    },
+    {
+      "source": "hf_trending_datasets",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.06,
+      "highlight": "#1: [Vyber07/cyber-security](<https://huggingface.co/datasets/Vyber07/cyber-security>) (147.6K downloads)",
+      "error": null
+    },
+    {
+      "source": "llm_catalog",
+      "status": "ok",
+      "rows": 474,
+      "seconds": 0.09,
+      "highlight": "474 models. Newest: Google: Nano Banana 3 (131.1K context, $1.5 in / $7.5 out per 1M tokens)",
+      "error": null
+    },
+    {
+      "source": "github_agent_repos",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 4.46,
+      "highlight": "Top new repo: [HKUDS/Game-Anything](<https://github.com/HKUDS/Game-Anything>) (5.9K stars in under a week)",
+      "error": null
+    },
+    {
+      "source": "ai_framework_releases",
+      "status": "ok",
+      "rows": 13,
+      "seconds": 3.12,
+      "highlight": "Latest: [LangGraph cli==0.5.1](<https://github.com/langchain-ai/langgraph/releases/tag/cli%3D%3D0.5.1>) (today)",
+      "error": null
+    },
+    {
+      "source": "ai_sdk_downloads",
+      "status": "ok",
+      "rows": 11,
+      "seconds": 1.04,
+      "highlight": "Most downloaded: `@modelcontextprotocol/sdk` 17.2M, `@anthropic-ai/sdk` 14.1M, `openai` 11.6M",
+      "error": null
+    },
+    {
+      "source": "data_tool_releases",
+      "status": "ok",
+      "rows": 13,
+      "seconds": 4.5,
+      "highlight": "Latest: [ClickHouse v26.9.52.10-stable](<https://github.com/ClickHouse/ClickHouse/releases/tag/v26.9.52.10-stable>) (1d ago)",
+      "error": null
+    },
+    {
+      "source": "pypi_downloads",
+      "status": "ok",
+      "rows": 16,
+      "seconds": 18.43,
+      "highlight": "Yesterday: `pandas` 27.8M, `openai` 15.9M, `pyarrow` 15.7M, `mcp` 15.2M",
+      "error": null
+    },
+    {
+      "source": "docker_pulls",
+      "status": "ok",
+      "rows": 11,
+      "seconds": 0.72,
+      "highlight": "Most pulled since the last run: `library/postgres` (+35.0M)",
+      "error": null
+    },
+    {
+      "source": "devto_data_engineering",
+      "status": "ok",
+      "rows": 20,
+      "seconds": 0.12,
+      "highlight": "Top: [Your PDF Has Structure. Does Your Extracted Data?](<https://dev.to/apryse/your-pdf-has-structure-does-your-extracted-data-4h8f>) (5 reactions)",
+      "error": null
+    },
+    {
+      "source": "hackernews_front_page",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.24,
+      "highlight": "Top: [Qwen-SVG](<https://news.ycombinator.com/item?id=50837516>) (699 points)",
+      "error": null
+    },
+    {
+      "source": "cloud_status",
+      "status": "ok",
+      "rows": 8,
+      "seconds": 1.43,
+      "highlight": "Degraded: [Cloudflare: Partially Degraded Service](<https://www.cloudflarestatus.com>)",
+      "error": null
+    },
+    {
+      "source": "cisa_kev",
+      "status": "ok",
+      "rows": 20,
+      "seconds": 0.16,
+      "highlight": "14 added in the week to 2026-12-10. Newest: [CVE-2026-147577](<https://nvd.nist.gov/vuln/detail/CVE-2026-147577>) (Fortinet FortiAnalyzer and FortiManager)",
+      "error": null
+    },
+    {
+      "source": "wikipedia_top_pages",
+      "status": "ok",
+      "rows": 25,
+      "seconds": 0.04,
+      "highlight": "Most read: [Eamonn Holmes](<https://en.wikipedia.org/wiki/Eamonn_Holmes>) (490.7K), [Gadi Eisenkot](<https://en.wikipedia.org/wiki/Gadi_Eisenkot>) (263.6K), [Don McLean](<https://en.wikipedia.org/wiki/Don_McLean>) (192.0K)",
+      "error": null
+    },
+    {
+      "source": "cloud_region_weather",
+      "status": "ok",
+      "rows": 10,
+      "seconds": 0.09,
+      "highlight": "Dallas 20°C / 3°C, overcast. Hottest: Singapore (ap-southeast-1) 34°C. Coldest: Columbus, OH (us-east-2) -1°C",
+      "error": null
+    },
+    {
+      "source": "air_quality",
+      "status": "ok",
+      "rows": 10,
+      "seconds": 0.39,
+      "highlight": "Worst air: Mumbai (AQI 142). Cleanest: Frankfurt (AQI 25)",
+      "error": null
+    },
+    {
+      "source": "earthquakes",
+      "status": "ok",
+      "rows": 40,
+      "seconds": 0.17,
+      "highlight": "40 quakes of M2.5+ in 24h. Largest: [M5.2 8 km NNW of Minto, Alaska](<https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yltogv>)",
+      "error": null
+    },
+    {
+      "source": "natural_events",
+      "status": "ok",
+      "rows": 11,
+      "seconds": 0.22,
+      "highlight": "11 open events: 7 sea and lake ice, 2 wildfires, 2 severe storms",
+      "error": null
+    },
+    {
+      "source": "fx_rates",
+      "status": "ok",
+      "rows": 29,
+      "seconds": 0.15,
+      "highlight": "1 USD = 0.9212 EUR, 0.7685 GBP, 92.78 INR, 161.2 JPY, 19.82 MXN (ECB, 2026-12-10)",
+      "error": null
+    }
+  ]
+}

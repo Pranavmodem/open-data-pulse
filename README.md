@@ -9,42 +9,42 @@ A small data pipeline that takes a daily snapshot of 21 public feeds: AI researc
 
 A GitHub Actions job runs it every morning. It fetches the feeds in parallel, retries what fails, writes one date-partitioned JSONL file per feed, records a run manifest, and rebuilds this README.
 
-**Last run:** 2026-12-10 04:16 UTC
+**Last run:** 2026-12-11 06:38 UTC
 
 ## Today's digest
 
 ### AI and agents
 
-- **arXiv agent papers**: 30 new papers. Newest: [EvoHint: Evolving Agent Harnesses through a Learnable Hint Generator](<https://arxiv.org/abs/2612.15347v1>)
-- **Hugging Face daily papers**: Top: [ECOS: Exploration-Calibrated On-Policy Self-Distillation](<https://huggingface.co/papers/2612.09310>) (86 upvotes)
-- **Hugging Face trending models**: #1: [Qwen/Qwen4-35B-A3B](<https://huggingface.co/Qwen/Qwen4-35B-A3B>) (image-text-to-text, 7.6K likes)
-- **Hugging Face trending datasets**: #1: [Vyber07/cyber-security](<https://huggingface.co/datasets/Vyber07/cyber-security>) (147.3K downloads)
+- **arXiv agent papers**: 30 new papers. Newest: [MI-MMSearch: Multi-Image Vision Centric Benchmark for Multimodal Agentic Search](<https://arxiv.org/abs/2612.17347v1>)
+- **Hugging Face daily papers**: Top: [Object Anchor:Scaling Instance-Centric Generative Video Rendering](<https://huggingface.co/papers/2612.14777>) (61 upvotes)
+- **Hugging Face trending models**: #1: [Qwen/Qwen4-35B-A3B](<https://huggingface.co/Qwen/Qwen4-35B-A3B>) (image-text-to-text, 8.1K likes)
+- **Hugging Face trending datasets**: #1: [Vyber07/cyber-security](<https://huggingface.co/datasets/Vyber07/cyber-security>) (147.6K downloads)
 - **LLM catalog and prices**: 474 models. Newest: Google: Nano Banana 3 (131.1K context, $1.5 in / $7.5 out per 1M tokens)
-- **New agent and MCP repos**: Top new repo: [HKUDS/Game-Anything](<https://github.com/HKUDS/Game-Anything>) (5.0K stars in under a week)
-- **Agent framework releases**: Latest: [LangGraph 1.3.1](<https://github.com/langchain-ai/langgraph/releases/tag/1.3.1>) (today)
-- **AI SDK downloads (npm)**: Most downloaded: `@modelcontextprotocol/sdk` 17.0M, `@anthropic-ai/sdk` 13.8M, `openai` 11.5M
+- **New agent and MCP repos**: Top new repo: [HKUDS/Game-Anything](<https://github.com/HKUDS/Game-Anything>) (5.9K stars in under a week)
+- **Agent framework releases**: Latest: [LangGraph cli==0.5.1](<https://github.com/langchain-ai/langgraph/releases/tag/cli%3D%3D0.5.1>) (today)
+- **AI SDK downloads (npm)**: Most downloaded: `@modelcontextprotocol/sdk` 17.2M, `@anthropic-ai/sdk` 14.1M, `openai` 11.6M
 
 ### Data engineering
 
-- **Data tool releases**: Latest: [ClickHouse v26.9.51.8-stable](<https://github.com/ClickHouse/ClickHouse/releases/tag/v26.9.51.8-stable>) (1d ago)
-- **Python package downloads**: Yesterday: `pandas` 27.0M, `mcp` 15.4M, `openai` 15.4M, `pyarrow` 14.8M
-- **Docker image pulls**: Most pulled since the last run: `library/postgres` (+37.4M)
-- **Data engineering articles**: Top: [Cómo evitar un +40 % de error al cruzar datos abiertos: construí VíaSegura (OLAP) con DuckDB](<https://dev.to/bykiaramurillo/como-evitar-un-40-de-error-al-cruzar-datos-abiertos-construi-viasegura-olap-con-duckdb-2mg1>) (3 reactions)
+- **Data tool releases**: Latest: [ClickHouse v26.9.52.10-stable](<https://github.com/ClickHouse/ClickHouse/releases/tag/v26.9.52.10-stable>) (1d ago)
+- **Python package downloads**: Yesterday: `pandas` 27.8M, `openai` 15.9M, `pyarrow` 15.7M, `mcp` 15.2M
+- **Docker image pulls**: Most pulled since the last run: `library/postgres` (+35.0M)
+- **Data engineering articles**: Top: [Your PDF Has Structure. Does Your Extracted Data?](<https://dev.to/apryse/your-pdf-has-structure-does-your-extracted-data-4h8f>) (5 reactions)
 
 ### Tech pulse
 
-- **Hacker News front page**: Top: [The internet needs new locks. Don't let NSA pick them](<https://news.ycombinator.com/item?id=50826306>) (855 points)
+- **Hacker News front page**: Top: [Qwen-SVG](<https://news.ycombinator.com/item?id=50837516>) (699 points)
 - **Platform status**: Degraded: [Cloudflare: Partially Degraded Service](<https://www.cloudflarestatus.com>)
-- **Known exploited vulnerabilities**: 11 added in the week to 2026-12-09. Newest: [CVE-2026-52910](<https://nvd.nist.gov/vuln/detail/CVE-2026-52910>) (Linux Kernel)
-- **Most-read Wikipedia articles**: Most read: [Primitive accumulation](<https://en.wikipedia.org/wiki/Primitive_accumulation>) (329.4K), [Frank Miller](<https://en.wikipedia.org/wiki/Frank_Miller>) (233.4K), [Killing of Jacky Jie Cai Liang](<https://en.wikipedia.org/wiki/Killing_of_Jacky_Jie_Cai_Liang>) (185.8K)
+- **Known exploited vulnerabilities**: 14 added in the week to 2026-12-10. Newest: [CVE-2026-147577](<https://nvd.nist.gov/vuln/detail/CVE-2026-147577>) (Fortinet FortiAnalyzer and FortiManager)
+- **Most-read Wikipedia articles**: Most read: [Eamonn Holmes](<https://en.wikipedia.org/wiki/Eamonn_Holmes>) (490.7K), [Gadi Eisenkot](<https://en.wikipedia.org/wiki/Gadi_Eisenkot>) (263.6K), [Don McLean](<https://en.wikipedia.org/wiki/Don_McLean>) (192.0K)
 
 ### World signals
 
-- **Weather in cloud-region cities**: Dallas 19°C / 6°C, overcast. Hottest: Mumbai (ap-south-1) 33°C. Coldest: Columbus, OH (us-east-2) -3°C
-- **Air quality in cloud-region cities**: Worst air: Mumbai (AQI 130). Cleanest: Boardman, OR (AQI 29)
-- **Earthquakes**: 44 quakes of M2.5+ in 24h. Largest: [M5.9 western Indian-Antarctic Ridge](<https://earthquake.usgs.gov/earthquakes/eventpage/us6000uh7x>)
-- **Natural hazards**: 10 open events: 7 sea and lake ice, 3 severe storms
-- **Exchange rates**: 1 USD = 0.9191 EUR, 0.7664 GBP, 92.5 INR, 161.2 JPY, 19.8 MXN (ECB, 2026-12-09)
+- **Weather in cloud-region cities**: Dallas 20°C / 3°C, overcast. Hottest: Singapore (ap-southeast-1) 34°C. Coldest: Columbus, OH (us-east-2) -1°C
+- **Air quality in cloud-region cities**: Worst air: Mumbai (AQI 142). Cleanest: Frankfurt (AQI 25)
+- **Earthquakes**: 40 quakes of M2.5+ in 24h. Largest: [M5.2 8 km NNW of Minto, Alaska](<https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yltogv>)
+- **Natural hazards**: 11 open events: 7 sea and lake ice, 2 wildfires, 2 severe storms
+- **Exchange rates**: 1 USD = 0.9212 EUR, 0.7685 GBP, 92.78 INR, 161.2 JPY, 19.82 MXN (ECB, 2026-12-10)
 
 ## Sources
 
@@ -68,8 +68,8 @@ A GitHub Actions job runs it every morning. It fetches the feeds in parallel, re
 | [`wikipedia_top_pages`](data/wikipedia_top_pages) | Yesterday's 25 most-viewed English Wikipedia articles, from the Wikimedia pageviews API. [↗](<https://wikimedia.org/api/rest_v1/>) | 25 | ✅ ok |
 | [`cloud_region_weather`](data/cloud_region_weather) | Today's forecast for Dallas and the cities behind nine major AWS regions. [↗](<https://open-meteo.com/>) | 10 | ✅ ok |
 | [`air_quality`](data/air_quality) | Current US AQI, PM2.5, PM10 and ozone for the same cities. [↗](<https://open-meteo.com/en/docs/air-quality-api>) | 10 | ✅ ok |
-| [`earthquakes`](data/earthquakes) | Every magnitude 2.5+ earthquake in the past 24 hours, from the USGS feed. [↗](<https://earthquake.usgs.gov/earthquakes/feed/>) | 44 | ✅ ok |
-| [`natural_events`](data/natural_events) | Open wildfires, storms, volcanoes and other events NASA EONET tracked this week. [↗](<https://eonet.gsfc.nasa.gov/>) | 10 | ✅ ok |
+| [`earthquakes`](data/earthquakes) | Every magnitude 2.5+ earthquake in the past 24 hours, from the USGS feed. [↗](<https://earthquake.usgs.gov/earthquakes/feed/>) | 40 | ✅ ok |
+| [`natural_events`](data/natural_events) | Open wildfires, storms, volcanoes and other events NASA EONET tracked this week. [↗](<https://eonet.gsfc.nasa.gov/>) | 11 | ✅ ok |
 | [`fx_rates`](data/fx_rates) | European Central Bank reference rates against the US dollar. [↗](<https://frankfurter.dev/>) | 29 | ✅ ok |
 
 ## Pipeline health
@@ -78,6 +78,7 @@ Last 14 runs, newest first.
 
 | Date | Sources ok | Rows | Failed |
 | --- | ---: | ---: | --- |
+| 2026-12-11 | 21/21 | 911 | none |
 | 2026-12-10 | 21/21 | 914 | none |
 | 2026-12-09 | 21/21 | 908 | none |
 | 2026-12-08 | 21/21 | 918 | none |
@@ -91,7 +92,6 @@ Last 14 runs, newest first.
 | 2026-11-28 | 21/21 | 928 | none |
 | 2026-11-27 | 21/21 | 890 | none |
 | 2026-11-26 | 21/21 | 913 | none |
-| 2026-11-25 | 21/21 | 910 | none |
 
 ## How it works
 
