@@ -1,0 +1,174 @@
+{
+  "run_date": "2026-12-12",
+  "finished_at": "2026-12-12T06:36:01+00:00",
+  "results": [
+    {
+      "source": "arxiv_agent_papers",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.39,
+      "highlight": "30 new papers. Newest: [MI-MMSearch: Multi-Image Vision Centric Benchmark for Multimodal Agentic Search](<https://arxiv.org/abs/2612.17347v1>)",
+      "error": null
+    },
+    {
+      "source": "hf_daily_papers",
+      "status": "ok",
+      "rows": 50,
+      "seconds": 0.17,
+      "highlight": "Top: [3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications](<https://huggingface.co/papers/2612.17181>) (124 upvotes)",
+      "error": null
+    },
+    {
+      "source": "hf_trending_models",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.14,
+      "highlight": "#1: [Qwen/Qwen4-35B-A3B](<https://huggingface.co/Qwen/Qwen4-35B-A3B>) (image-text-to-text, 8.7K likes)",
+      "error": null
+    },
+    {
+      "source": "hf_trending_datasets",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.13,
+      "highlight": "#1: [Vyber07/cyber-security](<https://huggingface.co/datasets/Vyber07/cyber-security>) (149.0K downloads)",
+      "error": null
+    },
+    {
+      "source": "llm_catalog",
+      "status": "ok",
+      "rows": 466,
+      "seconds": 0.14,
+      "highlight": "466 models, 2 new since the last run: OpenAI: GPT-6.3 Astra, OpenAI: GPT-6.3 Astra (batch)",
+      "error": null
+    },
+    {
+      "source": "github_agent_repos",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 5.14,
+      "highlight": "Top new repo: [HKUDS/Game-Anything](<https://github.com/HKUDS/Game-Anything>) (6.3K stars in under a week)",
+      "error": null
+    },
+    {
+      "source": "ai_framework_releases",
+      "status": "ok",
+      "rows": 13,
+      "seconds": 4.73,
+      "highlight": "Latest: [LangGraph 1.3.3](<https://github.com/langchain-ai/langgraph/releases/tag/1.3.3>) (today)",
+      "error": null
+    },
+    {
+      "source": "ai_sdk_downloads",
+      "status": "ok",
+      "rows": 11,
+      "seconds": 1.29,
+      "highlight": "Most downloaded: `@modelcontextprotocol/sdk` 17.4M, `@anthropic-ai/sdk` 14.2M, `openai` 11.6M",
+      "error": null
+    },
+    {
+      "source": "data_tool_releases",
+      "status": "ok",
+      "rows": 13,
+      "seconds": 7.48,
+      "highlight": "Latest: [Delta Lake v4.5.0](<https://github.com/delta-io/delta/releases/tag/v4.5.0>) (today)",
+      "error": null
+    },
+    {
+      "source": "pypi_downloads",
+      "status": "ok",
+      "rows": 16,
+      "seconds": 20.04,
+      "highlight": "Yesterday: `pandas` 27.6M, `pyarrow` 15.5M, `openai` 14.8M, `mcp` 14.4M",
+      "error": null
+    },
+    {
+      "source": "docker_pulls",
+      "status": "ok",
+      "rows": 11,
+      "seconds": 1.76,
+      "highlight": "Most pulled since the last run: `library/postgres` (+28.8M)",
+      "error": null
+    },
+    {
+      "source": "devto_data_engineering",
+      "status": "ok",
+      "rows": 20,
+      "seconds": 0.16,
+      "highlight": "Top: [Your Athena Bill Is a File Layout Problem](<https://dev.to/aws-builders/your-athena-bill-is-a-file-layout-problem-4il4>) (9 reactions)",
+      "error": null
+    },
+    {
+      "source": "hackernews_front_page",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.28,
+      "highlight": "Top: [Dario Amodei wants to destroy open LLMs through the TRACE Act?](<https://news.ycombinator.com/item?id=50852005>) (1929 points)",
+      "error": null
+    },
+    {
+      "source": "cloud_status",
+      "status": "ok",
+      "rows": 8,
+      "seconds": 1.99,
+      "highlight": "Degraded: [Cloudflare: Partially Degraded Service](<https://www.cloudflarestatus.com>)",
+      "error": null
+    },
+    {
+      "source": "cisa_kev",
+      "status": "ok",
+      "rows": 20,
+      "seconds": 0.21,
+      "highlight": "12 added in the week to 2026-12-11. Newest: [CVE-2026-140097](<https://nvd.nist.gov/vuln/detail/CVE-2026-140097>) (Vite Vite)",
+      "error": null
+    },
+    {
+      "source": "wikipedia_top_pages",
+      "status": "ok",
+      "rows": 25,
+      "seconds": 0.14,
+      "highlight": "Most read: [The Game Awards 2026](<https://en.wikipedia.org/wiki/The_Game_Awards_2026>) (403.4K), [Don McLean](<https://en.wikipedia.org/wiki/Don_McLean>) (393.5K), [Gadi Eisenkot](<https://en.wikipedia.org/wiki/Gadi_Eisenkot>) (371.4K)",
+      "error": null
+    },
+    {
+      "source": "cloud_region_weather",
+      "status": "ok",
+      "rows": 10,
+      "seconds": 0.16,
+      "highlight": "Dallas 24°C / 10°C, overcast. Hottest: Singapore (ap-southeast-1) 33°C. Coldest: Columbus, OH (us-east-2) -1°C",
+      "error": null
+    },
+    {
+      "source": "air_quality",
+      "status": "ok",
+      "rows": 10,
+      "seconds": 0.57,
+      "highlight": "Worst air: Mumbai (AQI 153). Cleanest: Frankfurt (AQI 22)",
+      "error": null
+    },
+    {
+      "source": "earthquakes",
+      "status": "ok",
+      "rows": 38,
+      "seconds": 0.05,
+      "highlight": "38 quakes of M2.5+ in 24h. Largest: [M5.1 238 km W of Adak, Alaska](<https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5lg>)",
+      "error": null
+    },
+    {
+      "source": "natural_events",
+      "status": "ok",
+      "rows": 5,
+      "seconds": 2.33,
+      "highlight": "5 open events: 2 wildfires, 2 severe storms, 1 volcanoes",
+      "error": null
+    },
+    {
+      "source": "fx_rates",
+      "status": "ok",
+      "rows": 29,
+      "seconds": 0.18,
+      "highlight": "1 USD = 0.9242 EUR, 0.7718 GBP, 92.42 INR, 161.2 JPY, 19.91 MXN (ECB, 2026-12-11)",
+      "error": null
+    }
+  ]
+}
