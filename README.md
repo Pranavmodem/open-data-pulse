@@ -9,42 +9,42 @@ A small data pipeline that takes a daily snapshot of 21 public feeds: AI researc
 
 A GitHub Actions job runs it every morning. It fetches the feeds in parallel, retries what fails, writes one date-partitioned JSONL file per feed, records a run manifest, and rebuilds this README.
 
-**Last run:** 2026-12-16 21:48 UTC
+**Last run:** 2026-12-17 18:29 UTC
 
 ## Today's digest
 
 ### AI and agents
 
-- **arXiv agent papers**: 30 new papers. Newest: [ReSight: Agentic Tracking for Referring Video Object Segmentation](<https://arxiv.org/abs/2612.25148v1>)
-- **Hugging Face daily papers**: Top: [360°-JEPA: Latent Prediction Is All You Need](<https://huggingface.co/papers/2612.22573>) (219 upvotes)
-- **Hugging Face trending models**: #1: [deepseek-ai/DeepSeek-V4.1-Flash-1214](<https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214>) (image-text-to-text, 3.2K likes)
-- **Hugging Face trending datasets**: #1: [Vyber07/cyber-security](<https://huggingface.co/datasets/Vyber07/cyber-security>) (165.3K downloads)
-- **LLM catalog and prices**: 473 models, 5 new since the last run: Google: Lyria 4, MagicPath: Juice 1, Qwen: Qwen3.8 Flash Next and 2 more
-- **New agent and MCP repos**: Top new repo: [walidboulanouar/freefall](<https://github.com/walidboulanouar/freefall>) (17.7K stars in under a week)
-- **Agent framework releases**: Latest: [LangGraph 1.3.4](<https://github.com/langchain-ai/langgraph/releases/tag/1.3.4>) (today)
-- **AI SDK downloads (npm)**: Most downloaded: `@modelcontextprotocol/sdk` 17.6M, `@anthropic-ai/sdk` 14.2M, `openai` 11.6M
+- **arXiv agent papers**: 30 new papers. Newest: [MOSAIC: Benchmarking Late-Bound Robotic Manipulation](<https://arxiv.org/abs/2612.27226v1>)
+- **Hugging Face daily papers**: Top: [Embodied-SafeWorld: A Comprehensive Benchmark for Human-Centric Safety in Embodied AI](<https://huggingface.co/papers/2612.21936>) (191 upvotes)
+- **Hugging Face trending models**: #1: [deepseek-ai/DeepSeek-V4.1-Flash-1214](<https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214>) (image-text-to-text, 3.5K likes)
+- **Hugging Face trending datasets**: #1: [Vyber07/cyber-security](<https://huggingface.co/datasets/Vyber07/cyber-security>) (166.4K downloads)
+- **LLM catalog and prices**: 473 models, 2 new since the last run: Mistral: Mistral 5 Flash, Mistral: Mistral 5 Nano
+- **New agent and MCP repos**: Top new repo: [walidboulanouar/freefall](<https://github.com/walidboulanouar/freefall>) (24.7K stars in under a week)
+- **Agent framework releases**: Latest: [LangGraph 1.3.4](<https://github.com/langchain-ai/langgraph/releases/tag/1.3.4>) (1d ago)
+- **AI SDK downloads (npm)**: Most downloaded: `@modelcontextprotocol/sdk` 17.3M, `@anthropic-ai/sdk` 14.0M, `openai` 11.4M
 
 ### Data engineering
 
-- **Data tool releases**: Latest: [ClickHouse v26.9.58.18-stable](<https://github.com/ClickHouse/ClickHouse/releases/tag/v26.9.58.18-stable>) (today)
-- **Python package downloads**: Yesterday: `pandas` 27.2M, `openai` 16.2M, `pyarrow` 15.5M, `mcp` 15.4M
-- **Docker image pulls**: Most pulled since the last run: `library/postgres` (+52.0M)
-- **Data engineering articles**: Top: [Deleting One User From Your Data Lake: GDPR Erasure on Iceberg Tables in S3](<https://dev.to/aws-builders/deleting-one-user-from-your-data-lake-gdpr-erasure-on-iceberg-tables-in-s3-31n6>) (4 reactions)
+- **Data tool releases**: Latest: [ClickHouse v26.9.59.12-stable](<https://github.com/ClickHouse/ClickHouse/releases/tag/v26.9.59.12-stable>) (today)
+- **Python package downloads**: Yesterday: `pandas` 26.8M, `openai` 16.1M, `pyarrow` 15.5M, `mcp` 15.3M
+- **Docker image pulls**: Most pulled since the last run: `library/postgres` (+25.3M)
+- **Data engineering articles**: Top: [Can Athena Write to an S3 Tables Table While PutRows Keeps Streaming into It? I Tested It](<https://dev.to/aws-builders/can-athena-write-to-an-s3-tables-table-while-putrows-keeps-streaming-into-it-i-tested-it-4fmi>) (8 reactions)
 
 ### Tech pulse
 
-- **Hacker News front page**: Top: [The end of Anna's Archive](<https://news.ycombinator.com/item?id=50924202>) (1365 points)
+- **Hacker News front page**: Top: [The end of Anna's Archive](<https://news.ycombinator.com/item?id=50924202>) (3779 points)
 - **Platform status**: Degraded: [Cloudflare: Partially Degraded Service](<https://www.cloudflarestatus.com>)
-- **Known exploited vulnerabilities**: 20 added in the week to 2026-12-16. Newest: [CVE-2026-86934](<https://nvd.nist.gov/vuln/detail/CVE-2026-86934>) (Claris FileMaker Server)
-- **Most-read Wikipedia articles**: Most read: [Avengers: Doomsday](<https://en.wikipedia.org/wiki/Avengers%3A_Doomsday>) (595.0K), [Killing of JonBenét Ramsey](<https://en.wikipedia.org/wiki/Killing_of_JonBen%C3%A9t_Ramsey>) (238.6K), [.xxx](<https://en.wikipedia.org/wiki/.xxx>) (176.0K)
+- **Known exploited vulnerabilities**: 20 added in the week to 2026-12-17. Newest: [CVE-2026-154269](<https://nvd.nist.gov/vuln/detail/CVE-2026-154269>) (Drupal Core)
+- **Most-read Wikipedia articles**: Most read: [Avengers: Doomsday](<https://en.wikipedia.org/wiki/Avengers%3A_Doomsday>) (1.5M), [Ah Meng](<https://en.wikipedia.org/wiki/Ah_Meng>) (383.7K), [.xxx](<https://en.wikipedia.org/wiki/.xxx>) (221.7K)
 
 ### World signals
 
-- **Weather in cloud-region cities**: Dallas 19°C / 4°C, clear. Hottest: Mumbai (ap-south-1) 31°C. Coldest: Columbus, OH (us-east-2) -1°C
-- **Air quality in cloud-region cities**: Worst air: Mumbai (AQI 166). Cleanest: Boardman, OR (AQI 27)
-- **Earthquakes**: 47 quakes of M2.5+ in 24h. Largest: [M5.7 Rat Islands, Aleutian Islands, Alaska](<https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6me>)
+- **Weather in cloud-region cities**: Dallas 13°C / 4°C, mostly clear. Hottest: Singapore (ap-southeast-1) 32°C. Coldest: Ashburn, VA (us-east-1) -4°C
+- **Air quality in cloud-region cities**: Worst air: Mumbai (AQI 158). Cleanest: Dallas (AQI 27)
+- **Earthquakes**: 43 quakes of M2.5+ in 24h. Largest: [M5.7 Rat Islands, Aleutian Islands, Alaska](<https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6me>)
 - **Natural hazards**: 8 open events: 4 sea and lake ice, 2 severe storms, 2 wildfires
-- **Exchange rates**: 1 USD = 0.9342 EUR, 0.7837 GBP, 92.1 INR, 162 JPY, 19.86 MXN (ECB, 2026-12-16)
+- **Exchange rates**: 1 USD = 0.9336 EUR, 0.7828 GBP, 92.3 INR, 161.2 JPY, 19.86 MXN (ECB, 2026-12-17)
 
 ## Sources
 
@@ -68,7 +68,7 @@ A GitHub Actions job runs it every morning. It fetches the feeds in parallel, re
 | [`wikipedia_top_pages`](data/wikipedia_top_pages) | Yesterday's 25 most-viewed English Wikipedia articles, from the Wikimedia pageviews API. [↗](<https://wikimedia.org/api/rest_v1/>) | 25 | ✅ ok |
 | [`cloud_region_weather`](data/cloud_region_weather) | Today's forecast for Dallas and the cities behind nine major AWS regions. [↗](<https://open-meteo.com/>) | 10 | ✅ ok |
 | [`air_quality`](data/air_quality) | Current US AQI, PM2.5, PM10 and ozone for the same cities. [↗](<https://open-meteo.com/en/docs/air-quality-api>) | 10 | ✅ ok |
-| [`earthquakes`](data/earthquakes) | Every magnitude 2.5+ earthquake in the past 24 hours, from the USGS feed. [↗](<https://earthquake.usgs.gov/earthquakes/feed/>) | 47 | ✅ ok |
+| [`earthquakes`](data/earthquakes) | Every magnitude 2.5+ earthquake in the past 24 hours, from the USGS feed. [↗](<https://earthquake.usgs.gov/earthquakes/feed/>) | 43 | ✅ ok |
 | [`natural_events`](data/natural_events) | Open wildfires, storms, volcanoes and other events NASA EONET tracked this week. [↗](<https://eonet.gsfc.nasa.gov/>) | 8 | ✅ ok |
 | [`fx_rates`](data/fx_rates) | European Central Bank reference rates against the US dollar. [↗](<https://frankfurter.dev/>) | 29 | ✅ ok |
 
@@ -78,6 +78,7 @@ Last 14 runs, newest first.
 
 | Date | Sources ok | Rows | Failed |
 | --- | ---: | ---: | --- |
+| 2026-12-17 | 21/21 | 910 | none |
 | 2026-12-16 | 21/21 | 914 | none |
 | 2026-12-15 | 21/21 | 900 | none |
 | 2026-12-14 | 21/21 | 911 | none |
@@ -91,7 +92,6 @@ Last 14 runs, newest first.
 | 2026-12-05 | 21/21 | 909 | none |
 | 2026-12-04 | 21/21 | 938 | none |
 | 2026-12-03 | 20/21 | 906 | none |
-| 2026-12-02 | 19/21 | 869 | `arxiv_agent_papers`, `natural_events` |
 
 ## How it works
 
