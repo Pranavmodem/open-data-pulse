@@ -9,40 +9,40 @@ A small data pipeline that takes a daily snapshot of 21 public feeds: AI researc
 
 A GitHub Actions job runs it every morning. It fetches the feeds in parallel, retries what fails, writes one date-partitioned JSONL file per feed, records a run manifest, and rebuilds this README.
 
-**Last run:** 2026-12-19 17:41 UTC
+**Last run:** 2026-12-20 17:49 UTC
 
 ## Today's digest
 
 ### AI and agents
 
 - **arXiv agent papers**: 30 new papers. Newest: [FrontierCutBench: Benchmarking AI Agents for Professional Video Editing and Creation](<https://arxiv.org/abs/2612.29424v1>)
-- **Hugging Face daily papers**: Top: [ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments](<https://huggingface.co/papers/2612.28817>) (80 upvotes)
-- **Hugging Face trending models**: #1: [deepseek-ai/DeepSeek-V4.1-Flash-1214](<https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214>) (image-text-to-text, 4.0K likes)
-- **Hugging Face trending datasets**: #1: [google/physical-engineerings-last-exam](<https://huggingface.co/datasets/google/physical-engineerings-last-exam>) (957.5K downloads)
-- **LLM catalog and prices**: 479 models, 8 new since the last run: Prime Intellect: INTELLECT-4, Prime Intellect: INTELLECT-4 (free), Meta: Muse Glimmer 1.5 and 5 more
-- **New agent and MCP repos**: Top new repo: [walidboulanouar/freefall](<https://github.com/walidboulanouar/freefall>) (33.2K stars in under a week)
-- **Agent framework releases**: Latest: [CrewAI 1.15.54](<https://github.com/crewAIInc/crewAI/releases/tag/1.15.54>) (today)
-- **AI SDK downloads (npm)**: Most downloaded: `@modelcontextprotocol/sdk` 15.3M, `@anthropic-ai/sdk` 12.5M, `openai` 10.1M
+- **Hugging Face daily papers**: Top: [AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks](<https://huggingface.co/papers/2612.23279>) (94 upvotes)
+- **Hugging Face trending models**: #1: [deepseek-ai/DeepSeek-V4.1-Flash-1214](<https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214>) (image-text-to-text, 4.2K likes)
+- **Hugging Face trending datasets**: #1: [google/physical-engineerings-last-exam](<https://huggingface.co/datasets/google/physical-engineerings-last-exam>) (924.7K downloads)
+- **LLM catalog and prices**: 479 models. Newest: Prime Intellect: INTELLECT-4 (1.0M context, $0.1 in / $0.4 out per 1M tokens)
+- **New agent and MCP repos**: Top new repo: [walidboulanouar/freefall](<https://github.com/walidboulanouar/freefall>) (35.7K stars in under a week)
+- **Agent framework releases**: Latest: [CrewAI 1.15.54](<https://github.com/crewAIInc/crewAI/releases/tag/1.15.54>) (1d ago)
+- **AI SDK downloads (npm)**: Most downloaded: `@modelcontextprotocol/sdk` 9.1M, `@anthropic-ai/sdk` 7.7M, `openai` 6.2M
 
 ### Data engineering
 
-- **Data tool releases**: Latest: [ClickHouse v26.8.70.13-lts](<https://github.com/ClickHouse/ClickHouse/releases/tag/v26.8.70.13-lts>) (today)
-- **Python package downloads**: Yesterday: `pandas` 28.5M, `pyarrow` 15.2M, `openai` 14.7M, `mcp` 14.6M
-- **Docker image pulls**: Most pulled since the last run: `library/postgres` (+19.5M)
-- **Data engineering articles**: Top: [My LightGBM job looked like 6.5 GB after loading. Sampling every 0.5 s showed a 13.1 GB peak](<https://dev.to/thomasmetz/my-lightgbm-job-looked-like-65-gb-after-loading-sampling-every-05-s-showed-a-131-gb-peak-250n>) (1 reactions)
+- **Data tool releases**: Latest: [ClickHouse v26.8.71.3-lts](<https://github.com/ClickHouse/ClickHouse/releases/tag/v26.8.71.3-lts>) (today)
+- **Python package downloads**: Yesterday: `pandas` 20.3M, `mcp` 11.5M, `pyarrow` 10.5M, `openai` 10.3M
+- **Docker image pulls**: Most pulled since the last run: `library/postgres` (+17.1M)
+- **Data engineering articles**: Top: [Why EventBridge Scheduler often fails your production data jobs](<https://dev.to/aniketsoni/why-eventbridge-scheduler-often-fails-your-production-data-jobs-f6>) (1 reactions)
 
 ### Tech pulse
 
-- **Hacker News front page**: Top: [Anna's Archive Torrent Swarm Triage](<https://news.ycombinator.com/item?id=50955002>) (1384 points)
-- **Platform status**: Degraded: [Cloudflare: Partially Degraded Service](<https://www.cloudflarestatus.com>)
+- **Hacker News front page**: Top: [Anthropic is becoming one of the greatest threats to scientific freedom](<https://news.ycombinator.com/item?id=50965083>) (2779 points)
+- **Platform status**: Degraded: [Cloudflare: Partially Degraded Service](<https://www.cloudflarestatus.com>); [Anthropic: Partially Degraded Service](<https://status.anthropic.com>)
 - **Known exploited vulnerabilities**: 20 added in the week to 2026-12-18. Newest: [CVE-2026-155117](<https://nvd.nist.gov/vuln/detail/CVE-2026-155117>) (Mitel MiCollab)
-- **Most-read Wikipedia articles**: Most read: [Avengers: Doomsday](<https://en.wikipedia.org/wiki/Avengers%3A_Doomsday>) (1.4M), [.xxx](<https://en.wikipedia.org/wiki/.xxx>) (315.0K), [Dune: Part Three](<https://en.wikipedia.org/wiki/Dune%3A_Part_Three>) (294.0K)
+- **Most-read Wikipedia articles**: Most read: [Avengers: Doomsday](<https://en.wikipedia.org/wiki/Avengers%3A_Doomsday>) (1.1M), [Dune: Part Three](<https://en.wikipedia.org/wiki/Dune%3A_Part_Three>) (330.0K), [Going postal](<https://en.wikipedia.org/wiki/Going_postal>) (249.4K)
 
 ### World signals
 
-- **Weather in cloud-region cities**: Dallas 16°C / 1°C, mostly clear. Hottest: Mumbai (ap-south-1) 34°C. Coldest: Ashburn, VA (us-east-1) -1°C
-- **Air quality in cloud-region cities**: Worst air: Mumbai (AQI 169). Cleanest: Dublin (AQI 20)
-- **Earthquakes**: 48 quakes of M2.5+ in 24h. Largest: [M5.7 252 km SE of Masohi, Indonesia](<https://earthquake.usgs.gov/earthquakes/eventpage/us7000u78j>)
+- **Weather in cloud-region cities**: Dallas 17°C / 6°C, fog. Hottest: Mumbai (ap-south-1) 34°C. Coldest: Ashburn, VA (us-east-1) -2°C
+- **Air quality in cloud-region cities**: Worst air: Mumbai (AQI 235). Cleanest: Boardman, OR (AQI 22)
+- **Earthquakes**: 48 quakes of M2.5+ in 24h. Largest: [M5.8 South Sandwich Islands region](<https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7ci>)
 - **Natural hazards**: 11 open events: 5 sea and lake ice, 4 wildfires, 2 severe storms
 - **Exchange rates**: 1 USD = 0.9342 EUR, 0.7815 GBP, 92.31 INR, 161.5 JPY, 19.99 MXN (ECB, 2026-12-18)
 
@@ -61,7 +61,7 @@ A GitHub Actions job runs it every morning. It fetches the feeds in parallel, re
 | [`data_tool_releases`](data/data_tool_releases) | Latest stable release of the core lakehouse, streaming, orchestration and query engines. [↗](<https://github.com/>) | 13 | ✅ ok |
 | [`pypi_downloads`](data/pypi_downloads) | Daily, weekly and monthly PyPI downloads for data and AI libraries. [↗](<https://pypistats.org/>) | 16 | ✅ ok |
 | [`docker_pulls`](data/docker_pulls) | Total Docker Hub pulls for data-platform images, with the change since the last run. [↗](<https://hub.docker.com/>) | 11 | ✅ ok |
-| [`devto_data_engineering`](data/devto_data_engineering) | Today's top dev.to articles tagged dataengineering. [↗](<https://dev.to/t/dataengineering>) | 20 | ✅ ok |
+| [`devto_data_engineering`](data/devto_data_engineering) | Today's top dev.to articles tagged dataengineering. [↗](<https://dev.to/t/dataengineering>) | 11 | ✅ ok |
 | [`hackernews_front_page`](data/hackernews_front_page) | The 30 stories on the Hacker News front page at snapshot time. [↗](<https://news.ycombinator.com/>) | 30 | ✅ ok |
 | [`cloud_status`](data/cloud_status) | Live status and open incidents for the data and AI platforms teams depend on. [↗](<https://www.atlassian.com/software/statuspage>) | 8 | ✅ ok |
 | [`cisa_kev`](data/cisa_kev) | The 20 newest entries in CISA's catalog of vulnerabilities exploited in the wild. [↗](<https://www.cisa.gov/known-exploited-vulnerabilities-catalog>) | 20 | ✅ ok |
@@ -78,6 +78,7 @@ Last 14 runs, newest first.
 
 | Date | Sources ok | Rows | Failed |
 | --- | ---: | ---: | --- |
+| 2026-12-20 | 21/21 | 915 | none |
 | 2026-12-19 | 21/21 | 924 | none |
 | 2026-12-18 | 21/21 | 904 | none |
 | 2026-12-17 | 21/21 | 910 | none |
@@ -91,7 +92,6 @@ Last 14 runs, newest first.
 | 2026-12-09 | 21/21 | 908 | none |
 | 2026-12-08 | 21/21 | 918 | none |
 | 2026-12-06 | 21/21 | 911 | none |
-| 2026-12-05 | 21/21 | 909 | none |
 
 ## How it works
 
