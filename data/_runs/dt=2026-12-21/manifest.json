@@ -1,0 +1,174 @@
+{
+  "run_date": "2026-12-21",
+  "finished_at": "2026-12-21T21:42:22+00:00",
+  "results": [
+    {
+      "source": "arxiv_agent_papers",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.39,
+      "highlight": "30 new papers. Newest: [AuroRUA: Training VLMs into Open-Source Robot-Use Agents with Reflective Fine-Tuning](<https://arxiv.org/abs/2612.31345v1>)",
+      "error": null
+    },
+    {
+      "source": "hf_daily_papers",
+      "status": "ok",
+      "rows": 50,
+      "seconds": 0.1,
+      "highlight": "Top: [Demystifying Thinking With Images](<https://huggingface.co/papers/2612.12272>) (132 upvotes)",
+      "error": null
+    },
+    {
+      "source": "hf_trending_models",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.07,
+      "highlight": "#1: [mistralai/NemoChonk-Nano-95B-A7B-Preview](<https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview>) (image-text-to-text, 2.2K likes)",
+      "error": null
+    },
+    {
+      "source": "hf_trending_datasets",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.08,
+      "highlight": "#1: [google/physical-engineerings-last-exam](<https://huggingface.co/datasets/google/physical-engineerings-last-exam>) (866.6K downloads)",
+      "error": null
+    },
+    {
+      "source": "llm_catalog",
+      "status": "ok",
+      "rows": 488,
+      "seconds": 0.08,
+      "highlight": "488 models, 9 new since the last run: OpenAI: GPT-6.2 Cyber, Anthropic: Claude Opus 5.6, Anthropic: Claude Sonnet 5.6 and 6 more",
+      "error": null
+    },
+    {
+      "source": "github_agent_repos",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 4.36,
+      "highlight": "Top new repo: [walidboulanouar/freefall](<https://github.com/walidboulanouar/freefall>) (38.4K stars in under a week)",
+      "error": null
+    },
+    {
+      "source": "ai_framework_releases",
+      "status": "ok",
+      "rows": 13,
+      "seconds": 2.89,
+      "highlight": "Latest: [LangChain langchain-core==1.9.6](<https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.6>) (today)",
+      "error": null
+    },
+    {
+      "source": "ai_sdk_downloads",
+      "status": "ok",
+      "rows": 11,
+      "seconds": 2.38,
+      "highlight": "Most downloaded: `@modelcontextprotocol/sdk` 8.9M, `@anthropic-ai/sdk` 7.6M, `openai` 5.9M",
+      "error": null
+    },
+    {
+      "source": "data_tool_releases",
+      "status": "ok",
+      "rows": 13,
+      "seconds": 4.74,
+      "highlight": "Latest: [Apache Arrow apache-arrow-27.0.0](<https://github.com/apache/arrow/releases/tag/apache-arrow-27.0.0>) (today)",
+      "error": null
+    },
+    {
+      "source": "pypi_downloads",
+      "status": "ok",
+      "rows": 16,
+      "seconds": 18.71,
+      "highlight": "Yesterday: `pandas` 19.4M, `mcp` 10.7M, `pyarrow` 10.3M, `openai` 9.8M",
+      "error": null
+    },
+    {
+      "source": "docker_pulls",
+      "status": "ok",
+      "rows": 11,
+      "seconds": 0.63,
+      "highlight": "Most pulled since the last run: `library/postgres` (+30.1M)",
+      "error": null
+    },
+    {
+      "source": "devto_data_engineering",
+      "status": "ok",
+      "rows": 11,
+      "seconds": 0.02,
+      "highlight": "Top: [Why EventBridge Scheduler often fails your production data jobs](<https://dev.to/aniketsoni/why-eventbridge-scheduler-often-fails-your-production-data-jobs-f6>) (1 reactions)",
+      "error": null
+    },
+    {
+      "source": "hackernews_front_page",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.21,
+      "highlight": "Top: [Opus 5.6 and Sonnet 5.6](<https://news.ycombinator.com/item?id=50995718>) (630 points)",
+      "error": null
+    },
+    {
+      "source": "cloud_status",
+      "status": "ok",
+      "rows": 8,
+      "seconds": 1.16,
+      "highlight": "Degraded: [Cloudflare: Partially Degraded Service](<https://www.cloudflarestatus.com>)",
+      "error": null
+    },
+    {
+      "source": "cisa_kev",
+      "status": "ok",
+      "rows": 20,
+      "seconds": 0.38,
+      "highlight": "20 added in the week to 2026-12-18. Newest: [CVE-2026-155117](<https://nvd.nist.gov/vuln/detail/CVE-2026-155117>) (Mitel MiCollab)",
+      "error": null
+    },
+    {
+      "source": "wikipedia_top_pages",
+      "status": "ok",
+      "rows": 25,
+      "seconds": 0.05,
+      "highlight": "Most read: [Avengers: Doomsday](<https://en.wikipedia.org/wiki/Avengers%3A_Doomsday>) (1.0M), [Bigg Boss (Hindi TV series) season 20](<https://en.wikipedia.org/wiki/Bigg_Boss_%28Hindi_TV_series%29_season_20>) (622.7K), [Dune: Part Three](<https://en.wikipedia.org/wiki/Dune%3A_Part_Three>) (327.6K)",
+      "error": null
+    },
+    {
+      "source": "cloud_region_weather",
+      "status": "ok",
+      "rows": 10,
+      "seconds": 0.08,
+      "highlight": "Dallas 18°C / 14°C, overcast. Hottest: São Paulo (sa-east-1) 32°C. Coldest: Tokyo (ap-northeast-1) -0°C",
+      "error": null
+    },
+    {
+      "source": "air_quality",
+      "status": "ok",
+      "rows": 10,
+      "seconds": 0.43,
+      "highlight": "Worst air: Mumbai (AQI 165). Cleanest: Ashburn, VA (AQI 29)",
+      "error": null
+    },
+    {
+      "source": "earthquakes",
+      "status": "ok",
+      "rows": 41,
+      "seconds": 0.02,
+      "highlight": "41 quakes of M2.5+ in 24h. Largest: [M5.5 54 km W of Atka, Alaska](<https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7qu>)",
+      "error": null
+    },
+    {
+      "source": "natural_events",
+      "status": "ok",
+      "rows": 11,
+      "seconds": 2.29,
+      "highlight": "11 open events: 5 wildfires, 5 sea and lake ice, 1 severe storms",
+      "error": null
+    },
+    {
+      "source": "fx_rates",
+      "status": "ok",
+      "rows": 29,
+      "seconds": 0.16,
+      "highlight": "1 USD = 0.934 EUR, 0.7821 GBP, 92.38 INR, 161.6 JPY, 19.98 MXN (ECB, 2026-12-21)",
+      "error": null
+    }
+  ]
+}
