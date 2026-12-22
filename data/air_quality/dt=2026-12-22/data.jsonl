@@ -1,0 +1,10 @@
+{"city": "Dallas", "measured_at": "2026-12-22T19:00", "ozone": 80.0, "pm10": 5.3, "pm2_5": 4.7, "region": "DFW", "us_aqi": 27}
+{"city": "Ashburn, VA", "measured_at": "2026-12-22T19:00", "ozone": 47.0, "pm10": 12.4, "pm2_5": 10.5, "region": "us-east-1", "us_aqi": 53}
+{"city": "Columbus, OH", "measured_at": "2026-12-22T19:00", "ozone": 71.0, "pm10": 8.2, "pm2_5": 8.0, "region": "us-east-2", "us_aqi": 57}
+{"city": "Boardman, OR", "measured_at": "2026-12-22T19:00", "ozone": 58.0, "pm10": 6.0, "pm2_5": 5.4, "region": "us-west-2", "us_aqi": 27}
+{"city": "São Paulo", "measured_at": "2026-12-22T19:00", "ozone": 145.0, "pm10": 8.7, "pm2_5": 8.6, "region": "sa-east-1", "us_aqi": 163}
+{"city": "Dublin", "measured_at": "2026-12-22T19:00", "ozone": 58.0, "pm10": 11.9, "pm2_5": 4.9, "region": "eu-west-1", "us_aqi": 26}
+{"city": "Frankfurt", "measured_at": "2026-12-22T19:00", "ozone": 1.0, "pm10": 23.3, "pm2_5": 19.0, "region": "eu-central-1", "us_aqi": 64}
+{"city": "Mumbai", "measured_at": "2026-12-22T19:00", "ozone": 68.0, "pm10": 54.4, "pm2_5": 53.0, "region": "ap-south-1", "us_aqi": 155}
+{"city": "Singapore", "measured_at": "2026-12-22T19:00", "ozone": 30.0, "pm10": 8.6, "pm2_5": 7.8, "region": "ap-southeast-1", "us_aqi": 63}
+{"city": "Tokyo", "measured_at": "2026-12-22T19:00", "ozone": 0.0, "pm10": 51.3, "pm2_5": 50.2, "region": "ap-northeast-1", "us_aqi": 153}
