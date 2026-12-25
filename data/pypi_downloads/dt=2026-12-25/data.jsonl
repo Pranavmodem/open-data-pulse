@@ -1,0 +1,16 @@
+{"last_day": 24863619, "last_month": 756742059, "last_week": 171300404, "package": "pandas"}
+{"last_day": 16112173, "last_month": 410541511, "last_week": 102984733, "package": "mcp"}
+{"last_day": 14321010, "last_month": 416775045, "last_week": 96345474, "package": "openai"}
+{"last_day": 13418143, "last_month": 407135759, "last_week": 92121830, "package": "pyarrow"}
+{"last_day": 7749920, "last_month": 223848464, "last_week": 52032311, "package": "anthropic"}
+{"last_day": 5958950, "last_month": 175042633, "last_week": 42821144, "package": "langchain"}
+{"last_day": 4401214, "last_month": 133791529, "last_week": 33266283, "package": "duckdb"}
+{"last_day": 3372262, "last_month": 106510996, "last_week": 24029936, "package": "sqlglot"}
+{"last_day": 2681387, "last_month": 84797409, "last_week": 18150382, "package": "polars"}
+{"last_day": 1502158, "last_month": 47735633, "last_week": 10759251, "package": "pyspark"}
+{"last_day": 789071, "last_month": 24760514, "last_week": 5809805, "package": "pyiceberg"}
+{"last_day": 691160, "last_month": 24600121, "last_week": 5313485, "package": "dbt-core"}
+{"last_day": 598721, "last_month": 18683344, "last_week": 4281045, "package": "great-expectations"}
+{"last_day": 358553, "last_month": 11778931, "last_week": 2733373, "package": "deltalake"}
+{"last_day": 246068, "last_month": 10629475, "last_week": 2241360, "package": "dagster"}
+{"last_day": 152927, "last_month": 5152726, "last_week": 1125325, "package": "apache-airflow"}

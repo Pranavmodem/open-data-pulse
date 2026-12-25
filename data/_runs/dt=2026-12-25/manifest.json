@@ -1,0 +1,174 @@
+{
+  "run_date": "2026-12-25",
+  "finished_at": "2026-12-25T19:21:37+00:00",
+  "results": [
+    {
+      "source": "arxiv_agent_papers",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.37,
+      "highlight": "30 new papers. Newest: [RSIBench: Can AI Agents Improve Their Own Harnesses?](<https://arxiv.org/abs/2612.41450v1>)",
+      "error": null
+    },
+    {
+      "source": "hf_daily_papers",
+      "status": "ok",
+      "rows": 50,
+      "seconds": 0.18,
+      "highlight": "Top: [3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements](<https://huggingface.co/papers/2612.41291>) (92 upvotes)",
+      "error": null
+    },
+    {
+      "source": "hf_trending_models",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.12,
+      "highlight": "#1: [meta-models/Muse-Glimmer-1.5-30B](<https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B>) (image-text-to-text, 1.9K likes)",
+      "error": null
+    },
+    {
+      "source": "hf_trending_datasets",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.12,
+      "highlight": "#1: [aimar00/OpenFrontier-10K](<https://huggingface.co/datasets/aimar00/OpenFrontier-10K>) (2.0K downloads)",
+      "error": null
+    },
+    {
+      "source": "llm_catalog",
+      "status": "ok",
+      "rows": 490,
+      "seconds": 0.22,
+      "highlight": "490 models, 1 new since the last run: MoonshotAI: Kimi K3.2 Flash",
+      "error": null
+    },
+    {
+      "source": "github_agent_repos",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 4.74,
+      "highlight": "Top new repo: [Bndrwe/bob](<https://github.com/Bndrwe/bob>) (4.0K stars in under a week)",
+      "error": null
+    },
+    {
+      "source": "ai_framework_releases",
+      "status": "ok",
+      "rows": 13,
+      "seconds": 4.0,
+      "highlight": "Latest: [vLLM v0.36.0](<https://github.com/vllm-project/vllm/releases/tag/v0.36.0>) (today)",
+      "error": null
+    },
+    {
+      "source": "ai_sdk_downloads",
+      "status": "ok",
+      "rows": 11,
+      "seconds": 1.5,
+      "highlight": "Most downloaded: `@modelcontextprotocol/sdk` 15.3M, `@anthropic-ai/sdk` 12.5M, `openai` 9.2M",
+      "error": null
+    },
+    {
+      "source": "data_tool_releases",
+      "status": "ok",
+      "rows": 13,
+      "seconds": 5.96,
+      "highlight": "Latest: [ClickHouse v26.8.76.5-lts](<https://github.com/ClickHouse/ClickHouse/releases/tag/v26.8.76.5-lts>) (today)",
+      "error": null
+    },
+    {
+      "source": "pypi_downloads",
+      "status": "ok",
+      "rows": 16,
+      "seconds": 19.87,
+      "highlight": "Yesterday: `pandas` 24.9M, `mcp` 16.1M, `openai` 14.3M, `pyarrow` 13.4M",
+      "error": null
+    },
+    {
+      "source": "docker_pulls",
+      "status": "ok",
+      "rows": 11,
+      "seconds": 1.38,
+      "highlight": "Most pulled since the last run: `library/postgres` (+22.3M)",
+      "error": null
+    },
+    {
+      "source": "devto_data_engineering",
+      "status": "ok",
+      "rows": 20,
+      "seconds": 0.18,
+      "highlight": "Top: [Serverless Data Pipelines Are a Trap Below 1 TB](<https://dev.to/aws-builders/serverless-data-pipelines-are-a-trap-below-1-tb-mhc>) (1 reactions)",
+      "error": null
+    },
+    {
+      "source": "hackernews_front_page",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.26,
+      "highlight": "Top: [Open-source AI backers are organizing for a Washington fight](<https://news.ycombinator.com/item?id=51027595>) (1872 points)",
+      "error": null
+    },
+    {
+      "source": "cloud_status",
+      "status": "ok",
+      "rows": 8,
+      "seconds": 1.62,
+      "highlight": "Degraded: [Confluent Cloud: Partial System Outage](<https://status.confluent.cloud>); [Cloudflare: Partially Degraded Service](<https://www.cloudflarestatus.com>)",
+      "error": null
+    },
+    {
+      "source": "cisa_kev",
+      "status": "ok",
+      "rows": 20,
+      "seconds": 0.19,
+      "highlight": "19 added in the week to 2026-12-23. Newest: [CVE-2026-156442](<https://nvd.nist.gov/vuln/detail/CVE-2026-156442>) (Quantum CatDV)",
+      "error": null
+    },
+    {
+      "source": "wikipedia_top_pages",
+      "status": "ok",
+      "rows": 25,
+      "seconds": 0.09,
+      "highlight": "Most read: [Clint Eastwood](<https://en.wikipedia.org/wiki/Clint_Eastwood>) (892.2K), [.xxx](<https://en.wikipedia.org/wiki/.xxx>) (545.2K), [King (2026 film)](<https://en.wikipedia.org/wiki/King_%282026_film%29>) (536.7K)",
+      "error": null
+    },
+    {
+      "source": "cloud_region_weather",
+      "status": "ok",
+      "rows": 10,
+      "seconds": 0.19,
+      "highlight": "Dallas 15°C / -0°C, clear. Hottest: São Paulo (sa-east-1) 37°C. Coldest: Columbus, OH (us-east-2) -3°C",
+      "error": null
+    },
+    {
+      "source": "air_quality",
+      "status": "ok",
+      "rows": 10,
+      "seconds": 0.53,
+      "highlight": "Worst air: São Paulo (AQI 215). Cleanest: Ashburn, VA (AQI 29)",
+      "error": null
+    },
+    {
+      "source": "earthquakes",
+      "status": "ok",
+      "rows": 33,
+      "seconds": 0.13,
+      "highlight": "33 quakes of M2.5+ in 24h. Largest: [M5.1 173 km ESE of Gizo, Solomon Islands](<https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8fv>)",
+      "error": null
+    },
+    {
+      "source": "natural_events",
+      "status": "ok",
+      "rows": 2,
+      "seconds": 0.25,
+      "highlight": "2 open events: 1 severe storms, 1 wildfires",
+      "error": null
+    },
+    {
+      "source": "fx_rates",
+      "status": "ok",
+      "rows": 29,
+      "seconds": 0.18,
+      "highlight": "1 USD = 0.935 EUR, 0.7828 GBP, 92.89 INR, 161.9 JPY, 19.94 MXN (ECB, 2026-12-24)",
+      "error": null
+    }
+  ]
+}
