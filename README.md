@@ -155,6 +155,8 @@ ORDER BY dt, package;
 
 [`ask/`](ask) answers plain-English questions about the snapshots. It shows the SQL it ran and links to the exact lines in `data/` the answer came from. When the data can't answer, it says so.
 
+**[Try it in your browser](https://pranavmodem.github.io/open-data-pulse/).** That copy is plain files, rebuilt after every daily run. It answers prepared questions only and never calls Claude. Run it yourself to ask your own.
+
 ```mermaid
 flowchart LR
   q["question"] --> plan["Claude writes SQL<br/>and a sentence with blanks"]
@@ -179,7 +181,7 @@ pip install -e ".[ask]"
 uvicorn ask.app:app --port 8000
 ```
 
-The page shows all 21 feeds beside the question box, and one slider replays every day. Without a Claude API credential it answers only the 60 test questions, using queries prepared in advance. Set `ANTHROPIC_API_KEY` to ask your own. `ASK_DAILY_USD` caps the daily spend (default 2) and `ASK_MODEL` picks the model. Behind a proxy, set `ASK_TRUSTED_PROXIES` to how many there are, or all visitors share one rate limit.
+The page shows all 21 feeds beside the question box, and one slider replays every day. Without a Claude API credential it answers only prepared questions, using queries written in advance. `python -m ask.page site` writes that version to a folder as plain files. Set `ANTHROPIC_API_KEY` to ask your own. `ASK_DAILY_USD` caps the daily spend (default 2) and `ASK_MODEL` picks the model. Behind a proxy, set `ASK_TRUSTED_PROXIES` to how many there are, or all visitors share one rate limit.
 
 **How well it works:** Claude Opus 5.6 got all 60 test questions right in one run on December 27, 2026, for $0.31. It answered 40 with the right sources and refused the 20 the data can't answer. The test is small and its questions are clear ones, drafted with Claude's help and not yet reviewed by a person, so expect mistakes on vaguer questions. [`ask/evals`](ask/evals) has every question and answer.
 

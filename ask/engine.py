@@ -43,6 +43,7 @@ class Answer:
     columns: list[str] = field(default_factory=list)
     rows: list[list] = field(default_factory=list)
     truncated: bool = False
+    show_table: bool = False  # the sentence introduces the result instead of stating it
     citations: list[dict] = field(default_factory=list)
     cited_rows: int = 0  # how many source rows matched, of which `citations` shows the first few
     caveats: list[str] = field(default_factory=list)
@@ -94,6 +95,7 @@ def execute(question: str, plan: Plan, warehouse: Warehouse) -> Answer:
     text = _fill(plan.text, question, columns, rows) if rows else "No rows in the snapshots match this."
     return Answer(question, "answered", text, sql=checked.sql, columns=columns,
                   rows=[[_json(v) for v in row] for row in rows[:MAX_ROWS]], truncated=len(rows) > MAX_ROWS,
+                  show_table=len(rows) > 1 or bool(rows) and not _BLANK.search(plan.text),
                   citations=[{"row_id": i, "url": citation_url(i, warehouse.run_days)} for i in ids[:MAX_CITATIONS]], cited_rows=len(ids),
                   caveats=_caveats(checked, warehouse), cited_ids=ids)
 

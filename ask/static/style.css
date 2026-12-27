@@ -30,6 +30,8 @@ form label { display:block; font-weight:700; font-size:21px; margin-bottom:10px;
 #examples { list-style:none; margin:14px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
 #examples button { font-size:14px; text-align:left; border-color:#0f0f0f4d; padding:5px 10px; } #examples button:hover { border-color:#0f0f0f; background:#ffffff80; }
 
+#mode a { font-weight:500; }
+.close { list-style:none; margin:14px 0 0; padding:0; display:flex; flex-direction:column; align-items:flex-start; gap:6px; } .close button { text-align:left; }
 #out { flex:1; padding:20px; background:var(--card); display:flex; flex-direction:column; }
 .asked { margin:0 0 6px; color:var(--muted); }
 .said { font-size:27px; line-height:1.25; font-weight:700; margin:0; overflow-wrap:anywhere; letter-spacing:-.01em; }

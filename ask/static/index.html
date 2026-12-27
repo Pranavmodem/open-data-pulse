@@ -8,9 +8,9 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='4' fill='%23ffda57'/><path d='M4 11l3-5 2 3 3-5' stroke='%230f0f0f' stroke-width='2' fill='none'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="static/style.css">
 </head>
-<body>
+<body data-from="api/meta">
 <header>
   <h1>Ask the data</h1>
   <p id="totals"></p>
@@ -24,10 +24,10 @@
 <main>
   <section class="desk" aria-label="Ask a question">
     <form id="form">
-      <label for="q">Ask anything about these 21 feeds</label>
+      <label for="q" id="ask-label">Ask anything about these 21 feeds</label>
       <div class="row"><input id="q" name="q" maxlength="300" autocomplete="off" required list="prepared" placeholder="Which city had the worst air quality?"><button type="submit">Ask</button></div>
       <datalist id="prepared"></datalist>
-      <p id="mode" hidden>Live questions are off on this copy. It answers 60 prepared questions, so start typing to pick one.</p>
+      <p id="mode" hidden>This page answers <span id="count"></span> prepared questions, with queries written in advance. Start typing to pick one, or <a href="https://github.com/Pranavmodem/open-data-pulse#ask-it-a-question">run it yourself</a> to ask Claude anything.</p>
       <ul id="examples" aria-label="Example questions"></ul>
     </form>
     <section id="out" aria-live="polite"></section>
@@ -51,6 +51,6 @@
   </section>
   <section class="scores"><h2>How well does it work?</h2><div id="score-body"></div></section>
 </main>
-<script src="/static/app.js"></script>
+<script src="static/app.js"></script>
 </body>
 </html>

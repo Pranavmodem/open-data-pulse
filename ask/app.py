@@ -8,7 +8,6 @@ with their prepared reference queries, and says so.
 
 from __future__ import annotations
 
-import json
 import os
 import time
 from collections import OrderedDict, defaultdict, deque
@@ -24,14 +23,11 @@ from pydantic import BaseModel, Field
 
 from ask.claude import ClaudePlanner, PlannerError, worst_call_usd
 from ask.engine import MAX_QUESTION, answer
-from ask.evals.run import RESULTS, reference
-from ask.feeds import overview
+from ask.page import page_data, prepared_answer, questions
 from ask.warehouse import Warehouse, load
 
 HERE = Path(__file__).parent
-EXAMPLES = ("quake-strongest", "aqi-average-top3", "status-worst", "no-snapshot-day", "polars-or-pandas")
 BUSY = "Other questions are being answered right now. Try again in a few seconds."
-OPENING = "events-by-category"  # shown when the page loads, without calling the model
 
 
 class Question(BaseModel):
@@ -41,10 +37,8 @@ class Question(BaseModel):
 def create_app(warehouse: Warehouse | None = None, make_planner: Callable[[Warehouse], object] | None = None,
                daily_usd: float = 2.0, per_minute: int = 6, at_once: int = 3, trusted_proxies: int = 0) -> FastAPI:
     warehouse = warehouse or load()
-    questions = {q["id"]: q for q in json.loads((HERE / "evals/questions.json").read_text())["questions"]}
-    prepared = {_key(q["question"]): q for q in questions.values()}
-    feeds = overview(warehouse, questions)
-    opening = answer(questions[OPENING]["question"], reference(questions[OPENING]), warehouse).as_dict() | {"source": "reference"}
+    prepared = {_key(q["question"]): q for q in questions().values()}
+    data = page_data(warehouse, live=make_planner is not None)
     answers: OrderedDict[str, dict] = OrderedDict()
     recent: dict[str, deque] = defaultdict(deque)
     spent = {"day": "", "usd": 0.0, "running": 0}
@@ -54,15 +48,7 @@ def create_app(warehouse: Warehouse | None = None, make_planner: Callable[[Wareh
 
     @app.get("/api/meta")
     def meta() -> dict:
-        results = json.loads(RESULTS.read_text()) if RESULTS.exists() else None
-        return {
-            "live": make_planner is not None,
-            "first_day": str(warehouse.first_day), "last_day": str(warehouse.last_day),
-            "snapshots": warehouse.snapshots, "rows": sum(rows for f in feeds for _, rows in f["status"]),
-            "feeds": feeds, "opening": opening, "prepared": [q["question"] for q in questions.values()],
-            "examples": [questions[i]["question"] for i in EXAMPLES],
-            "scores": results and {k: results[k] for k in ("model", "effort", "ran_at", "summary")},
-        }
+        return data
 
     @app.post("/api/ask")
     def ask(body: Question, request: Request) -> dict:
@@ -74,7 +60,7 @@ def create_app(warehouse: Warehouse | None = None, make_planner: Callable[[Wareh
         if make_planner is None:
             if key not in prepared:
                 raise HTTPException(503, "Live questions are switched off on this copy. Start typing to pick one of the prepared ones.")
-            return _remember(key, answer(body.question, reference(prepared[key]), warehouse).as_dict() | {"source": "reference"})
+            return _remember(key, prepared_answer(prepared[key], warehouse))
         if not slots.acquire(blocking=False):
             raise HTTPException(503, BUSY)
         try:

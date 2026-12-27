@@ -20,6 +20,7 @@ coverage.xml
 
 # packaging
 build/
+site/
 dist/
 *.egg-info/
 *.egg
