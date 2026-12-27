@@ -17,6 +17,25 @@ jobs:
           python-version: "3.12"
       - run: python -m unittest discover -v tests
 
+  ask:
+    name: assistant tests and evaluation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install -e ".[ask,test]"
+      - run: python -m unittest -v tests.test_ask
+      - name: Reference queries must score 60 of 60
+        run: python -m ask.evals.run --planner reference
+      - name: Saved model replies must still produce the published scores
+        if: hashFiles('ask/evals/recording.json') != ''
+        run: python -m ask.evals.run --planner replay --check
+
   live-run:
     name: live run against every feed
     needs: test

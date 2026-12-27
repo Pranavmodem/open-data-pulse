@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask open-data-pulse</title>
+<meta name="description" content="Ask about 21 daily public-data feeds and get an answer with its query and source records.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='4' fill='%23ffda57'/><path d='M4 11l3-5 2 3 3-5' stroke='%230f0f0f' stroke-width='2' fill='none'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>Ask the data</h1>
+  <p id="totals"></p>
+  <div class="scrub">
+    <label for="day">Snapshot <output id="day-name" for="day"></output></label>
+    <input id="day" type="range" min="0" max="0" value="0">
+  </div>
+  <a href="https://github.com/Pranavmodem/open-data-pulse">Source on GitHub</a>
+  <button id="theme" type="button">Night</button>
+</header>
+<main>
+  <section class="desk" aria-label="Ask a question">
+    <form id="form">
+      <label for="q">Ask anything about these 21 feeds</label>
+      <div class="row"><input id="q" name="q" maxlength="300" autocomplete="off" required list="prepared" placeholder="Which city had the worst air quality?"><button type="submit">Ask</button></div>
+      <datalist id="prepared"></datalist>
+      <p id="mode" hidden>Live questions are off on this copy. It answers 60 prepared questions, so start typing to pick one.</p>
+      <ul id="examples" aria-label="Example questions"></ul>
+    </form>
+    <section id="out" aria-live="polite"></section>
+  </section>
+  <section id="wall" aria-label="The 21 feeds"></section>
+  <section class="map">
+    <h2>Every feed, every day</h2>
+    <p class="legend"><b class="ai">AI and agents</b><b class="data">Data engineering</b><b class="tech">Tech pulse</b><b class="world">World signals</b></p>
+    <p class="legend"><i class="ok"></i>saved <i class="empty"></i>nothing to save <i class="failed"></i>failed <i class="missing"></i>never ran</p>
+    <div class="scroll"><div id="grid"></div></div>
+  </section>
+  <section class="how">
+    <h2>What happens to a question</h2>
+    <ol>
+      <li><b>Claude writes a query.</b> It sees your question and the table descriptions, never the feeds' text.</li>
+      <li><b>Code checks it.</b> Only one read-only query over known tables may run, with no access to files or the network.</li>
+      <li><b>The result fills the sentence.</b> The model leaves blanks, so it can't make up a number.</li>
+      <li><b>Every answer cites its records.</b> The links go to the exact lines in the repo.</li>
+      <li><b>Or it says no.</b> A day without a snapshot is never counted as zero.</li>
+    </ol>
+  </section>
+  <section class="scores"><h2>How well does it work?</h2><div id="score-body"></div></section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

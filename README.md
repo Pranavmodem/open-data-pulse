@@ -124,7 +124,7 @@ flowchart LR
 - **Dates follow the schedule.** GitHub can start a scheduled job hours late, even past midnight UTC. A late run keeps the date it was scheduled for, so it never replaces another day's data.
 - **Change detection.** A source can read its previous partition. The LLM catalog flags models that weren't there on the last run, and Docker pulls report the change since the last run.
 - **Run manifests.** `data/_runs/dt=<YYYY-MM-DD>/manifest.json` records the status, row count, duration and any error for every source.
-- **No dependencies.** Python standard library only.
+- **No dependencies.** The pipeline uses the Python standard library only.
 
 ## Query the data
 
@@ -150,6 +150,40 @@ FROM read_json_auto('data/pypi_downloads/*/data.jsonl', hive_partitioning = true
 WHERE package IN ('pyspark', 'polars', 'duckdb')
 ORDER BY dt, package;
 ```
+
+## Ask it a question
+
+[`ask/`](ask) answers plain-English questions about the snapshots. It shows the SQL it ran and links to the exact lines in `data/` the answer came from. When the data can't answer, it says so.
+
+```mermaid
+flowchart LR
+  q["question"] --> plan["Claude writes SQL<br/>and a sentence with blanks"]
+  schema["table descriptions<br/>no feed text"] --> plan
+  plan --> guard{"checks on the<br/>parsed SQL"}
+  guard -->|"rejected: one retry"| plan
+  guard --> db[("DuckDB<br/>no files, no network")]
+  db --> fill["fill the blanks<br/>from the result"]
+  db --> cite["link the source rows"]
+  fill --> answer
+  cite --> answer
+  plan -->|"can't be answered"| refuse["refusal"]
+```
+
+- **The model never sees the data.** It gets the question and the table descriptions, so text in a feed can't instruct it. Results never go back to it either.
+- **Numbers come from the query.** The model leaves blanks and code fills them in. A sentence that states a number of its own is rejected.
+- **A missing day is not a zero.** A question about a day without a snapshot is refused in code, whatever the model wrote.
+- **Only reads.** The SQL must parse as one `SELECT` over known tables with known functions, and the database has no access to files, the network or its own settings.
+
+```bash
+pip install -e ".[ask]"
+uvicorn ask.app:app --port 8000
+```
+
+The page shows all 21 feeds beside the question box, and one slider replays every day. Without a Claude API credential it answers only the 60 test questions, using queries prepared in advance. Set `ANTHROPIC_API_KEY` to ask your own. `ASK_DAILY_USD` caps the daily spend (default 2) and `ASK_MODEL` picks the model. Behind a proxy, set `ASK_TRUSTED_PROXIES` to how many there are, or all visitors share one rate limit.
+
+**How well it works:** not measured yet. [`ask/evals`](ask/evals) has 60 labeled questions, 20 of which the data can't answer, and the scores will be published there with the mistakes included.
+
+**Limits:** it answers one question at a time, with no follow-ups. It knows titles, not the text of papers or articles. The spending cap and rate limit live in memory, so they reset when the server restarts.
 
 ## Run it locally
 
