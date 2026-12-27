@@ -1,0 +1,11 @@
+{"image": "library/postgres", "last_updated": "2026-12-26T19:07:34.367896Z", "pull_count": 13582551844, "pulls_since_last_run": 20810265, "star_count": 15072}
+{"image": "library/redis", "last_updated": "2026-12-26T21:06:15.956367Z", "pull_count": 12067991355, "pulls_since_last_run": 5908418, "star_count": 13652}
+{"image": "apache/airflow", "last_updated": "2026-12-17T10:26:48.287972Z", "pull_count": 1797561863, "pulls_since_last_run": 1425348, "star_count": 641}
+{"image": "apache/spark", "last_updated": "2026-11-29T01:47:18.789204Z", "pull_count": 32988561, "pulls_since_last_run": 38751, "star_count": 102}
+{"image": "apache/kafka", "last_updated": "2026-12-25T09:32:08.054288Z", "pull_count": 70855145, "pulls_since_last_run": 215269, "star_count": 226}
+{"image": "confluentinc/cp-kafka", "last_updated": "2026-11-24T04:47:48.588735Z", "pull_count": 386263609, "pulls_since_last_run": 90811, "star_count": 544}
+{"image": "library/flink", "last_updated": "2026-12-16T09:01:11.557829Z", "pull_count": 98958066, "pulls_since_last_run": 10955, "star_count": 469}
+{"image": "clickhouse/clickhouse-server", "last_updated": "2026-12-27T14:53:54.670222Z", "pull_count": 411296281, "pulls_since_last_run": 892801, "star_count": 284}
+{"image": "trinodb/trino", "last_updated": "2026-11-30T19:52:42.811889Z", "pull_count": 33953964, "pulls_since_last_run": 92075, "star_count": 86}
+{"image": "apache/superset", "last_updated": "2026-12-27T17:30:46.106599Z", "pull_count": 612389065, "pulls_since_last_run": 101540, "star_count": 332}
+{"image": "ollama/ollama", "last_updated": "2026-12-24T23:30:53.050101Z", "pull_count": 218718749, "pulls_since_last_run": 376890, "star_count": 1631}
