@@ -30,6 +30,7 @@ from ask.warehouse import Warehouse, load
 
 HERE = Path(__file__).parent
 EXAMPLES = ("quake-strongest", "aqi-average-top3", "status-worst", "no-snapshot-day", "polars-or-pandas")
+BUSY = "Other questions are being answered right now. Try again in a few seconds."
 OPENING = "events-by-category"  # shown when the page loads, without calling the model
 
 
@@ -46,7 +47,7 @@ def create_app(warehouse: Warehouse | None = None, make_planner: Callable[[Wareh
     opening = answer(questions[OPENING]["question"], reference(questions[OPENING]), warehouse).as_dict() | {"source": "reference"}
     answers: OrderedDict[str, dict] = OrderedDict()
     recent: dict[str, deque] = defaultdict(deque)
-    spent = {"day": "", "usd": 0.0}
+    spent = {"day": "", "usd": 0.0, "running": 0}
     lock, slots = Lock(), BoundedSemaphore(at_once)
     reserve = 2 * worst_call_usd()  # a question makes at most two calls
     app = FastAPI(title="Ask open-data-pulse", docs_url=None, redoc_url=None)
@@ -75,18 +76,20 @@ def create_app(warehouse: Warehouse | None = None, make_planner: Callable[[Wareh
                 raise HTTPException(503, "Live questions are switched off on this copy. Start typing to pick one of the prepared ones.")
             return _remember(key, answer(body.question, reference(prepared[key]), warehouse).as_dict() | {"source": "reference"})
         if not slots.acquire(blocking=False):
-            raise HTTPException(503, "Several questions are being answered right now. Try again in a few seconds.")
-        planner = None
+            raise HTTPException(503, BUSY)
         try:
             _start(_visitor(request))
-            planner = make_planner(warehouse)
-            result = answer(body.question, planner, warehouse).as_dict() | {"source": "model"}
-        except (anthropic.APIError, PlannerError):
-            raise HTTPException(502, "The model couldn't be reached. Try again in a minute.") from None
+            planner = None
+            try:
+                planner = make_planner(warehouse)
+                result = answer(body.question, planner, warehouse).as_dict() | {"source": "model"}
+            except (anthropic.APIError, PlannerError):
+                raise HTTPException(502, "The model couldn't be reached. Try again in a minute.") from None
+            finally:
+                with lock:  # swap the reservation for the real cost
+                    spent["running"] -= 1
+                    spent["usd"] += planner.cost if planner else 0.0
         finally:
-            if planner is not None:
-                with lock:
-                    spent["usd"] += planner.cost - reserve  # swap the reservation for the real cost
             slots.release()
         return _remember(key, result) if result["status"] != "failed" else result
 
@@ -99,7 +102,7 @@ def create_app(warehouse: Warehouse | None = None, make_planner: Callable[[Wareh
 
     def _visitor(request: Request) -> str:
         """Who is asking. X-Forwarded-For can be forged on the left, so count in from the right."""
-        hops = [h.strip() for h in request.headers.get("x-forwarded-for", "").split(",") if h.strip()]
+        hops = [h.strip() for h in ",".join(request.headers.getlist("x-forwarded-for")).split(",") if h.strip()]
         if trusted_proxies and len(hops) >= trusted_proxies:
             return hops[-trusted_proxies]
         return request.client.host if request.client else "unknown"
@@ -109,16 +112,18 @@ def create_app(warehouse: Warehouse | None = None, make_planner: Callable[[Wareh
         now, today = time.monotonic(), time.strftime("%F", time.gmtime())
         with lock:
             if spent["day"] != today:
-                spent.update(day=today, usd=0.0)
+                spent.update(day=today, usd=0.0)  # questions still running keep their reservations
             if spent["usd"] + reserve > daily_usd:
                 raise HTTPException(503, "Today's budget for live questions is used up. The examples still work.")
+            if spent["usd"] + (spent["running"] + 1) * reserve > daily_usd:
+                raise HTTPException(503, BUSY)
             times = recent[visitor]
             while times and now - times[0] > 60:
                 times.popleft()
             if len(times) >= per_minute:
                 raise HTTPException(429, "That's a lot of questions. Wait a minute and try again.")
             times.append(now)
-            spent["usd"] += reserve
+            spent["running"] += 1
             for name in [n for n, t in recent.items() if now - t[-1] > 60]:
                 del recent[name]
 

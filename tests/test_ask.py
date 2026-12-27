@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import json
+import os
 import threading
 import unittest
 from collections import defaultdict
 from datetime import date
 from pathlib import Path
 from types import SimpleNamespace
+from unittest import mock
 
 try:
     import duckdb  # noqa: F401
@@ -16,6 +18,7 @@ except ImportError:
     raise unittest.SkipTest("needs the ask extra: pip install -e '.[ask]'")
 
 import anthropic
+import httpx
 
 from ask import guard
 from ask.claude import ClaudePlanner, PlannerError, worst_call_usd
@@ -202,7 +205,7 @@ class PlannerTest(unittest.TestCase):
     """Checks the request we send, using a stand-in client."""
 
     def setUp(self):
-        self.sent = []
+        self.sent, self.iterations = [], None
 
     def planner(self, *replies) -> ClaudePlanner:
         queue = list(replies)
@@ -210,7 +213,7 @@ class PlannerTest(unittest.TestCase):
         def create(**request):
             self.sent.append(request | {"messages": list(request["messages"])})
             stop, parsed = queue.pop(0)
-            usage = SimpleNamespace(input_tokens=1000, output_tokens=100, cache_read_input_tokens=0, cache_creation_input_tokens=0)
+            usage = SimpleNamespace(input_tokens=1000, output_tokens=100, cache_read_input_tokens=0, cache_creation_input_tokens=0, iterations=self.iterations)
             if isinstance(parsed, Exception):
                 raise parsed
             text = parsed if isinstance(parsed, str) else parsed.model_dump_json() if parsed else ""
@@ -241,6 +244,27 @@ class PlannerTest(unittest.TestCase):
         with self.assertRaises(anthropic.APITimeoutError):
             timeout.plan("Strongest earthquake?")
         self.assertGreaterEqual(timeout.cost, worst_call_usd())
+
+    def test_a_server_error_is_charged_and_a_rejected_request_is_not(self):
+        def cost_after(kind, code):
+            response = httpx.Response(code, request=httpx.Request("POST", "http://localhost"))
+            planner = self.planner(("", kind("no", response=response, body=None)))
+            with self.assertRaises(kind):
+                planner.plan("Strongest earthquake?")
+            return planner.cost
+        self.assertEqual(cost_after(anthropic.InternalServerError, 500), worst_call_usd())
+        self.assertEqual(cost_after(anthropic.RateLimitError, 429), 0)
+
+    def test_a_declined_attempt_and_its_fallback_are_both_charged(self):
+        self.iterations = [SimpleNamespace(model=m, input_tokens=1000, output_tokens=100, cache_read_input_tokens=0, cache_creation_input_tokens=0)
+                           for m in ("claude-opus-5-6", "claude-opus-4-8")]
+        planner = self.planner(("end_turn", plan()))
+        planner.plan("Strongest earthquake?")
+        self.assertAlmostEqual(planner.cost, (1000 * 4 + 100 * 20 + 1000 * 5 + 100 * 25) / 1e6)
+
+    def test_no_retry_hides_from_the_cap(self):
+        with mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": "not-a-real-key"}):
+            self.assertEqual(ClaudePlanner(WAREHOUSE).client.max_retries, 0)
 
     def test_the_model_never_sees_feed_text(self):
         prompt = self.planner().system
@@ -322,6 +346,44 @@ class AppTest(unittest.TestCase):
         gate.set()
         [t.join() for t in threads]
         self.assertEqual(codes, [200, 200])
+
+    def test_a_question_running_past_midnight_does_not_add_budget(self):
+        reserve, today = 2 * worst_call_usd(), ["2027-01-01"]
+        gate, inside = threading.Event(), threading.Event()
+
+        class Slow(Fixed):
+            cost = 0.6 * reserve
+
+            def plan(self, question):
+                inside.set()
+                gate.wait(10)
+                return globals()["plan"]()
+        client = self.client(Slow([]), daily_usd=1.5 * reserve)
+        post = lambda q: client.post("/api/ask", json={"question": q}).status_code
+        with mock.patch("ask.app.time.strftime", lambda *_: today[0]):
+            first = threading.Thread(target=post, args=("Quake before midnight?",))
+            first.start()
+            inside.wait(10)
+            today[0] = "2027-01-02"
+            during = post("Quake after midnight?")
+            gate.set()
+            first.join()
+            self.assertEqual((during, post("And another?")), (503, 503))
+
+    def test_a_planner_that_fails_to_start_gives_its_reservation_back(self):
+        from fastapi.testclient import TestClient
+        from ask.app import create_app
+
+        def broken(warehouse):
+            raise PlannerError("no")
+        client = TestClient(create_app(WAREHOUSE, broken, daily_usd=3 * worst_call_usd()))
+        self.assertEqual([client.post("/api/ask", json={"question": f"Quake {i}?"}).status_code for i in range(3)], [502] * 3)
+
+    def test_an_address_split_over_two_headers_does_not_reset_the_limit(self):
+        client = self.client(self.fixed(), per_minute=1, trusted_proxies=1)
+        codes = [client.post("/api/ask", json={"question": f"Quake {i}?"},
+                             headers=[("X-Forwarded-For", f"10.0.0.{i}"), ("X-Forwarded-For", "203.0.113.7")]).status_code for i in range(2)]
+        self.assertEqual(codes, [200, 429])
 
     def test_a_forged_address_does_not_reset_the_limit(self):
         client = self.client(self.fixed(), per_minute=1, trusted_proxies=1)

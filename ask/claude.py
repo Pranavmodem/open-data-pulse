@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+from types import SimpleNamespace
 
 import anthropic
 from pydantic import ValidationError
@@ -13,10 +14,12 @@ from ask.warehouse import Warehouse
 MODEL = os.environ.get("ASK_MODEL", "claude-opus-5-6")
 EFFORT = os.environ.get("ASK_EFFORT", "medium")
 # US dollars per million tokens: input, output, cache read, cache write. Used for the spending cap.
-PRICES = {"claude-opus-5-6": (4.00, 20.00, 0.20, 5.00)}
+PRICES = {"claude-opus-5-6": (4.00, 20.00, 0.20, 5.00), "claude-opus-4-8": (5.00, 25.00, 0.50, 6.25)}
+UNLISTED = (10.00, 50.00, 1.00, 12.50)  # charged for any other model, so the cap errs on the safe side
+FALLBACK = "claude-opus-4-8"  # what a declined question is assumed to be retried on when setting money aside
+COUNTS = {"input_tokens": "input", "output_tokens": "output", "cache_read_input_tokens": "cache_read", "cache_creation_input_tokens": "cache_write"}
 MAX_TOKENS = 8000
-MAX_RETRIES = 1
-MAX_PROMPT_TOKENS = 12_000  # well above the real prompt, which is mostly table descriptions
+MAX_PROMPT_TOKENS = 16_000  # the prompt is about 4,000, and a retry adds the first reply of up to MAX_TOKENS
 
 RULES = """You turn questions about a set of daily public-data snapshots into DuckDB SQL.
 
@@ -48,7 +51,7 @@ class ClaudePlanner:
     """One conversation per question, so a retry sees the first attempt."""
 
     def __init__(self, warehouse: Warehouse, client: anthropic.Anthropic | None = None, model: str = MODEL, effort: str = EFFORT):
-        self.client = client or anthropic.Anthropic(timeout=60.0, max_retries=MAX_RETRIES)
+        self.client = client or anthropic.Anthropic(timeout=60.0, max_retries=0)  # a hidden retry would escape the spending cap
         self.model, self.effort = model, effort
         self.system = RULES.format(first=warehouse.first_day, last=warehouse.last_day, schema=warehouse.schema)
         self.messages: list[dict] = []
@@ -67,13 +70,16 @@ class ClaudePlanner:
     def _call(self) -> Plan:
         try:
             response = self._send()
-        except anthropic.APIConnectionError:  # includes timeouts: the model may have run, and we can't tell
-            self.unknown_usd += (MAX_RETRIES + 1) * worst_call_usd(self.model)
+        except anthropic.APIError as exc:
+            # Only a rejected request is sure to be free. After a timeout or a server error the model may have run.
+            if not (isinstance(exc, anthropic.APIStatusError) and (400 <= exc.status_code < 500 or exc.status_code == 529)):
+                self.unknown_usd += worst_call_usd(self.model)
             raise
         usage = response.usage
-        self.calls.append({"model": response.model, "stop_reason": response.stop_reason, "input": usage.input_tokens,
-                           "output": usage.output_tokens, "cache_read": usage.cache_read_input_tokens or 0,
-                           "cache_write": usage.cache_creation_input_tokens or 0})
+        # After a fallback the totals cover only the last model, so count each attempt.
+        attempts = usage.iterations or [SimpleNamespace(**{k: getattr(usage, k) for k in COUNTS}, model=response.model)]
+        self.calls.append({"model": response.model, "stop_reason": response.stop_reason, "attempts": [
+            {"model": a.model} | {name: getattr(a, k) or 0 for k, name in COUNTS.items()} for a in attempts]})
         if response.stop_reason != "end_turn":
             raise PlannerError(f"no usable reply from the model: {response.stop_reason}")
         text = next((b.text for b in reversed(response.content) if b.type == "text"), "")
@@ -98,19 +104,17 @@ class ClaudePlanner:
     @property
     def cost(self) -> float:
         """What this conversation cost in US dollars, from the usage the API reported."""
-        price = _price(self.model)
-        return self.unknown_usd + sum(c["input"] * price[0] + c["output"] * price[1] + c["cache_read"] * price[2] + c["cache_write"] * price[3]
-                   for c in self.calls) / 1e6
+        return self.unknown_usd + sum(
+            a[name] * price for c in self.calls for a in c["attempts"] for name, price in zip(COUNTS.values(), _price(a["model"]))) / 1e6
 
 
 def _price(model: str) -> tuple[float, float, float, float]:
-    return PRICES.get(model, max(PRICES.values()))
+    return PRICES.get(model, UNLISTED)
 
 
 def worst_call_usd(model: str = MODEL) -> float:
-    """The most one call can cost: a full prompt written to the cache and every output token used."""
-    price = _price(model)
-    return (MAX_PROMPT_TOKENS * price[3] + MAX_TOKENS * price[1]) / 1e6
+    """The most one call can cost: the model and then one fallback each write a full prompt to the cache and use every output token."""
+    return sum(MAX_PROMPT_TOKENS * _price(m)[3] + MAX_TOKENS * _price(m)[1] for m in (model, FALLBACK)) / 1e6
 
 
 class PlannerError(RuntimeError):

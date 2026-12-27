@@ -87,8 +87,9 @@ def main(argv: list[str] | None = None) -> int:
     def run(item: dict) -> dict:
         base = {"id": item["id"], "answerable": item["answerable"], "attempts": 1, "citations": None}
         if args.planner == "live":
+            import anthropic
             from ask.claude import ClaudePlanner
-            planner = ClaudePlanner(warehouse)
+            planner = ClaudePlanner(warehouse, client=anthropic.Anthropic(timeout=60.0, max_retries=4))
         elif args.planner == "replay":
             planner = Fixed([Plan(**p) for p in recorded[item["id"]]["plans"]])
         else:
