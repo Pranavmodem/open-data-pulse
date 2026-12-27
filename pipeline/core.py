@@ -7,8 +7,17 @@ import os
 import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, dataclass
-from datetime import date, datetime, timezone
+from datetime import date, datetime, time as clock, timedelta, timezone
 from pathlib import Path
+
+
+def scheduled_day(now: datetime, scheduled_for: clock) -> date:
+    """The day a daily run belongs to, however late it starts.
+
+    GitHub can start a scheduled job hours late, past midnight UTC. Before today's
+    scheduled time, the run in progress can only be yesterday's.
+    """
+    return now.date() if now.time() >= scheduled_for else now.date() - timedelta(days=1)
 
 
 @dataclass(frozen=True)
