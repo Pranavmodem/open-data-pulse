@@ -13,7 +13,7 @@ function render(question, a) {
   const card = el("article", { className: `${a.status} ${colorOf[table0] || ""}` });
   card.append(el("p", { className: "asked", textContent: question }), el("p", { className: "said", textContent: a.text }));
   if (a.status === "answered") {
-    if (a.rows.length > 1) card.append(table(a));
+    if (a.show_table) card.append(table(a));
     if (a.truncated) card.append(el("p", { className: "caveat", textContent: `Showing the first ${a.rows.length} rows.` }));
     for (const c of a.caveats) card.append(el("p", { className: "caveat", textContent: c }));
   }
@@ -34,7 +34,7 @@ function table(a) {
   const num = a.columns.findIndex((_, i) => a.rows.every((r) => typeof r[i] === "number"));
   const top = num < 0 ? 0 : Math.max(...a.rows.map((r) => r[num]));
   const bars = top > 0 && a.rows.every((r) => r[num] >= 0);
-  const head = el("tr", {}, ...a.columns.map((c) => el("th", { textContent: c.replaceAll("_", " ") })), ...(bars ? [el("th", { ariaHidden: "true" })] : []));
+  const head = el("tr", {}, ...a.columns.map((c) => el("th", { textContent: c === "dt" ? "day" : c.replaceAll("_", " ") })), ...(bars ? [el("th", { ariaHidden: "true" })] : []));
   const body = a.rows.map((r) => {
     const row = el("tr", {}, ...r.map((v) => el("td", { textContent: show(v), className: typeof v === "number" ? "n" : "" })));
     if (bars) { const i = el("i"); i.style.width = `${(100 * r[num]) / top}%`; row.append(el("td", { className: "b", ariaHidden: "true" }, i)); }

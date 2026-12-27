@@ -359,6 +359,15 @@ class AppTest(unittest.TestCase):
             self.assertEqual(str(warehouse.last_day), later)
             self.assertEqual(build(warehouse, Path(folder) / "site"), [])
 
+    def test_a_sentence_that_leaves_the_result_out_comes_with_a_table(self):
+        shown = {i: answer(q["question"], reference(q), WAREHOUSE) for i, q in ITEMS.items() if q["answerable"]}
+        self.assertEqual({i for i, a in shown.items() if a.show_table}, {"aqi-average-top3", "events-by-category", "missing-days", "failed-feeds"})
+        self.assertEqual(len(shown["missing-days"].rows), 1)
+        nothing = Plan(can_answer=True, refusal=None, sql="SELECT place FROM earthquakes WHERE magnitude > 11",
+                       evidence_sql="SELECT row_id FROM earthquakes WHERE magnitude > 11", text="These quakes passed magnitude eleven:")
+        empty = answer("Which quakes were that strong?", Fixed([nothing, nothing]), WAREHOUSE)
+        self.assertEqual((empty.status, empty.rows, empty.show_table), ("answered", [], False))
+
     def test_answers_that_go_out_of_date_are_not_on_the_page(self):
         prepared = self.client().get("/api/meta").json()["prepared"]
         self.assertEqual({q["question"] for q in ITEMS.values()} - set(prepared), {ITEMS["after-range"]["question"]})
