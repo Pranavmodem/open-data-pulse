@@ -57,12 +57,13 @@ def latest_release(name: str, repo: str, day: date) -> dict:
             raise
         version, published = _latest_stable_tag(repo)
         url = f"https://github.com/{repo}/releases/tag/{version}"
+    published_day = datetime.fromisoformat(published.replace("Z", "+00:00")).date()
     return {
         "tool": name,
         "repo": repo,
         "version": version,
         "published_at": published,
-        "days_since_release": (day - datetime.fromisoformat(published.replace("Z", "+00:00")).date()).days,
+        "days_since_release": max(0, (day - published_day).days),  # a late run can see a newer release
         "url": url,
     }
 

@@ -25,7 +25,8 @@ jobs:
 
       - name: Run the pipeline
         id: pipeline
-        run: python -m pipeline.run
+        # Only scheduled runs start late, so a manual run keeps today's date.
+        run: python -m pipeline.run ${{ github.event_name == 'schedule' && '--scheduled-for 13:17' || '' }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -33,6 +34,7 @@ jobs:
         if: ${{ !cancelled() }}
         env:
           SUMMARY: ${{ steps.pipeline.outputs.summary }}
+          DAY: ${{ steps.pipeline.outputs.day }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -41,5 +43,5 @@ jobs:
             echo "Nothing changed."
             exit 0
           fi
-          git commit -m "data: snapshot for $(date -u +%F) (${SUMMARY:-run incomplete})"
+          git commit -m "data: snapshot for ${DAY:-$(date -u +%F)} (${SUMMARY:-run incomplete})"
           git push || (git pull --rebase origin main && git push)
