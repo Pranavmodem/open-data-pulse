@@ -19,7 +19,7 @@ UNLISTED = (10.00, 50.00, 1.00, 12.50)  # charged for any other model, so the ca
 FALLBACK = "claude-opus-4-8"  # what a declined question is assumed to be retried on when setting money aside
 COUNTS = {"input_tokens": "input", "output_tokens": "output", "cache_read_input_tokens": "cache_read", "cache_creation_input_tokens": "cache_write"}
 MAX_TOKENS = 8000
-MAX_PROMPT_TOKENS = 16_000  # the prompt is about 4,000, and a retry adds the first reply of up to MAX_TOKENS
+MAX_PROMPT_TOKENS = 16_000  # the prompt is about 5,800, and a retry adds the first reply of up to MAX_TOKENS
 
 RULES = """You turn questions about a set of daily public-data snapshots into DuckDB SQL.
 
@@ -76,10 +76,10 @@ class ClaudePlanner:
                 self.unknown_usd += worst_call_usd(self.model)
             raise
         usage = response.usage
-        # After a fallback the totals cover only the last model, so count each attempt.
+        # After a fallback the totals cover only the last model, so count each attempt. An attempt may leave its model out.
         attempts = usage.iterations or [SimpleNamespace(**{k: getattr(usage, k) for k in COUNTS}, model=response.model)]
         self.calls.append({"model": response.model, "stop_reason": response.stop_reason, "attempts": [
-            {"model": a.model} | {name: getattr(a, k) or 0 for k, name in COUNTS.items()} for a in attempts]})
+            {"model": a.model or response.model} | {name: getattr(a, k) or 0 for k, name in COUNTS.items()} for a in attempts]})
         if response.stop_reason != "end_turn":
             raise PlannerError(f"no usable reply from the model: {response.stop_reason}")
         text = next((b.text for b in reversed(response.content) if b.type == "text"), "")
