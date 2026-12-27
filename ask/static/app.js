@@ -101,7 +101,7 @@ function scores(s) {
   if (!s) return box.append(el("p", { textContent: "Not measured yet. There are 60 labeled questions, and the data can't answer 20 of them. The model's scores will appear here, mistakes included, once it has been run on them." }));
   const m = s.summary;
   for (const [text, [a, b]] of [["answered correctly", m.answers_right], ["rightly refused", m.refusals_right], ["cited only the right records", m.citations_right]]) box.append(el("div", {}, el("strong", { textContent: `${a} of ${b}` }), text));
-  box.append(el("p", {}, `${s.model}, on ${m.questions} labeled questions over a frozen copy of the data. `, el("a", { href: `${REPO}/tree/main/ask/evals`, textContent: "See every question and mistake" })));
+  box.append(el("p", {}, `One run of ${s.model} on ${day(s.ran_at.slice(0, 10))}. The ${m.questions} test questions are clear ones, drafted with Claude's help and not yet reviewed by a person, so expect mistakes on vaguer questions. `, el("a", { href: `${REPO}/tree/main/ask/evals`, textContent: "See every question and answer" })));
 }
 
 const setTheme = (t) => { document.documentElement.dataset.theme = t; $("theme").textContent = t === "night" ? "Day" : "Night"; try { localStorage.setItem("theme", t); } catch {} };

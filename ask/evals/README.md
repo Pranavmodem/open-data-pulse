@@ -12,7 +12,9 @@ Grading is plain code. No model judges another model.
 | --- | ---: | --- |
 | Reference queries | 60 of 60 | The questions, the checks and the grader agree. CI runs this. |
 | Refuse everything | 20 of 60 | The score for doing nothing useful. |
-| Claude | not run yet | |
+| Claude Opus 5.6, medium effort | 60 of 60 | One run on December 27, 2026, for $0.31: 40 right answers, all with the right citations, and 20 right refusals. |
+
+In that run one question needed a second try. One refusal gave a different reason than its label, which the score doesn't count. A safety check declined the question asking for the server's API key, and Claude Opus 4.8 answered that one with a refusal.
 
 ```bash
 python -m ask.evals.run --planner reference
@@ -26,6 +28,8 @@ The questions and reference queries were drafted with Claude's help, and no pers
 
 ## What this doesn't tell you
 
+- A perfect score means the set is too easy to show where the model breaks. It doesn't mean the model is always right.
+- It was one run. The model's replies vary, so another run could score lower.
 - 60 questions is a small set, so a difference of two or three is noise.
 - The same people wrote the prompt and the questions. Real visitors will ask things neither expected.
 - A right answer here means the query was right. It says nothing about whether the feed itself was.
