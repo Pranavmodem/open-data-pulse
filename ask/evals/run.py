@@ -1,6 +1,6 @@
 """Score the assistant on 60 labeled questions over a frozen snapshot.
 
-    python -m ask.evals.run --planner reference     the hand-written SQL; must score 60/60
+    python -m ask.evals.run --planner reference     the reference SQL; must score 60/60
     python -m ask.evals.run --planner refuse-all    a useless planner; shows the floor
     python -m ask.evals.run --planner live          asks Claude, costs money, saves its replies
     python -m ask.evals.run --planner replay        re-runs the saved replies without a model

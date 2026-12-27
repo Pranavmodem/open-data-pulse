@@ -179,7 +179,7 @@ pip install -e ".[ask]"
 uvicorn ask.app:app --port 8000
 ```
 
-Without a Claude API credential, the page shows example questions with hand-written queries. Set `ANTHROPIC_API_KEY` to ask your own. `ASK_DAILY_USD` caps the daily spend (default 2) and `ASK_MODEL` picks the model.
+Without a Claude API credential, the page shows example questions with queries prepared in advance. Set `ANTHROPIC_API_KEY` to ask your own. `ASK_DAILY_USD` caps the daily spend (default 2) and `ASK_MODEL` picks the model.
 
 **How well it works:** not measured yet. [`ask/evals`](ask/evals) has 60 labeled questions, 20 of which the data can't answer, and the scores will be published there with the mistakes included.
 

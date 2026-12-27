@@ -21,7 +21,7 @@ function render(question, a) {
       card.append(el("div", { className: "cites" }, el("h3", { textContent: more }), el("ul", {}, ...links)));
     }
   }
-  if (a.sql) card.append(el("details", {}, el("summary", { textContent: a.source === "reference" ? "The query, written by hand" : "The query it ran" }), el("pre", { textContent: a.sql })));
+  if (a.sql) card.append(el("details", {}, el("summary", { textContent: a.source === "reference" ? "The query, prepared in advance" : "The query it ran" }), el("pre", { textContent: a.sql })));
   $("out").replaceChildren(card);
 }
 

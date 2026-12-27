@@ -3,7 +3,7 @@
     uvicorn ask.app:app --port 8000
 
 Without a Claude API credential the page still runs: it shows the example questions
-with their hand-written reference queries, and says so.
+with their prepared reference queries, and says so.
 """
 
 from __future__ import annotations
