@@ -1,5 +1,5 @@
 {"days_since_release": 1, "published_at": "2026-12-14T21:09:50Z", "repo": "langchain-ai/langchain", "tool": "LangChain", "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.5", "version": "langchain-core==1.9.5"}
-{"days_since_release": 1, "published_at": "2026-12-14T23:05:17Z", "repo": "langchain-ai/langgraph", "tool": "LangGraph", "url": "https://github.com/langchain-ai/langgraph/releases/tag/checkpointconformance%3D%3D0.0.3", "version": "checkpointconformance==0.0.3"}
+{"days_since_release": 0, "published_at": "2026-12-15T17:57:10Z", "repo": "langchain-ai/langgraph", "tool": "LangGraph", "url": "https://github.com/langchain-ai/langgraph/releases/tag/cli%3D%3D0.5.2", "version": "cli==0.5.2"}
 {"days_since_release": 32, "published_at": "2026-11-13T22:38:15Z", "repo": "run-llama/llama_index", "tool": "LlamaIndex", "url": "https://github.com/run-llama/llama_index/releases/tag/v0.14.26", "version": "v0.14.26"}
 {"days_since_release": 4, "published_at": "2026-12-11T18:52:28Z", "repo": "crewAIInc/crewAI", "tool": "CrewAI", "url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.52", "version": "1.15.52"}
 {"days_since_release": 441, "published_at": "2025-09-30T06:18:26Z", "repo": "microsoft/autogen", "tool": "AutoGen", "url": "https://github.com/microsoft/autogen/releases/tag/python-v0.7.5", "version": "python-v0.7.5"}

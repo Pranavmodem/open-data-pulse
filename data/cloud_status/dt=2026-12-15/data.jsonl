@@ -5,4 +5,4 @@
 {"incident_titles": ["Changes to Cloudflare Workers are not producing Event Subscription events"], "indicator": "minor", "open_incidents": 1, "provider": "Cloudflare", "status": "Partially Degraded Service", "url": "https://www.cloudflarestatus.com"}
 {"incident_titles": [], "indicator": "none", "open_incidents": 0, "provider": "Vercel", "status": "All Systems Operational", "url": "https://www.vercel-status.com"}
 {"incident_titles": [], "indicator": "none", "open_incidents": 0, "provider": "Anthropic", "status": "All Systems Operational", "url": "https://status.anthropic.com"}
-{"incident_titles": ["Elevated errors with Responses API background mode", "Delays opening and sharing files in ChatGPT"], "indicator": "minor", "open_incidents": 2, "provider": "OpenAI", "status": "Partial System Degradation", "url": "https://status.openai.com"}
+{"incident_titles": ["Some private plugin skills may not load in ChatGPT"], "indicator": "minor", "open_incidents": 1, "provider": "OpenAI", "status": "Partial System Degradation", "url": "https://status.openai.com"}
