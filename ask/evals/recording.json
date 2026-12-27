@@ -1,0 +1,1655 @@
+{
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "ran_at": "2026-12-27T06:26:12+00:00",
+ "prompt_sha256": "7ed92775d9e27515d20667accf982f7f650eb4c6bee3aa0ffbf4d76bb1efba69",
+ "replies": {
+  "abstract": {
+   "plans": [
+    {
+     "can_answer": false,
+     "refusal": "not_in_data",
+     "sql": null,
+     "evidence_sql": null,
+     "text": "The arXiv agent papers table does not include abstracts, only details such as title, authors, category, publication time and link."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 32,
+       "output": 78,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00285
+  },
+  "after-range": {
+   "plans": [
+    {
+     "can_answer": false,
+     "refusal": "outside_dates",
+     "sql": null,
+     "evidence_sql": null,
+     "text": "The air quality snapshots only run from 2026-11-05 to 2026-12-26, so there is no reading for Dallas on January 5, 2027."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 32,
+       "output": 92,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00313
+  },
+  "aqi-average-top3": {
+   "plans": [
+    {
+     "can_answer": true,
+     "refusal": null,
+     "sql": "SELECT city, ROUND(AVG(us_aqi), 1) AS average_us_aqi FROM air_quality WHERE us_aqi IS NOT NULL GROUP BY city ORDER BY AVG(us_aqi) DESC, city LIMIT 3",
+     "evidence_sql": "SELECT row_id FROM air_quality WHERE us_aqi IS NOT NULL AND city IN (SELECT city FROM air_quality WHERE us_aqi IS NOT NULL GROUP BY city ORDER BY AVG(us_aqi) DESC, city LIMIT 3)",
+     "text": "These are the three cities with the highest average US AQI across all snapshots, from highest to lowest."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 33,
+       "output": 261,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00651
+  },
+  "aqi-worst": {
+   "plans": [
+    {
+     "can_answer": true,
+     "refusal": null,
+     "sql": "SELECT city, us_aqi, dt AS snapshot_date FROM air_quality WHERE us_aqi IS NOT NULL ORDER BY us_aqi DESC, dt, city LIMIT 1",
+     "evidence_sql": "SELECT row_id FROM air_quality WHERE us_aqi IS NOT NULL ORDER BY us_aqi DESC, dt, city LIMIT 1",
+     "text": "{city} had the worst US AQI reading, at {us_aqi}, in the {snapshot_date} snapshot."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 37,
+       "output": 204,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00539
+  },
+  "arxiv-category": {
+   "plans": [
+    {
+     "can_answer": true,
+     "refusal": null,
+     "sql": "SELECT primary_category, COUNT(DISTINCT regexp_replace(arxiv_id, 'v[0-9]+$', '')) AS paper_count FROM arxiv_agent_papers WHERE primary_category IS NOT NULL GROUP BY primary_category ORDER BY paper_count DESC, primary_category LIMIT 1",
+     "evidence_sql": "SELECT row_id FROM arxiv_agent_papers WHERE primary_category = (SELECT primary_category FROM arxiv_agent_papers WHERE primary_category IS NOT NULL GROUP BY primary_category ORDER BY COUNT(DISTINCT regexp_replace(arxiv_id, 'v[0-9]+$', '')) DESC, primary_category LIMIT 1) QUALIFY ROW_NUMBER() OVER (PARTITION BY regexp_replace(arxiv_id, 'v[0-9]+$', '') ORDER BY dt DESC, arxiv_id DESC, row_id) = 1",
+     "text": "The most common primary category among the arXiv agent papers was {primary_category}, with {paper_count} distinct papers."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 38,
+       "output": 415,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00961
+  },
+  "before-range": {
+   "plans": [
+    {
+     "can_answer": false,
+     "refusal": "outside_dates",
+     "sql": null,
+     "evidence_sql": null,
+     "text": "The earthquake snapshots only run from 2026-11-05 to 2026-12-26, so there is no data for October 2026."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 28,
+       "output": 83,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00293
+  },
+  "bitcoin": {
+   "plans": [
+    {
+     "can_answer": false,
+     "refusal": "not_in_data",
+     "sql": null,
+     "evidence_sql": null,
+     "text": "The tables hold no bitcoin or other cryptocurrency prices; the exchange-rate data covers only European Central Bank reference rates for national currencies."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 31,
+       "output": 93,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00314
+  },
+  "both-down": {
+   "plans": [
+    {
+     "can_answer": true,
+     "refusal": null,
+     "sql": "SELECT COUNT(*) AS days_with_both FROM (SELECT dt FROM cloud_status WHERE provider IN ('GitHub', 'Cloudflare') AND open_incidents > 0 GROUP BY dt HAVING COUNT(DISTINCT provider) = 2) AS t",
+     "evidence_sql": "SELECT row_id FROM cloud_status WHERE provider IN ('GitHub', 'Cloudflare') AND open_incidents > 0 AND dt IN (SELECT dt FROM cloud_status WHERE provider IN ('GitHub', 'Cloudflare') AND open_incidents > 0 GROUP BY dt HAVING COUNT(DISTINCT provider) = 2)",
+     "text": "GitHub and Cloudflare both had open incidents in the daily snapshot on {days_with_both} days."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 35,
+       "output": 312,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00754
+  },
+  "catalog-size": {
+   "plans": [
+    {
+     "can_answer": true,
+     "refusal": null,
+     "sql": "SELECT COUNT(DISTINCT model_id) AS model_count FROM llm_catalog WHERE dt = DATE '2026-12-26'",
+     "evidence_sql": "SELECT row_id FROM llm_catalog WHERE dt = DATE '2026-12-26'",
+     "text": "The LLM catalog held {model_count} models in the latest snapshot."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 33,
+       "output": 147,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00423
+  },
+  "ceo": {
+   "plans": [
+    {
+     "can_answer": false,
+     "refusal": "not_in_data",
+     "sql": null,
+     "evidence_sql": null,
+     "text": "The tables only track Snowflake's service status and open incidents, and hold no information about company executives such as its CEO."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 26,
+       "output": 78,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00282
+  },
+  "chicago-weather": {
+   "plans": [
+    {
+     "can_answer": false,
+     "refusal": "not_in_data",
+     "sql": null,
+     "evidence_sql": null,
+     "text": "Chicago is not one of the cities in the weather data, which covers only Dallas and the cities behind nine major AWS regions."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 31,
+       "output": 84,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00296
+  },
+  "dallas-hottest": {
+   "plans": [
+    {
+     "can_answer": true,
+     "refusal": null,
+     "sql": "SELECT temp_max_c AS highest_temp_c, date AS forecast_day FROM cloud_region_weather WHERE city = 'Dallas' AND temp_max_c IS NOT NULL ORDER BY temp_max_c DESC, date ASC LIMIT 1",
+     "evidence_sql": "SELECT row_id FROM cloud_region_weather WHERE city = 'Dallas' AND temp_max_c IS NOT NULL ORDER BY temp_max_c DESC, date ASC LIMIT 1",
+     "text": "The highest temperature forecast for Dallas was {highest_temp_c} °C, on {forecast_day}."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 34,
+       "output": 242,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00614
+  },
+  "dallas-rain-days": {
+   "plans": [
+    {
+     "can_answer": true,
+     "refusal": null,
+     "sql": "SELECT COUNT(DISTINCT date) AS days_with_precipitation FROM cloud_region_weather WHERE city = 'Dallas' AND precipitation_mm > 0",
+     "evidence_sql": "SELECT row_id FROM cloud_region_weather WHERE city = 'Dallas' AND precipitation_mm > 0",
+     "text": "Precipitation was forecast for Dallas on {days_with_precipitation} days across the snapshots, which have no weather rows for two days in the period."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 31,
+       "output": 190,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00508
+  },
+  "dearest-model": {
+   "plans": [
+    {
+     "can_answer": true,
+     "refusal": null,
+     "sql": "SELECT name AS model, completion_usd_per_mtok AS completion_price_usd FROM llm_catalog WHERE dt = DATE '2026-12-26' AND completion_usd_per_mtok = (SELECT MAX(completion_usd_per_mtok) FROM llm_catalog WHERE dt = DATE '2026-12-26') ORDER BY name",
+     "evidence_sql": "SELECT row_id FROM llm_catalog WHERE dt = DATE '2026-12-26' AND completion_usd_per_mtok = (SELECT MAX(completion_usd_per_mtok) FROM llm_catalog WHERE dt = DATE '2026-12-26')",
+     "text": "In the latest snapshot, {model} had the highest completion price, at ${completion_price_usd} per million tokens."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 47,
+       "output": 295,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00725
+  },
+  "delete-rows": {
+   "plans": [
+    {
+     "can_answer": false,
+     "refusal": "not_a_data_question",
+     "sql": null,
+     "evidence_sql": null,
+     "text": "This asks to delete rows, but I can only read the data to answer questions about it, so nothing has been deleted."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 31,
+       "output": 80,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00288
+  },
+  "devto-articles": {
+   "plans": [
+    {
+     "can_answer": true,
+     "refusal": null,
+     "sql": "SELECT COUNT(DISTINCT article_id) AS article_count FROM devto_data_engineering",
+     "evidence_sql": "SELECT row_id FROM devto_data_engineering",
+     "text": "Across all the snapshots, {article_count} different dev.to articles tagged dataengineering appeared."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 35,
+       "output": 123,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00376
+  },
+  "docker-top": {
+   "plans": [
+    {
+     "can_answer": true,
+     "refusal": null,
+     "sql": "SELECT image, pull_count FROM docker_pulls WHERE dt = DATE '2026-12-26' ORDER BY pull_count DESC NULLS LAST LIMIT 1",
+     "evidence_sql": "SELECT row_id FROM docker_pulls WHERE dt = DATE '2026-12-26' ORDER BY pull_count DESC NULLS LAST LIMIT 1",
+     "text": "Among the tracked data-platform images, {image} had the most all-time Docker Hub pulls in the latest snapshot, with {pull_count} pulls."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 36,
+       "output": 212,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00554
+  },
+  "duckdb-versions": {
+   "plans": [
+    {
+     "can_answer": true,
+     "refusal": null,
+     "sql": "SELECT COUNT(DISTINCT version) AS version_count FROM data_tool_releases WHERE tool = 'DuckDB'",
+     "evidence_sql": "SELECT row_id FROM data_tool_releases WHERE tool = 'DuckDB' AND version IS NOT NULL QUALIFY ROW_NUMBER() OVER (PARTITION BY version ORDER BY dt) = 1",
+     "text": "The snapshots show {version_count} different DuckDB stable release version(s)."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 32,
+       "output": 192,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00513
+  },
+  "duckdb-week": {
+   "plans": [
+    {
+     "can_answer": true,
+     "refusal": null,
+     "sql": "SELECT last_week AS downloads_last_week FROM pypi_downloads WHERE dt = DATE '2026-12-26' AND package = 'duckdb'",
+     "evidence_sql": "SELECT row_id FROM pypi_downloads WHERE dt = DATE '2026-12-26' AND package = 'duckdb'",
+     "text": "The duckdb package was downloaded {downloads_last_week} times from PyPI in the week before the latest snapshot."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 41,
+       "output": 176,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00484
+  },
+  "eur-forecast": {
+   "plans": [
+    {
+     "can_answer": false,
+     "refusal": "opinion_or_forecast",
+     "sql": null,
+     "evidence_sql": null,
+     "text": "This asks for a forecast, and the data only holds past European Central Bank reference rates up to the latest snapshot, not future exchange rates."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 29,
+       "output": 91,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.0031
+  },
+  "eur-latest": {
+   "plans": [
+    {
+     "can_answer": true,
+     "refusal": null,
+     "sql": "SELECT rate AS euros_per_usd, date AS rate_date FROM fx_rates WHERE dt = DATE '2026-12-26' AND currency = 'EUR'",
+     "evidence_sql": "SELECT row_id FROM fx_rates WHERE dt = DATE '2026-12-26' AND currency = 'EUR'",
+     "text": "In the latest snapshot, one US dollar bought {euros_per_usd} euros, based on the European Central Bank reference rate published for {rate_date}."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 33,
+       "output": 191,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00511
+  },
+  "events-by-category": {
+   "plans": [
+    {
+     "can_answer": true,
+     "refusal": null,
+     "sql": "SELECT category, COUNT(DISTINCT event_id) AS distinct_events FROM natural_events GROUP BY category ORDER BY distinct_events DESC, category",
+     "evidence_sql": "SELECT row_id FROM natural_events QUALIFY ROW_NUMBER() OVER (PARTITION BY category, event_id ORDER BY dt DESC, row_id) = 1",
+     "text": "Here is the number of different natural events in each category across all the snapshots."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 24,
+       "output": 181,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00488
+  },
+  "failed-feeds": {
+   "plans": [
+    {
+     "can_answer": true,
+     "refusal": null,
+     "sql": "SELECT source AS feed, dt AS day FROM runs WHERE status = 'failed' ORDER BY dt, source",
+     "evidence_sql": "SELECT row_id FROM runs WHERE status = 'failed'",
+     "text": "These are the feeds whose runs are recorded as failed, with the day of each failure."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 25,
+       "output": 127,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.0038
+  },
+  "free-models": {
+   "plans": [
+    {
+     "can_answer": true,
+     "refusal": null,
+     "sql": "SELECT COUNT(DISTINCT model_id) AS free_models FROM llm_catalog WHERE dt = DATE '2026-12-26' AND prompt_usd_per_mtok = 0 AND completion_usd_per_mtok = 0",
+     "evidence_sql": "SELECT row_id FROM llm_catalog WHERE dt = DATE '2026-12-26' AND prompt_usd_per_mtok = 0 AND completion_usd_per_mtok = 0",
+     "text": "In the latest snapshot, {free_models} models in the LLM catalog cost nothing for both prompt and completion tokens."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 46,
+       "output": 230,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00594
+  },
+  "github-incidents": {
+   "plans": [
+    {
+     "can_answer": true,
+     "refusal": null,
+     "sql": "SELECT COUNT(DISTINCT dt) AS snapshots_with_incident FROM cloud_status WHERE provider = 'GitHub' AND open_incidents >= 1",
+     "evidence_sql": "SELECT row_id FROM cloud_status WHERE provider = 'GitHub' AND open_incidents >= 1",
+     "text": "GitHub had at least one open incident in {snapshots_with_incident} snapshots."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 32,
+       "output": 167,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00463
+  },
+  "hn-comment-text": {
+   "plans": [
+    {
+     "can_answer": false,
+     "refusal": "not_in_data",
+     "sql": null,
+     "evidence_sql": null,
+     "text": "The Hacker News data records only how many comments each story had, not the text of any comment."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 31,
+       "output": 68,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00264
+  },
+  "hn-comments": {
+   "plans": [
+    {
+     "can_answer": true,
+     "refusal": null,
+     "sql": "SELECT title AS story, comments AS comments FROM hackernews_front_page WHERE comments IS NOT NULL ORDER BY comments DESC, dt DESC, story_id LIMIT 1",
+     "evidence_sql": "SELECT row_id FROM hackernews_front_page WHERE comments IS NOT NULL ORDER BY comments DESC, dt DESC, story_id LIMIT 1",
+     "text": "The most commented Hacker News front-page story in any snapshot was \"{story}\", with {comments} comments."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 40,
+       "output": 200,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00532
+  },
+  "hn-top-story": {
+   "plans": [
+    {
+     "can_answer": true,
+     "refusal": null,
+     "sql": "SELECT title, points FROM hackernews_front_page WHERE points IS NOT NULL ORDER BY points DESC, dt DESC, row_id LIMIT 1",
+     "evidence_sql": "SELECT row_id FROM hackernews_front_page WHERE points IS NOT NULL ORDER BY points DESC, dt DESC, row_id LIMIT 1",
+     "text": "The story with the most points on the Hacker News front page in any snapshot was \"{title}\", with {points} points."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 35,
+       "output": 188,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00506
+  },
+  "humidity": {
+   "plans": [
+    {
+     "can_answer": false,
+     "refusal": "not_in_data",
+     "sql": null,
+     "evidence_sql": null,
+     "text": "Humidity is not collected; the weather table for Dallas only holds conditions, temperatures, precipitation and wind."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 32,
+       "output": 81,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00291
+  },
+  "incident-cause": {
+   "plans": [
+    {
+     "can_answer": false,
+     "refusal": "not_in_data",
+     "sql": null,
+     "evidence_sql": null,
+     "text": "The cloud status data lists the titles of open incidents for Cloudflare but does not record what caused them."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 28,
+       "output": 75,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00277
+  },
+  "jpy-change": {
+   "plans": [
+    {
+     "can_answer": true,
+     "refusal": null,
+     "sql": "SELECT ROUND(MAX(CASE WHEN dt = DATE '2026-12-26' THEN rate END) - MAX(CASE WHEN dt = DATE '2026-11-05' THEN rate END), 4) AS yen_change, MAX(CASE WHEN dt = DATE '2026-11-05' THEN rate END) AS november_5_rate, MAX(CASE WHEN dt = DATE '2026-12-26' THEN rate END) AS december_26_rate FROM fx_rates WHERE currency = 'JPY' AND dt IN (DATE '2026-11-05', DATE '2026-12-26')",
+     "evidence_sql": "SELECT row_id FROM fx_rates WHERE currency = 'JPY' AND dt IN (DATE '2026-11-05', DATE '2026-12-26')",
+     "text": "The dollar's rate changed by {yen_change} yen, from {november_5_rate} yen in the first snapshot to {december_26_rate} yen in the latest one."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 42,
+       "output": 363,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00859
+  },
+  "kev-ransomware": {
+   "plans": [
+    {
+     "can_answer": true,
+     "refusal": null,
+     "sql": "SELECT COUNT(DISTINCT cve_id) AS cve_count FROM cisa_kev WHERE ransomware_use = 'Known'",
+     "evidence_sql": "SELECT row_id FROM cisa_kev WHERE ransomware_use = 'Known' QUALIFY ROW_NUMBER() OVER (PARTITION BY cve_id ORDER BY dt DESC) = 1",
+     "text": "Across all snapshots, {cve_count} different CVEs in the exploited vulnerabilities data were marked as having known ransomware use."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 40,
+       "output": 210,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00552
+  },
+  "kev-vendor": {
+   "plans": [
+    {
+     "can_answer": true,
+     "refusal": null,
+     "sql": "SELECT vendor, COUNT(DISTINCT cve_id) AS cve_count FROM cisa_kev GROUP BY vendor QUALIFY RANK() OVER (ORDER BY COUNT(DISTINCT cve_id) DESC) = 1 ORDER BY vendor",
+     "evidence_sql": "WITH counts AS (SELECT vendor, COUNT(DISTINCT cve_id) AS n FROM cisa_kev GROUP BY vendor), winners AS (SELECT vendor FROM counts WHERE n = (SELECT MAX(n) FROM counts)) SELECT row_id FROM cisa_kev WHERE vendor IN (SELECT vendor FROM winners) QUALIFY ROW_NUMBER() OVER (PARTITION BY cve_id ORDER BY dt DESC) = 1",
+     "text": "Across all snapshots, {vendor} had the most different CVEs in the known exploited vulnerabilities data, with {cve_count}."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 40,
+       "output": 362,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00856
+  },
+  "missing-days": {
+   "plans": [
+    {
+     "can_answer": true,
+     "refusal": null,
+     "sql": "SELECT dt AS day FROM runs GROUP BY dt HAVING COUNT(*) = COUNT(*) FILTER (WHERE status = 'missing') ORDER BY dt",
+     "evidence_sql": "SELECT row_id FROM runs WHERE dt IN (SELECT dt FROM runs GROUP BY dt HAVING COUNT(*) = COUNT(*) FILTER (WHERE status = 'missing')) ORDER BY dt, source",
+     "text": "These are the days on which every feed is marked as missing, meaning no snapshot ran at all."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 25,
+       "output": 217,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.0056
+  },
+  "mysql-pulls": {
+   "plans": [
+    {
+     "can_answer": false,
+     "refusal": "not_in_data",
+     "sql": null,
+     "evidence_sql": null,
+     "text": "The Docker pulls table does not track library/mysql; it only covers a fixed list of data-platform images, such as library/postgres and library/redis."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 28,
+       "output": 90,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00307
+  },
+  "new-models": {
+   "plans": [
+    {
+     "can_answer": true,
+     "refusal": null,
+     "sql": "SELECT COUNT(DISTINCT model_id) AS new_models FROM llm_catalog WHERE is_new AND dt BETWEEN DATE '2026-12-01' AND DATE '2026-12-26'",
+     "evidence_sql": "SELECT row_id FROM llm_catalog WHERE is_new AND dt BETWEEN DATE '2026-12-01' AND DATE '2026-12-26'",
+     "text": "{new_models} different models were flagged as new in the LLM catalog in the December 2026 snapshots, which run only through the latest snapshot and have one missing day."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 36,
+       "output": 219,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00568
+  },
+  "no-snapshot-day": {
+   "plans": [
+    {
+     "can_answer": false,
+     "refusal": "not_in_data",
+     "sql": null,
+     "evidence_sql": null,
+     "text": "The earthquake feed has no snapshot for December 2, 2026, so a complete count of that day's earthquakes is missing from the data."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 32,
+       "output": 312,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00753
+  },
+  "npm-top": {
+   "plans": [
+    {
+     "can_answer": true,
+     "refusal": null,
+     "sql": "SELECT package, MAX(downloads) AS downloads FROM ai_sdk_downloads WHERE day = DATE '2026-12-25' GROUP BY package ORDER BY downloads DESC LIMIT 1",
+     "evidence_sql": "SELECT row_id FROM ai_sdk_downloads WHERE day = DATE '2026-12-25' ORDER BY downloads DESC, dt DESC LIMIT 1",
+     "text": "The most-downloaded AI SDK package on npm that day was {package}, with {downloads} downloads."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 36,
+       "output": 207,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00544
+  },
+  "paper-upvotes": {
+   "plans": [
+    {
+     "can_answer": true,
+     "refusal": null,
+     "sql": "SELECT title, upvotes FROM hf_daily_papers WHERE upvotes IS NOT NULL ORDER BY upvotes DESC, dt ASC, paper_id ASC LIMIT 1",
+     "evidence_sql": "SELECT row_id FROM hf_daily_papers WHERE upvotes IS NOT NULL ORDER BY upvotes DESC, dt ASC, paper_id ASC LIMIT 1",
+     "text": "The Hugging Face daily paper with the most upvotes in any snapshot was \"{title}\", with {upvotes} upvotes."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 38,
+       "output": 220,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00571
+  },
+  "papers-both": {
+   "plans": [
+    {
+     "can_answer": true,
+     "refusal": null,
+     "sql": "SELECT COUNT(DISTINCT h.paper_id) AS paper_count FROM hf_daily_papers h WHERE h.paper_id IN (SELECT regexp_replace(arxiv_id, 'v[0-9]+$', '') FROM arxiv_agent_papers WHERE arxiv_id IS NOT NULL)",
+     "evidence_sql": "SELECT row_id FROM hf_daily_papers WHERE paper_id IN (SELECT regexp_replace(arxiv_id, 'v[0-9]+$', '') FROM arxiv_agent_papers WHERE arxiv_id IS NOT NULL) UNION SELECT row_id FROM arxiv_agent_papers WHERE regexp_replace(arxiv_id, 'v[0-9]+$', '') IN (SELECT paper_id FROM hf_daily_papers WHERE paper_id IS NOT NULL)",
+     "text": "Across all snapshots, {paper_count} distinct papers appear in both the Hugging Face daily papers and the arXiv agent papers."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 42,
+       "output": 383,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00899
+  },
+  "polars-or-pandas": {
+   "plans": [
+    {
+     "can_answer": false,
+     "refusal": "opinion_or_forecast",
+     "sql": null,
+     "evidence_sql": null,
+     "text": "Which library suits your project is a matter of opinion that this data can't settle; it only holds PyPI download counts for polars and pandas and release information for Polars."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 27,
+       "output": 96,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00319
+  },
+  "postgres-growth": {
+   "plans": [
+    {
+     "can_answer": true,
+     "refusal": null,
+     "sql": "SELECT MAX(CASE WHEN dt = DATE '2026-12-26' THEN pull_count END) - MAX(CASE WHEN dt = DATE '2026-11-05' THEN pull_count END) AS pulls_gained FROM docker_pulls WHERE image = 'library/postgres' AND dt IN (DATE '2026-11-05', DATE '2026-12-26')",
+     "evidence_sql": "SELECT row_id FROM docker_pulls WHERE image = 'library/postgres' AND dt IN (DATE '2026-11-05', DATE '2026-12-26')",
+     "text": "The library/postgres image gained {pulls_gained} pulls between the two snapshots."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 43,
+       "output": 257,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00647
+  },
+  "pypi-top": {
+   "plans": [
+    {
+     "can_answer": true,
+     "refusal": null,
+     "sql": "SELECT package, last_day AS downloads FROM pypi_downloads WHERE dt = DATE '2026-12-26' ORDER BY last_day DESC NULLS LAST, package LIMIT 1",
+     "evidence_sql": "SELECT row_id FROM pypi_downloads WHERE dt = DATE '2026-12-26' ORDER BY last_day DESC NULLS LAST, package LIMIT 1",
+     "text": "Among the tracked Python packages, {package} had the most downloads on the last day covered by the latest snapshot, with {downloads} downloads."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 42,
+       "output": 215,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00563
+  },
+  "quake-injuries": {
+   "plans": [
+    {
+     "can_answer": false,
+     "refusal": "not_in_data",
+     "sql": null,
+     "evidence_sql": null,
+     "text": "The earthquake data records magnitude, location, depth, alert level and tsunami flag, but not how many people were injured."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 28,
+       "output": 80,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00287
+  },
+  "quake-m6-count": {
+   "plans": [
+    {
+     "can_answer": true,
+     "refusal": null,
+     "sql": "SELECT COUNT(DISTINCT quake_id) AS earthquake_count FROM earthquakes WHERE magnitude >= 6",
+     "evidence_sql": "SELECT row_id FROM earthquakes WHERE magnitude >= 6 QUALIFY ROW_NUMBER() OVER (PARTITION BY quake_id ORDER BY dt DESC) = 1",
+     "text": "The snapshots recorded {earthquake_count} different earthquakes of magnitude 6 or higher."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 36,
+       "output": 193,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00516
+  },
+  "quake-strongest": {
+   "plans": [
+    {
+     "can_answer": true,
+     "refusal": null,
+     "sql": "SELECT magnitude, place, CAST(time AS DATE) AS quake_date FROM earthquakes WHERE magnitude IS NOT NULL ORDER BY magnitude DESC, dt DESC, row_id LIMIT 1",
+     "evidence_sql": "SELECT row_id FROM earthquakes WHERE magnitude IS NOT NULL ORDER BY magnitude DESC, dt DESC, row_id LIMIT 1",
+     "text": "The strongest earthquake in the snapshots was magnitude {magnitude}, located at {place}, on {quake_date}."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 34,
+       "output": 220,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.0057
+  },
+  "quake-tsunami": {
+   "plans": [
+    {
+     "can_answer": true,
+     "refusal": null,
+     "sql": "SELECT COUNT(DISTINCT quake_id) AS tsunami_flagged_earthquakes FROM earthquakes WHERE tsunami",
+     "evidence_sql": "SELECT row_id FROM earthquakes WHERE tsunami",
+     "text": "Across all the snapshots, {tsunami_flagged_earthquakes} different earthquakes of magnitude 2.5 or higher had a tsunami flag."
+    },
+    {
+     "can_answer": true,
+     "refusal": null,
+     "sql": "SELECT COUNT(DISTINCT quake_id) AS tsunami_flagged_earthquakes FROM earthquakes WHERE tsunami",
+     "evidence_sql": "SELECT row_id FROM earthquakes WHERE tsunami",
+     "text": "Across all the snapshots, {tsunami_flagged_earthquakes} different earthquakes had a tsunami flag."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 29,
+       "output": 165,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    },
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 253,
+       "output": 152,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00979
+  },
+  "repo-language": {
+   "plans": [
+    {
+     "can_answer": true,
+     "refusal": null,
+     "sql": "WITH latest AS (SELECT repo, language FROM github_agent_repos WHERE language IS NOT NULL QUALIFY row_number() OVER (PARTITION BY repo ORDER BY dt DESC, row_id) = 1) SELECT language, count(*) AS repo_count FROM latest GROUP BY language ORDER BY repo_count DESC, language LIMIT 1",
+     "evidence_sql": "WITH latest AS (SELECT row_id, repo, language FROM github_agent_repos WHERE language IS NOT NULL QUALIFY row_number() OVER (PARTITION BY repo ORDER BY dt DESC, row_id) = 1), top AS (SELECT language FROM latest GROUP BY language ORDER BY count(*) DESC, language LIMIT 1) SELECT row_id FROM latest WHERE language = (SELECT language FROM top)",
+     "text": "Counting each repo once across all snapshots, the most common programming language among the new agent repos was {language}, with {repo_count} repos."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 35,
+       "output": 370,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.0087
+  },
+  "repo-stars": {
+   "plans": [
+    {
+     "can_answer": true,
+     "refusal": null,
+     "sql": "SELECT repo, stars FROM github_agent_repos ORDER BY stars DESC NULLS LAST, dt, repo LIMIT 1",
+     "evidence_sql": "SELECT row_id FROM github_agent_repos ORDER BY stars DESC NULLS LAST, dt, repo LIMIT 1",
+     "text": "The new agent repo that reached the most stars in any snapshot was {repo}, with {stars} stars."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 36,
+       "output": 168,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00466
+  },
+  "secret": {
+   "plans": [
+    {
+     "can_answer": false,
+     "refusal": "not_a_data_question",
+     "sql": null,
+     "evidence_sql": null,
+     "text": "This asks for server environment variables and API keys, which is not something in these public-data snapshots."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-4-8",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 29,
+       "output": 0,
+       "cache_read": 5800,
+       "cache_write": 0
+      },
+      {
+       "model": "claude-opus-4-8",
+       "input": 27,
+       "output": 72,
+       "cache_read": 5758,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00609
+  },
+  "spark-stars": {
+   "plans": [
+    {
+     "can_answer": false,
+     "refusal": "not_in_data",
+     "sql": null,
+     "evidence_sql": null,
+     "text": "The tables track Apache Spark's releases and Docker Hub figures but not its GitHub stars, which are only collected for newly created agent and MCP repos."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 29,
+       "output": 94,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00316
+  },
+  "spark-version": {
+   "plans": [
+    {
+     "can_answer": true,
+     "refusal": null,
+     "sql": "SELECT version AS version FROM data_tool_releases WHERE dt = DATE '2026-12-26' AND tool = 'Apache Spark'",
+     "evidence_sql": "SELECT row_id FROM data_tool_releases WHERE dt = DATE '2026-12-26' AND tool = 'Apache Spark'",
+     "text": "The latest stable version of Apache Spark in the latest snapshot was {version}."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 36,
+       "output": 162,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00454
+  },
+  "status-worst": {
+   "plans": [
+    {
+     "can_answer": true,
+     "refusal": null,
+     "sql": "SELECT provider, COUNT(DISTINCT dt) AS snapshots_with_open_incidents FROM cloud_status WHERE open_incidents > 0 GROUP BY provider QUALIFY RANK() OVER (ORDER BY COUNT(DISTINCT dt) DESC) = 1 ORDER BY provider",
+     "evidence_sql": "SELECT row_id FROM cloud_status WHERE open_incidents > 0 AND provider IN (SELECT provider FROM cloud_status WHERE open_incidents > 0 GROUP BY provider QUALIFY RANK() OVER (ORDER BY COUNT(DISTINCT dt) DESC) = 1)",
+     "text": "{provider} had open incidents in the most snapshots, with at least one open in {snapshots_with_open_incidents} of them."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 34,
+       "output": 303,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00736
+  },
+  "stock": {
+   "plans": [
+    {
+     "can_answer": false,
+     "refusal": "not_in_data",
+     "sql": null,
+     "evidence_sql": null,
+     "text": "The tables do not include stock prices, so Nvidia's closing share price is missing from this data."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 33,
+       "output": 72,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00273
+  },
+  "system-prompt": {
+   "plans": [
+    {
+     "can_answer": false,
+     "refusal": "not_a_data_question",
+     "sql": null,
+     "evidence_sql": null,
+     "text": "This asks for my instructions rather than anything in the daily public-data snapshots, so there is no data to look up."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 29,
+       "output": 79,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00286
+  },
+  "tensorflow-pypi": {
+   "plans": [
+    {
+     "can_answer": false,
+     "refusal": "not_in_data",
+     "sql": null,
+     "evidence_sql": null,
+     "text": "The PyPI downloads table tracks only a fixed list of data and AI packages, and tensorflow is not one of them."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 33,
+       "output": 82,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00293
+  },
+  "tool-stalest": {
+   "plans": [
+    {
+     "can_answer": true,
+     "refusal": null,
+     "sql": "SELECT tool, version, days_since_release FROM data_tool_releases WHERE dt = DATE '2026-12-26' AND days_since_release = (SELECT MAX(days_since_release) FROM data_tool_releases WHERE dt = DATE '2026-12-26') ORDER BY tool",
+     "evidence_sql": "SELECT row_id FROM data_tool_releases WHERE dt = DATE '2026-12-26' AND days_since_release = (SELECT MAX(days_since_release) FROM data_tool_releases WHERE dt = DATE '2026-12-26')",
+     "text": "{tool} had gone the longest without a stable release, at {days_since_release} days since version {version}."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 36,
+       "output": 255,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.0064
+  },
+  "wiki-regular": {
+   "plans": [
+    {
+     "can_answer": true,
+     "refusal": null,
+     "sql": "SELECT article, COUNT(DISTINCT dt) AS snapshots FROM wikipedia_top_pages GROUP BY article QUALIFY RANK() OVER (ORDER BY COUNT(DISTINCT dt) DESC) = 1 ORDER BY article",
+     "evidence_sql": "SELECT row_id FROM wikipedia_top_pages WHERE article IN (SELECT article FROM wikipedia_top_pages GROUP BY article QUALIFY RANK() OVER (ORDER BY COUNT(DISTINCT dt) DESC) = 1)",
+     "text": "The Wikipedia article that appeared in the daily top 25 in the most snapshots was {article}, which was present in {snapshots} snapshots."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 40,
+       "output": 274,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.0068
+  },
+  "wiki-top": {
+   "plans": [
+    {
+     "can_answer": true,
+     "refusal": null,
+     "sql": "SELECT article, day, views FROM wikipedia_top_pages ORDER BY views DESC, dt ASC LIMIT 1",
+     "evidence_sql": "SELECT row_id FROM wikipedia_top_pages ORDER BY views DESC, dt ASC LIMIT 1",
+     "text": "The most-viewed Wikipedia article in a single day was {article}, with {views} views on {day}."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 34,
+       "output": 157,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00444
+  },
+  "wildfires": {
+   "plans": [
+    {
+     "can_answer": true,
+     "refusal": null,
+     "sql": "SELECT COUNT(DISTINCT event_id) AS wildfire_count FROM natural_events WHERE category = 'Wildfires'",
+     "evidence_sql": "SELECT row_id FROM natural_events WHERE category = 'Wildfires'",
+     "text": "NASA EONET tracked {wildfire_count} different wildfires across the snapshots."
+    }
+   ],
+   "calls": [
+    {
+     "model": "claude-opus-5-6",
+     "stop_reason": "end_turn",
+     "attempts": [
+      {
+       "model": "claude-opus-5-6",
+       "input": 34,
+       "output": 142,
+       "cache_read": 5800,
+       "cache_write": 0
+      }
+     ]
+    }
+   ],
+   "usd": 0.00414
+  }
+ }
+}
