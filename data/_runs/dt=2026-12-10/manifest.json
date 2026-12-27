@@ -1,44 +1,45 @@
 {
   "run_date": "2026-12-10",
-  "finished_at": "2026-12-10T04:16:29+00:00",
+  "finished_at": "2026-12-11T06:38:53+00:00",
+  "originally_filed_as": "2026-12-11",
   "results": [
     {
       "source": "arxiv_agent_papers",
       "status": "ok",
       "rows": 30,
-      "seconds": 0.38,
-      "highlight": "30 new papers. Newest: [EvoHint: Evolving Agent Harnesses through a Learnable Hint Generator](<https://arxiv.org/abs/2612.15347v1>)",
+      "seconds": 0.36,
+      "highlight": "30 new papers. Newest: [MI-MMSearch: Multi-Image Vision Centric Benchmark for Multimodal Agentic Search](<https://arxiv.org/abs/2612.17347v1>)",
       "error": null
     },
     {
       "source": "hf_daily_papers",
       "status": "ok",
       "rows": 50,
-      "seconds": 0.16,
-      "highlight": "Top: [ECOS: Exploration-Calibrated On-Policy Self-Distillation](<https://huggingface.co/papers/2612.09310>) (86 upvotes)",
+      "seconds": 0.11,
+      "highlight": "Top: [Object Anchor:Scaling Instance-Centric Generative Video Rendering](<https://huggingface.co/papers/2612.14777>) (61 upvotes)",
       "error": null
     },
     {
       "source": "hf_trending_models",
       "status": "ok",
       "rows": 30,
-      "seconds": 0.11,
-      "highlight": "#1: [Qwen/Qwen4-35B-A3B](<https://huggingface.co/Qwen/Qwen4-35B-A3B>) (image-text-to-text, 7.6K likes)",
+      "seconds": 0.06,
+      "highlight": "#1: [Qwen/Qwen4-35B-A3B](<https://huggingface.co/Qwen/Qwen4-35B-A3B>) (image-text-to-text, 8.1K likes)",
       "error": null
     },
     {
       "source": "hf_trending_datasets",
       "status": "ok",
       "rows": 30,
-      "seconds": 0.1,
-      "highlight": "#1: [Vyber07/cyber-security](<https://huggingface.co/datasets/Vyber07/cyber-security>) (147.3K downloads)",
+      "seconds": 0.06,
+      "highlight": "#1: [Vyber07/cyber-security](<https://huggingface.co/datasets/Vyber07/cyber-security>) (147.6K downloads)",
       "error": null
     },
     {
       "source": "llm_catalog",
       "status": "ok",
       "rows": 474,
-      "seconds": 0.1,
+      "seconds": 0.09,
       "highlight": "474 models. Newest: Google: Nano Banana 3 (131.1K context, $1.5 in / $7.5 out per 1M tokens)",
       "error": null
     },
@@ -46,71 +47,71 @@
       "source": "github_agent_repos",
       "status": "ok",
       "rows": 30,
-      "seconds": 5.67,
-      "highlight": "Top new repo: [HKUDS/Game-Anything](<https://github.com/HKUDS/Game-Anything>) (5.0K stars in under a week)",
+      "seconds": 4.46,
+      "highlight": "Top new repo: [HKUDS/Game-Anything](<https://github.com/HKUDS/Game-Anything>) (5.9K stars in under a week)",
       "error": null
     },
     {
       "source": "ai_framework_releases",
       "status": "ok",
       "rows": 13,
-      "seconds": 4.43,
-      "highlight": "Latest: [LangGraph 1.3.1](<https://github.com/langchain-ai/langgraph/releases/tag/1.3.1>) (today)",
+      "seconds": 3.12,
+      "highlight": "Latest: [LangGraph cli==0.5.1](<https://github.com/langchain-ai/langgraph/releases/tag/cli%3D%3D0.5.1>) (today)",
       "error": null
     },
     {
       "source": "ai_sdk_downloads",
       "status": "ok",
       "rows": 11,
-      "seconds": 1.77,
-      "highlight": "Most downloaded: `@modelcontextprotocol/sdk` 17.0M, `@anthropic-ai/sdk` 13.8M, `openai` 11.5M",
+      "seconds": 1.04,
+      "highlight": "Most downloaded: `@modelcontextprotocol/sdk` 17.2M, `@anthropic-ai/sdk` 14.1M, `openai` 11.6M",
       "error": null
     },
     {
       "source": "data_tool_releases",
       "status": "ok",
       "rows": 13,
-      "seconds": 6.55,
-      "highlight": "Latest: [ClickHouse v26.9.51.8-stable](<https://github.com/ClickHouse/ClickHouse/releases/tag/v26.9.51.8-stable>) (1d ago)",
+      "seconds": 4.5,
+      "highlight": "Latest: [ClickHouse v26.9.52.10-stable](<https://github.com/ClickHouse/ClickHouse/releases/tag/v26.9.52.10-stable>) (1d ago)",
       "error": null
     },
     {
       "source": "pypi_downloads",
       "status": "ok",
       "rows": 16,
-      "seconds": 19.43,
-      "highlight": "Yesterday: `pandas` 27.0M, `mcp` 15.4M, `openai` 15.4M, `pyarrow` 14.8M",
+      "seconds": 18.43,
+      "highlight": "Yesterday: `pandas` 27.8M, `openai` 15.9M, `pyarrow` 15.7M, `mcp` 15.2M",
       "error": null
     },
     {
       "source": "docker_pulls",
       "status": "ok",
       "rows": 11,
-      "seconds": 1.39,
-      "highlight": "Most pulled since the last run: `library/postgres` (+37.4M)",
+      "seconds": 0.72,
+      "highlight": "Most pulled since the last run: `library/postgres` (+35.0M)",
       "error": null
     },
     {
       "source": "devto_data_engineering",
       "status": "ok",
       "rows": 20,
-      "seconds": 0.17,
-      "highlight": "Top: [Cómo evitar un +40 % de error al cruzar datos abiertos: construí VíaSegura (OLAP) con DuckDB](<https://dev.to/bykiaramurillo/como-evitar-un-40-de-error-al-cruzar-datos-abiertos-construi-viasegura-olap-con-duckdb-2mg1>) (3 reactions)",
+      "seconds": 0.12,
+      "highlight": "Top: [Your PDF Has Structure. Does Your Extracted Data?](<https://dev.to/apryse/your-pdf-has-structure-does-your-extracted-data-4h8f>) (5 reactions)",
       "error": null
     },
     {
       "source": "hackernews_front_page",
       "status": "ok",
       "rows": 30,
-      "seconds": 0.3,
-      "highlight": "Top: [The internet needs new locks. Don't let NSA pick them](<https://news.ycombinator.com/item?id=50826306>) (855 points)",
+      "seconds": 0.24,
+      "highlight": "Top: [Qwen-SVG](<https://news.ycombinator.com/item?id=50837516>) (699 points)",
       "error": null
     },
     {
       "source": "cloud_status",
       "status": "ok",
       "rows": 8,
-      "seconds": 2.05,
+      "seconds": 1.43,
       "highlight": "Degraded: [Cloudflare: Partially Degraded Service](<https://www.cloudflarestatus.com>)",
       "error": null
     },
@@ -118,56 +119,56 @@
       "source": "cisa_kev",
       "status": "ok",
       "rows": 20,
-      "seconds": 0.31,
-      "highlight": "11 added in the week to 2026-12-09. Newest: [CVE-2026-52910](<https://nvd.nist.gov/vuln/detail/CVE-2026-52910>) (Linux Kernel)",
+      "seconds": 0.16,
+      "highlight": "14 added in the week to 2026-12-10. Newest: [CVE-2026-147577](<https://nvd.nist.gov/vuln/detail/CVE-2026-147577>) (Fortinet FortiAnalyzer and FortiManager)",
       "error": null
     },
     {
       "source": "wikipedia_top_pages",
       "status": "ok",
       "rows": 25,
-      "seconds": 0.12,
-      "highlight": "Most read: [Primitive accumulation](<https://en.wikipedia.org/wiki/Primitive_accumulation>) (329.4K), [Frank Miller](<https://en.wikipedia.org/wiki/Frank_Miller>) (233.4K), [Killing of Jacky Jie Cai Liang](<https://en.wikipedia.org/wiki/Killing_of_Jacky_Jie_Cai_Liang>) (185.8K)",
+      "seconds": 0.04,
+      "highlight": "Most read: [Eamonn Holmes](<https://en.wikipedia.org/wiki/Eamonn_Holmes>) (490.7K), [Gadi Eisenkot](<https://en.wikipedia.org/wiki/Gadi_Eisenkot>) (263.6K), [Don McLean](<https://en.wikipedia.org/wiki/Don_McLean>) (192.0K)",
       "error": null
     },
     {
       "source": "cloud_region_weather",
       "status": "ok",
       "rows": 10,
-      "seconds": 0.19,
-      "highlight": "Dallas 19°C / 6°C, overcast. Hottest: Mumbai (ap-south-1) 33°C. Coldest: Columbus, OH (us-east-2) -3°C",
+      "seconds": 0.09,
+      "highlight": "Dallas 20°C / 3°C, overcast. Hottest: Singapore (ap-southeast-1) 34°C. Coldest: Columbus, OH (us-east-2) -1°C",
       "error": null
     },
     {
       "source": "air_quality",
       "status": "ok",
       "rows": 10,
-      "seconds": 0.52,
-      "highlight": "Worst air: Mumbai (AQI 130). Cleanest: Boardman, OR (AQI 29)",
+      "seconds": 0.39,
+      "highlight": "Worst air: Mumbai (AQI 142). Cleanest: Frankfurt (AQI 25)",
       "error": null
     },
     {
       "source": "earthquakes",
       "status": "ok",
-      "rows": 44,
-      "seconds": 0.15,
-      "highlight": "44 quakes of M2.5+ in 24h. Largest: [M5.9 western Indian-Antarctic Ridge](<https://earthquake.usgs.gov/earthquakes/eventpage/us6000uh7x>)",
+      "rows": 40,
+      "seconds": 0.17,
+      "highlight": "40 quakes of M2.5+ in 24h. Largest: [M5.2 8 km NNW of Minto, Alaska](<https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yltogv>)",
       "error": null
     },
     {
       "source": "natural_events",
       "status": "ok",
-      "rows": 10,
-      "seconds": 1.73,
-      "highlight": "10 open events: 7 sea and lake ice, 3 severe storms",
+      "rows": 11,
+      "seconds": 0.22,
+      "highlight": "11 open events: 7 sea and lake ice, 2 wildfires, 2 severe storms",
       "error": null
     },
     {
       "source": "fx_rates",
       "status": "ok",
       "rows": 29,
-      "seconds": 0.26,
-      "highlight": "1 USD = 0.9191 EUR, 0.7664 GBP, 92.5 INR, 161.2 JPY, 19.8 MXN (ECB, 2026-12-09)",
+      "seconds": 0.15,
+      "highlight": "1 USD = 0.9212 EUR, 0.7685 GBP, 92.78 INR, 161.2 JPY, 19.82 MXN (ECB, 2026-12-10)",
       "error": null
     }
   ]
