@@ -24,7 +24,7 @@ from ask import guard
 from ask.claude import ClaudePlanner, PlannerError, worst_call_usd
 from ask.engine import Answer, answer
 from ask.evals.grade import grade, same_rows
-from ask.evals.run import Fixed
+from ask.evals.run import Fixed, reference
 from ask.plan import Plan
 from ask.warehouse import citation_url, load
 
@@ -403,8 +403,17 @@ class AppTest(unittest.TestCase):
 
 class CitationTest(unittest.TestCase):
     def test_links_to_the_exact_line(self):
-        self.assertTrue(citation_url("fx_rates/2026-12-01/3").endswith("/data/fx_rates/dt=2026-12-01/data.jsonl#L3"))
-        self.assertTrue(citation_url("runs/2026-12-01/fx_rates").endswith("/data/_runs/dt=2026-12-01/manifest.json"))
+        ran = frozenset({date(2026, 12, 1)})
+        self.assertTrue(citation_url("fx_rates/2026-12-01/3", ran).endswith("/data/fx_rates/dt=2026-12-01/data.jsonl#L3"))
+        self.assertTrue(citation_url("runs/2026-12-01/fx_rates", ran).endswith("/data/_runs/dt=2026-12-01/manifest.json"))
+
+    def test_every_prepared_answer_links_to_something_that_exists(self):
+        for item in ITEMS.values():
+            for source in answer(item["question"], reference(item), WAREHOUSE).citations:
+                path, _, line = source["url"].split("/main/")[1].partition("#L")
+                with self.subTest(source["row_id"]):
+                    self.assertTrue((ROOT / path).exists())
+                    self.assertLessEqual(int(line or 0), len((ROOT / path).read_text().splitlines()) if line else 0)
 
 
 if __name__ == "__main__":

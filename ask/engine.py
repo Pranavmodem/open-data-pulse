@@ -94,7 +94,7 @@ def execute(question: str, plan: Plan, warehouse: Warehouse) -> Answer:
     text = _fill(plan.text, question, columns, rows) if rows else "No rows in the snapshots match this."
     return Answer(question, "answered", text, sql=checked.sql, columns=columns,
                   rows=[[_json(v) for v in row] for row in rows[:MAX_ROWS]], truncated=len(rows) > MAX_ROWS,
-                  citations=[{"row_id": i, "url": citation_url(i)} for i in ids[:MAX_CITATIONS]], cited_rows=len(ids),
+                  citations=[{"row_id": i, "url": citation_url(i, warehouse.run_days)} for i in ids[:MAX_CITATIONS]], cited_rows=len(ids),
                   caveats=_caveats(checked, warehouse), cited_ids=ids)
 
 

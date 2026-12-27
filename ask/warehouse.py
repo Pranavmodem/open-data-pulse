@@ -14,7 +14,8 @@ from ask.catalog import TABLES
 from pipeline.sources import SOURCES
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-BLOB = "https://github.com/Pranavmodem/open-data-pulse/blob/main/data"
+REPO = "https://github.com/Pranavmodem/open-data-pulse"
+BLOB = f"{REPO}/blob/main/data"
 
 
 @dataclass
@@ -23,8 +24,12 @@ class Warehouse:
     first_day: date
     last_day: date
     missing: dict[str, set[date]] = field(default_factory=dict)  # table -> days without rows
+    run_days: frozenset[date] = frozenset()
     schema: str = ""
-    snapshots: int = 0
+
+    @property
+    def snapshots(self) -> int:
+        return len(self.run_days)
 
 
 def load(data_dir: Path = REPO_ROOT / "data", through: date | None = None) -> Warehouse:
@@ -46,7 +51,7 @@ def load(data_dir: Path = REPO_ROOT / "data", through: date | None = None) -> Wa
         for source in SOURCES:
             missing[source.name] = _load_table(con, data_dir, source.name, days, Path(tmp))
         _load_runs(con, manifests, days, Path(tmp))
-    warehouse = Warehouse(con, first, last, missing, snapshots=len(manifests))
+    warehouse = Warehouse(con, first, last, missing, frozenset(manifests))
     warehouse.schema = describe(warehouse)
     # From here on, SQL can only read these tables. The lock can't be undone.
     for setting in ("temp_directory = ''", "enable_external_access = false", "autoinstall_known_extensions = false",
@@ -110,9 +115,11 @@ def _values(con, name: str) -> str:
     return f"\n  every {column}: {', '.join(values)}"
 
 
-def citation_url(row_id: str) -> str:
+def citation_url(row_id: str, run_days: frozenset[date]) -> str:
     """Link a row id to the exact line it came from."""
     table, day, where = row_id.split("/", 2)
     if table == "runs":
+        if date.fromisoformat(day) not in run_days:
+            return f"{REPO}/tree/main/data/_runs"  # nothing ran, so there is no file: show the gap in the folder
         return f"{BLOB}/_runs/dt={day}/manifest.json"
     return f"{BLOB}/{table}/dt={day}/data.jsonl#L{where}"
