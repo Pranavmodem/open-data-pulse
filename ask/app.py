@@ -13,7 +13,7 @@ import os
 import time
 from collections import OrderedDict, defaultdict, deque
 from pathlib import Path
-from threading import Lock
+from threading import BoundedSemaphore, Lock
 from typing import Callable
 
 import anthropic
@@ -22,13 +22,15 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from ask.claude import ClaudePlanner, PlannerError
+from ask.claude import ClaudePlanner, PlannerError, worst_call_usd
 from ask.engine import MAX_QUESTION, answer
 from ask.evals.run import RESULTS, reference
+from ask.feeds import overview
 from ask.warehouse import Warehouse, load
 
 HERE = Path(__file__).parent
-EXAMPLES = ("quake-strongest", "postgres-growth", "status-worst", "events-by-category", "no-snapshot-day", "polars-or-pandas")
+EXAMPLES = ("quake-strongest", "aqi-average-top3", "status-worst", "no-snapshot-day", "polars-or-pandas")
+OPENING = "events-by-category"  # shown when the page loads, without calling the model
 
 
 class Question(BaseModel):
@@ -36,14 +38,17 @@ class Question(BaseModel):
 
 
 def create_app(warehouse: Warehouse | None = None, make_planner: Callable[[Warehouse], object] | None = None,
-               daily_usd: float = 2.0, per_minute: int = 6) -> FastAPI:
+               daily_usd: float = 2.0, per_minute: int = 6, at_once: int = 3, trusted_proxies: int = 0) -> FastAPI:
     warehouse = warehouse or load()
     questions = {q["id"]: q for q in json.loads((HERE / "evals/questions.json").read_text())["questions"]}
-    examples = {_key(questions[i]["question"]): questions[i] for i in EXAMPLES}
+    prepared = {_key(q["question"]): q for q in questions.values()}
+    feeds = overview(warehouse, questions)
+    opening = answer(questions[OPENING]["question"], reference(questions[OPENING]), warehouse).as_dict() | {"source": "reference"}
     answers: OrderedDict[str, dict] = OrderedDict()
     recent: dict[str, deque] = defaultdict(deque)
     spent = {"day": "", "usd": 0.0}
-    lock = Lock()
+    lock, slots = Lock(), BoundedSemaphore(at_once)
+    reserve = 2 * worst_call_usd()  # a question makes at most two calls
     app = FastAPI(title="Ask open-data-pulse", docs_url=None, redoc_url=None)
 
     @app.get("/api/meta")
@@ -52,7 +57,8 @@ def create_app(warehouse: Warehouse | None = None, make_planner: Callable[[Wareh
         return {
             "live": make_planner is not None,
             "first_day": str(warehouse.first_day), "last_day": str(warehouse.last_day),
-            "snapshots": warehouse.snapshots,
+            "snapshots": warehouse.snapshots, "rows": sum(rows for f in feeds for _, rows in f["status"]),
+            "feeds": feeds, "opening": opening, "prepared": [q["question"] for q in questions.values()],
             "examples": [questions[i]["question"] for i in EXAMPLES],
             "scores": results and {k: results[k] for k in ("model", "effort", "ran_at", "summary")},
         }
@@ -65,18 +71,23 @@ def create_app(warehouse: Warehouse | None = None, make_planner: Callable[[Wareh
                 answers.move_to_end(key)
                 return answers[key]
         if make_planner is None:
-            if key not in examples:
-                raise HTTPException(503, "Live questions are switched off here. Try one of the examples.")
-            return _remember(key, answer(body.question, reference(examples[key]), warehouse).as_dict() | {"source": "reference"})
-        _limit(request.client.host if request.client else "unknown")
-        planner = make_planner(warehouse)
+            if key not in prepared:
+                raise HTTPException(503, "Live questions are switched off on this copy. Start typing to pick one of the prepared ones.")
+            return _remember(key, answer(body.question, reference(prepared[key]), warehouse).as_dict() | {"source": "reference"})
+        if not slots.acquire(blocking=False):
+            raise HTTPException(503, "Several questions are being answered right now. Try again in a few seconds.")
+        planner = None
         try:
+            _start(_visitor(request))
+            planner = make_planner(warehouse)
             result = answer(body.question, planner, warehouse).as_dict() | {"source": "model"}
         except (anthropic.APIError, PlannerError):
             raise HTTPException(502, "The model couldn't be reached. Try again in a minute.") from None
         finally:
-            with lock:
-                spent["usd"] += getattr(planner, "cost", 0.0)
+            if planner is not None:
+                with lock:
+                    spent["usd"] += planner.cost - reserve  # swap the reservation for the real cost
+            slots.release()
         return _remember(key, result) if result["status"] != "failed" else result
 
     def _remember(key: str, result: dict) -> dict:
@@ -86,13 +97,20 @@ def create_app(warehouse: Warehouse | None = None, make_planner: Callable[[Wareh
                 answers.popitem(last=False)
         return result
 
-    def _limit(visitor: str) -> None:
-        """Per-visitor rate limit, then a daily spending cap. Both reset when the server restarts."""
+    def _visitor(request: Request) -> str:
+        """Who is asking. X-Forwarded-For can be forged on the left, so count in from the right."""
+        hops = [h.strip() for h in request.headers.get("x-forwarded-for", "").split(",") if h.strip()]
+        if trusted_proxies and len(hops) >= trusted_proxies:
+            return hops[-trusted_proxies]
+        return request.client.host if request.client else "unknown"
+
+    def _start(visitor: str) -> None:
+        """Check both limits and set the money aside in one step. Both reset when the server restarts."""
         now, today = time.monotonic(), time.strftime("%F", time.gmtime())
         with lock:
             if spent["day"] != today:
                 spent.update(day=today, usd=0.0)
-            if spent["usd"] >= daily_usd:
+            if spent["usd"] + reserve > daily_usd:
                 raise HTTPException(503, "Today's budget for live questions is used up. The examples still work.")
             times = recent[visitor]
             while times and now - times[0] > 60:
@@ -100,8 +118,9 @@ def create_app(warehouse: Warehouse | None = None, make_planner: Callable[[Wareh
             if len(times) >= per_minute:
                 raise HTTPException(429, "That's a lot of questions. Wait a minute and try again.")
             times.append(now)
-            if len(recent) > 10_000:
-                recent.clear()
+            spent["usd"] += reserve
+            for name in [n for n, t in recent.items() if now - t[-1] > 60]:
+                del recent[name]
 
     @app.get("/")
     def page() -> FileResponse:
@@ -123,4 +142,5 @@ def __getattr__(name: str):
     """Build the app only when a server asks for it, so importing this module stays cheap."""
     if name != "app":
         raise AttributeError(name)
-    return create_app(make_planner=ClaudePlanner if _has_credential() else None, daily_usd=float(os.environ.get("ASK_DAILY_USD", "2")))
+    return create_app(make_planner=ClaudePlanner if _has_credential() else None, daily_usd=float(os.environ.get("ASK_DAILY_USD", "2")),
+                      trusted_proxies=int(os.environ.get("ASK_TRUSTED_PROXIES", "0")))

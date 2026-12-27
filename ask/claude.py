@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 
 import anthropic
+from pydantic import ValidationError
 
 from ask.plan import Plan
 from ask.warehouse import Warehouse
@@ -13,6 +14,9 @@ MODEL = os.environ.get("ASK_MODEL", "claude-opus-5-6")
 EFFORT = os.environ.get("ASK_EFFORT", "medium")
 # US dollars per million tokens: input, output, cache read, cache write. Used for the spending cap.
 PRICES = {"claude-opus-5-6": (4.00, 20.00, 0.20, 5.00)}
+MAX_TOKENS = 8000
+MAX_RETRIES = 1
+MAX_PROMPT_TOKENS = 12_000  # well above the real prompt, which is mostly table descriptions
 
 RULES = """You turn questions about a set of daily public-data snapshots into DuckDB SQL.
 
@@ -44,12 +48,13 @@ class ClaudePlanner:
     """One conversation per question, so a retry sees the first attempt."""
 
     def __init__(self, warehouse: Warehouse, client: anthropic.Anthropic | None = None, model: str = MODEL, effort: str = EFFORT):
-        self.client = client or anthropic.Anthropic(timeout=60.0)
+        self.client = client or anthropic.Anthropic(timeout=60.0, max_retries=MAX_RETRIES)
         self.model, self.effort = model, effort
         self.system = RULES.format(first=warehouse.first_day, last=warehouse.last_day, schema=warehouse.schema)
         self.messages: list[dict] = []
         self.calls: list[dict] = []
         self.plans: list[Plan] = []
+        self.unknown_usd = 0.0  # charged in full when a call fails without saying what it used
 
     def plan(self, question: str) -> Plan:
         self.messages = [{"role": "user", "content": f"<question>{question}</question>"}]
@@ -60,30 +65,52 @@ class ClaudePlanner:
         return self._call()
 
     def _call(self) -> Plan:
-        response = self.client.beta.messages.parse(
-            model=self.model, max_tokens=8000, output_format=Plan,
-            output_config={"effort": self.effort},
+        try:
+            response = self._send()
+        except anthropic.APIConnectionError:  # includes timeouts: the model may have run, and we can't tell
+            self.unknown_usd += (MAX_RETRIES + 1) * worst_call_usd(self.model)
+            raise
+        usage = response.usage
+        self.calls.append({"model": response.model, "stop_reason": response.stop_reason, "input": usage.input_tokens,
+                           "output": usage.output_tokens, "cache_read": usage.cache_read_input_tokens or 0,
+                           "cache_write": usage.cache_creation_input_tokens or 0})
+        if response.stop_reason != "end_turn":
+            raise PlannerError(f"no usable reply from the model: {response.stop_reason}")
+        text = next((b.text for b in reversed(response.content) if b.type == "text"), "")
+        try:
+            plan = Plan.model_validate_json(text)
+        except ValidationError as exc:
+            raise PlannerError(f"the reply didn't match the schema: {exc.error_count()} problems") from None
+        self.messages.append({"role": "assistant", "content": response.content})
+        self.plans.append(plan)
+        return plan
+
+    def _send(self):
+        return self.client.beta.messages.create(
+            model=self.model, max_tokens=MAX_TOKENS,
+            output_config={"effort": self.effort, "format": {"type": "json_schema", "schema": anthropic.transform_schema(Plan)}},
             system=[{"type": "text", "text": self.system, "cache_control": {"type": "ephemeral"}}],
             messages=self.messages,
             # If a safety check declines a harmless question, the API retries it on another model.
             betas=["server-side-fallback-2026-07-01"], fallbacks="default",
         )
-        usage = response.usage
-        self.calls.append({"model": response.model, "stop_reason": response.stop_reason, "input": usage.input_tokens,
-                           "output": usage.output_tokens, "cache_read": usage.cache_read_input_tokens or 0,
-                           "cache_write": usage.cache_creation_input_tokens or 0})
-        if response.stop_reason != "end_turn" or response.parsed_output is None:
-            raise PlannerError(f"no usable reply from the model: {response.stop_reason}")
-        self.messages.append({"role": "assistant", "content": response.content})
-        self.plans.append(response.parsed_output)
-        return response.parsed_output
 
     @property
     def cost(self) -> float:
         """What this conversation cost in US dollars, from the usage the API reported."""
-        price = PRICES.get(self.model, PRICES["claude-opus-5-6"])
-        return sum(c["input"] * price[0] + c["output"] * price[1] + c["cache_read"] * price[2] + c["cache_write"] * price[3]
+        price = _price(self.model)
+        return self.unknown_usd + sum(c["input"] * price[0] + c["output"] * price[1] + c["cache_read"] * price[2] + c["cache_write"] * price[3]
                    for c in self.calls) / 1e6
+
+
+def _price(model: str) -> tuple[float, float, float, float]:
+    return PRICES.get(model, max(PRICES.values()))
+
+
+def worst_call_usd(model: str = MODEL) -> float:
+    """The most one call can cost: a full prompt written to the cache and every output token used."""
+    price = _price(model)
+    return (MAX_PROMPT_TOKENS * price[3] + MAX_TOKENS * price[1]) / 1e6
 
 
 class PlannerError(RuntimeError):

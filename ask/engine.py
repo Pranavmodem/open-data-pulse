@@ -18,7 +18,11 @@ from ask.warehouse import Warehouse, citation_url
 MAX_ROWS = 100
 MAX_CITATIONS = 10
 QUERY_SECONDS = 5
+MAX_RESULT_CHARS = 100_000
+MAX_EVIDENCE_ROWS = 50_000
+MAX_EVIDENCE_CHARS = 5_000_000
 MAX_QUESTION = 300
+TOO_LARGE = "The result is too large. Return fewer rows and only the columns the question needs."
 
 _BLANK = re.compile(r"\{(\w+)\}")
 _NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
@@ -94,16 +98,21 @@ def execute(question: str, plan: Plan, warehouse: Warehouse) -> Answer:
                   caveats=_caveats(checked, warehouse), cited_ids=ids)
 
 
-def _run(con, sql: str, limit: int) -> tuple[list[str], list[tuple]]:
-    """Run checked SQL with a time limit."""
+def _run(con, sql: str, limit: int, max_chars: int = MAX_RESULT_CHARS) -> tuple[list[str], list[tuple]]:
+    """Run checked SQL with limits on time and size. DuckDB measures the result before Python fetches it."""
     cursor = con.cursor()
     timer = threading.Timer(QUERY_SECONDS, cursor.interrupt)
     timer.start()
     try:
+        (size,) = cursor.execute(f"SELECT sum(strlen(to_json(t)::VARCHAR)) FROM (SELECT * FROM (\n{sql}\n) LIMIT {limit}) t").fetchone()
+        if size and size > max_chars:
+            raise guard.Rejected(TOO_LARGE)
         cursor.execute(sql)
         return [d[0] for d in cursor.description], cursor.fetchmany(limit)
     except duckdb.InterruptException:
         raise guard.Rejected(f"The query took longer than {QUERY_SECONDS} seconds. Write a simpler one.") from None
+    except duckdb.OutOfMemoryException:
+        raise guard.Rejected(TOO_LARGE) from None
     except duckdb.Error as exc:
         raise guard.Rejected(f"DuckDB couldn't run the query: {str(exc)[:300]}") from None
     finally:
@@ -115,7 +124,7 @@ def _evidence(con, evidence: guard.Checked, checked: guard.Checked) -> list[str]
     """The row ids behind the answer. They must be real rows from the tables the answer used."""
     if stray := evidence.tables - checked.tables:
         raise guard.Rejected(f"evidence_sql reads {', '.join(sorted(stray))}, which sql doesn't use.")
-    columns, rows = _run(con, evidence.sql, 50_000)
+    columns, rows = _run(con, evidence.sql, MAX_EVIDENCE_ROWS, MAX_EVIDENCE_CHARS)
     if columns != ["row_id"]:
         raise guard.Rejected("evidence_sql must return exactly one column, row_id.")
     ids = list(dict.fromkeys(row[0] for row in rows))

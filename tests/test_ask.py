@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import threading
 import unittest
 from collections import defaultdict
 from datetime import date
@@ -14,8 +15,10 @@ try:
 except ImportError:
     raise unittest.SkipTest("needs the ask extra: pip install -e '.[ask]'")
 
+import anthropic
+
 from ask import guard
-from ask.claude import ClaudePlanner, PlannerError
+from ask.claude import ClaudePlanner, PlannerError, worst_call_usd
 from ask.engine import Answer, answer
 from ask.evals.grade import grade, same_rows
 from ask.evals.run import Fixed
@@ -46,7 +49,7 @@ class GuardTest(unittest.TestCase):
                     "SELECT * FROM earthquakes, read_text('/etc/passwd')", "SELECT getenv('HOME') FROM earthquakes",
                     "SELECT * FROM earthquakes WHERE place = current_setting('memory_limit')", "ATTACH 'x.db'",
                     "SELECT * FROM duckdb_settings()", "SELECT * FROM information_schema.tables", "SET threads = 9",
-                    "SELECT * FROM query('SELECT 1')", "SELECT (SELECT content FROM read_text('/etc/passwd')) FROM earthquakes",
+                    "SELECT * FROM query('SELECT 1')", "SELECT * FROM earthquakes, range(1000000000)", "SELECT (SELECT content FROM read_text('/etc/passwd')) FROM earthquakes",
                     "WITH x AS (SELECT * FROM read_blob('/etc/passwd')) SELECT * FROM x, earthquakes"):
             with self.subTest(sql), self.assertRaises(guard.Rejected):
                 guard.check(WAREHOUSE.con, sql)
@@ -104,6 +107,11 @@ class EngineTest(unittest.TestCase):
     def test_a_runaway_query_is_stopped(self):
         got = ask(plan("SELECT count(*) AS n FROM llm_catalog a, llm_catalog b, llm_catalog c WHERE a.name < b.name AND b.name < c.name"), REFUSE)
         self.assertIn("longer than", got.errors[0])
+
+    def test_a_huge_result_is_refused_before_it_is_fetched(self):
+        for sql in ("SELECT list(name) AS n FROM llm_catalog", "SELECT list(a.title || b.title) AS n FROM hackernews_front_page a, hackernews_front_page b"):
+            with self.subTest(sql):
+                self.assertIn("too large", ask(plan(sql), REFUSE).errors[0])
 
     def test_blank_and_oversized_questions_never_reach_the_planner(self):
         for question in ("   ", "x" * 301):
@@ -199,13 +207,16 @@ class PlannerTest(unittest.TestCase):
     def planner(self, *replies) -> ClaudePlanner:
         queue = list(replies)
 
-        def parse(**request):
+        def create(**request):
             self.sent.append(request | {"messages": list(request["messages"])})
             stop, parsed = queue.pop(0)
             usage = SimpleNamespace(input_tokens=1000, output_tokens=100, cache_read_input_tokens=0, cache_creation_input_tokens=0)
-            return SimpleNamespace(model="claude-opus-5-6", stop_reason=stop, parsed_output=parsed, usage=usage, content=["reply"])
+            if isinstance(parsed, Exception):
+                raise parsed
+            text = parsed if isinstance(parsed, str) else parsed.model_dump_json() if parsed else ""
+            return SimpleNamespace(model="claude-opus-5-6", stop_reason=stop, usage=usage, content=[SimpleNamespace(type="text", text=text)])
 
-        client = SimpleNamespace(beta=SimpleNamespace(messages=SimpleNamespace(parse=parse)))
+        client = SimpleNamespace(beta=SimpleNamespace(messages=SimpleNamespace(create=create)))
         return ClaudePlanner(WAREHOUSE, client=client, model="claude-opus-5-6")
 
     def test_a_retry_shows_the_model_its_own_reply_and_the_error(self):
@@ -219,6 +230,17 @@ class PlannerTest(unittest.TestCase):
     def test_a_cut_off_reply_is_an_error_not_a_refusal(self):
         with self.assertRaises(PlannerError):
             answer("Strongest earthquake?", self.planner(("max_tokens", None)), WAREHOUSE)
+
+    def test_failed_calls_still_count_towards_the_cap(self):
+        for stop, reply in (("max_tokens", None), ("end_turn", '{"can_answer": tr')):
+            planner = self.planner((stop, reply))
+            with self.subTest(stop), self.assertRaises(PlannerError):
+                planner.plan("Strongest earthquake?")
+            self.assertGreater(planner.cost, 0)
+        timeout = self.planner(("", anthropic.APITimeoutError(request=None)))
+        with self.assertRaises(anthropic.APITimeoutError):
+            timeout.plan("Strongest earthquake?")
+        self.assertGreaterEqual(timeout.cost, worst_call_usd())
 
     def test_the_model_never_sees_feed_text(self):
         prompt = self.planner().system
@@ -262,10 +284,49 @@ class AppTest(unittest.TestCase):
         self.assertEqual(client.post("/api/ask", json={"question": example}).json()["source"], "reference")
         self.assertEqual(client.post("/api/ask", json={"question": "Something new?"}).status_code, 503)
 
+    def test_the_front_page_covers_every_feed_and_day(self):
+        meta = self.client().get("/api/meta").json()
+        days = (date.fromisoformat(meta["last_day"]) - date.fromisoformat(meta["first_day"])).days + 1
+        self.assertEqual(len(meta["feeds"]), 21)
+        for feed in meta["feeds"]:
+            with self.subTest(feed["name"]):
+                self.assertEqual({len(feed[k]) for k in ("series", "status", "headlines")}, {days})
+                self.assertIsNone(feed["series"][27])  # December 2 never ran
+                self.assertEqual(feed["status"][27], ["missing", 0])
+        quakes = next(f for f in meta["feeds"] if f["name"] == "earthquakes")
+        self.assertEqual(max(v for v in quakes["series"] if v), 7.1)
+        self.assertEqual(quakes["headlines"][quakes["series"].index(7.1)], "East of Hokkaido, Japan")
+
     def test_the_spending_cap_stops_new_questions(self):
-        client = self.client(self.fixed(usd=0.6), daily_usd=1.0)
+        reserve = 2 * worst_call_usd()
+        client = self.client(self.fixed(usd=0.5), daily_usd=reserve + 0.6)
         codes = [client.post("/api/ask", json={"question": f"Strongest quake {i}?"}).status_code for i in range(3)]
         self.assertEqual(codes, [200, 200, 503])
+
+    def test_questions_asked_at_once_cannot_overshoot_the_cap(self):
+        gate, inside = threading.Event(), threading.Barrier(3, timeout=10)
+
+        class Slow(Fixed):
+            cost = 0.01
+
+            def plan(self, question):
+                inside.wait()
+                gate.wait(10)
+                return globals()["plan"]()
+        client = self.client(Slow([]), daily_usd=4 * worst_call_usd(), at_once=9)
+        codes = []
+        threads = [threading.Thread(target=lambda i=i: codes.append(client.post("/api/ask", json={"question": f"Quake {i}?"}).status_code)) for i in range(2)]
+        [t.start() for t in threads]
+        inside.wait()  # two are running and have reserved the whole cap
+        self.assertEqual(client.post("/api/ask", json={"question": "One more?"}).status_code, 503)
+        gate.set()
+        [t.join() for t in threads]
+        self.assertEqual(codes, [200, 200])
+
+    def test_a_forged_address_does_not_reset_the_limit(self):
+        client = self.client(self.fixed(), per_minute=1, trusted_proxies=1)
+        codes = [client.post("/api/ask", json={"question": f"Quake {i}?"}, headers={"X-Forwarded-For": f"10.0.0.{i}, 203.0.113.7"}).status_code for i in range(2)]
+        self.assertEqual(codes, [200, 429])
 
     def test_one_visitor_cannot_use_it_all_up(self):
         client = self.client(self.fixed(), per_minute=2)

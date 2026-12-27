@@ -21,15 +21,15 @@ class Checked:
     dates: set[date] = field(default_factory=set)  # every date written in the SQL
 
 
-TABLE_FUNCTIONS = {"unnest", "generate_series", "range"}
+TABLE_FUNCTIONS = {"unnest"}  # range and generate_series can invent millions of rows
 FUNCTIONS = set("""
 abs any_value arg_max arg_max_null arg_min arg_min_null array_agg array_length array_to_string avg bool_and bool_or ceil ceiling
 coalesce concat concat_ws contains corr count count_if count_star countif date_add date_diff date_part date_sub date_trunc datediff
-datepart datetrunc day dayname dayofmonth dayofweek dayofyear dense_rank epoch extract first first_value floor generate_series
+datepart datetrunc day dayname dayofmonth dayofweek dayofyear dense_rank epoch extract first first_value floor
 greatest hour ifnull isodow lag last last_value lead least left len length list list_agg list_aggregate list_any_value list_contains
 list_count list_distinct list_filter list_has list_has_any list_sort list_transform list_unique ln log log10 lower ltrim make_date max
 max_by mean median min min_by minute mod mode month monthname nullif percent_rank position power quantile quantile_cont quantile_disc
-quarter range rank regexp_extract regexp_full_match regexp_matches regexp_replace replace right round row row_number rtrim second sign
+quarter rank regexp_extract regexp_full_match regexp_matches regexp_replace replace right round row row_number rtrim second sign
 split split_part sqrt starts_with stddev stddev_pop stddev_samp strftime string_agg strip_accents strlen strptime struct_pack
 struct_extract substr substring suffix sum trim try_strptime unnest upper var_pop var_samp week weekday weekofyear year yearweek
 prefix ends_with list_value array_value list_extract array_extract cume_dist ntile approx_count_distinct histogram error_on_null

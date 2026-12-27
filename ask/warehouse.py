@@ -49,7 +49,7 @@ def load(data_dir: Path = REPO_ROOT / "data", through: date | None = None) -> Wa
     warehouse = Warehouse(con, first, last, missing, snapshots=len(manifests))
     warehouse.schema = describe(warehouse)
     # From here on, SQL can only read these tables. The lock can't be undone.
-    for setting in ("enable_external_access = false", "autoinstall_known_extensions = false",
+    for setting in ("temp_directory = ''", "enable_external_access = false", "autoinstall_known_extensions = false",
                     "autoload_known_extensions = false", "lock_configuration = true"):
         con.execute(f"SET {setting}")
     return warehouse

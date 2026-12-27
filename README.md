@@ -179,7 +179,7 @@ pip install -e ".[ask]"
 uvicorn ask.app:app --port 8000
 ```
 
-Without a Claude API credential, the page shows example questions with queries prepared in advance. Set `ANTHROPIC_API_KEY` to ask your own. `ASK_DAILY_USD` caps the daily spend (default 2) and `ASK_MODEL` picks the model.
+The page shows all 21 feeds beside the question box, and one slider replays every day. Without a Claude API credential it answers only the 60 test questions, using queries prepared in advance. Set `ANTHROPIC_API_KEY` to ask your own. `ASK_DAILY_USD` caps the daily spend (default 2) and `ASK_MODEL` picks the model. Behind a proxy, set `ASK_TRUSTED_PROXIES` to how many there are, or all visitors share one rate limit.
 
 **How well it works:** not measured yet. [`ask/evals`](ask/evals) has 60 labeled questions, 20 of which the data can't answer, and the scores will be published there with the mistakes included.
 
