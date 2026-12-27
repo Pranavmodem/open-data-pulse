@@ -5,13 +5,15 @@ from __future__ import annotations
 import re
 import tempfile
 import unittest
-from datetime import date
+from datetime import date, datetime, time, timezone
 from pathlib import Path
+from unittest import mock
 
 from pipeline import readme
-from pipeline.core import Context, Source, read_jsonl, read_manifest, manifest_path, run_all, write_manifest
+from pipeline.core import (Context, Source, read_jsonl, read_manifest, manifest_path, run_all, scheduled_day,
+                           write_manifest)
 from pipeline.markdown import link, number, text
-from pipeline.sources import SOURCES, ai, data_eng, tech, world
+from pipeline.sources import SOURCES, ai, common, data_eng, tech, world
 
 DAY = date(2026, 10, 27)
 EVIL = "<img src=x onerror=alert(1)> | [x](javascript:1)"
@@ -32,6 +34,36 @@ class FakeSource(Source):
 
     def highlight(self, rows):
         return f"{len(rows)} rows"
+
+
+class ScheduledDayTest(unittest.TestCase):
+    """GitHub can start a scheduled job many hours late, so the clock alone gives the wrong day."""
+
+    AT = time(13, 17)
+
+    def day(self, stamp: str) -> str:
+        return str(scheduled_day(datetime.fromisoformat(stamp).replace(tzinfo=timezone.utc), self.AT))
+
+    def test_a_run_on_its_own_day(self):
+        self.assertEqual(self.day("2026-11-22T20:23"), "2026-11-22")
+        self.assertEqual(self.day("2026-11-22T13:17"), "2026-11-22")
+
+    def test_a_run_that_crossed_midnight_belongs_to_the_day_before(self):
+        self.assertEqual(self.day("2026-11-24T00:58"), "2026-11-23")
+        self.assertEqual(self.day("2026-12-15T10:51"), "2026-12-14")
+
+    def test_the_two_runs_that_used_to_share_a_partition_get_one_each(self):
+        self.assertEqual([self.day("2026-11-24T00:58"), self.day("2026-11-24T23:03")], ["2026-11-23", "2026-11-24"])
+
+    def test_the_workflow_passes_the_time_it_is_scheduled_for(self):
+        workflow = (Path(__file__).parent.parent / ".github/workflows/daily.yml").read_text()
+        minute, hour = re.search(r'cron: "(\d+) (\d+) \* \* \*"', workflow).groups()
+        self.assertIn(f"--scheduled-for {int(hour):02}:{int(minute):02}", workflow)
+
+    def test_a_release_newer_than_a_late_run_counts_as_today(self):
+        with mock.patch.object(common.http, "get_json", return_value={
+                "tag_name": "v1", "published_at": "2026-12-08T01:00:00Z", "html_url": "https://example.com"}):
+            self.assertEqual(common.latest_release("Tool", "o/r", date(2026, 12, 7))["days_since_release"], 0)
 
 
 class RunnerTest(unittest.TestCase):
