@@ -262,6 +262,12 @@ class PlannerTest(unittest.TestCase):
         planner.plan("Strongest earthquake?")
         self.assertAlmostEqual(planner.cost, (1000 * 4 + 100 * 20 + 1000 * 5 + 100 * 25) / 1e6)
 
+    def test_an_attempt_without_a_model_name_gets_the_price_of_the_reply(self):
+        self.iterations = [SimpleNamespace(model=None, input_tokens=1000, output_tokens=100, cache_read_input_tokens=0, cache_creation_input_tokens=0)]
+        planner = self.planner(("end_turn", plan()))
+        planner.plan("Strongest earthquake?")
+        self.assertAlmostEqual(planner.cost, (1000 * 4 + 100 * 20) / 1e6)
+
     def test_no_retry_hides_from_the_cap(self):
         with mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": "not-a-real-key"}):
             self.assertEqual(ClaudePlanner(WAREHOUSE).client.max_retries, 0)
