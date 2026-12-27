@@ -12,8 +12,15 @@ requires-python = ">=3.11"
 authors = [{ name = "Pranav Modem", email = "pranavmodem@gmail.com" }]
 dependencies = []
 
+[project.optional-dependencies]
+ask = ["anthropic>=2.25,<3", "duckdb>=2.0,<3", "fastapi>=0.168,<1", "pydantic>=2.14,<3", "uvicorn>=0.30"]
+test = ["httpx>=0.27"]
+
 [project.scripts]
 open-data-pulse = "pipeline.run:main"
 
 [tool.setuptools.packages.find]
-include = ["pipeline*"]
+include = ["pipeline*", "ask*"]
+
+[tool.setuptools.package-data]
+ask = ["static/*", "evals/*.json"]

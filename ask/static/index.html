@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask open-data-pulse</title>
+<meta name="description" content="Ask about 21 daily public-data feeds and get an answer with its query and source records.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='4' fill='%2300917a'/><path d='M4 11l3-5 2 3 3-5' stroke='%23ffda57' stroke-width='2' fill='none'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="https://github.com/Pranavmodem/open-data-pulse">open-data-pulse</a>
+  <button id="theme" type="button">Night</button>
+</header>
+<main>
+  <h1>Ask the data</h1>
+  <p class="lede"><span id="span">Daily snapshots of 21 public feeds.</span> Every answer shows its query and links to the records it came from. If the data can't answer, it says so.</p>
+  <form id="form">
+    <label for="q">Your question</label>
+    <div class="row"><input id="q" name="q" maxlength="300" autocomplete="off" required placeholder="Which city had the worst air quality?"><button type="submit">Ask</button></div>
+  </form>
+  <p id="mode" class="notice" hidden>Live questions are off on this copy. The examples below use queries written by hand, not by the model.</p>
+  <section id="out" aria-live="polite"></section>
+  <ul id="examples" aria-label="Example questions"></ul>
+  <section id="scores"><h2>How well does it work?</h2><div id="score-body"></div></section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
