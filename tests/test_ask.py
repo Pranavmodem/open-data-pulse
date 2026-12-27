@@ -4,10 +4,13 @@ from __future__ import annotations
 
 import json
 import os
+import re
+import shutil
+import tempfile
 import threading
 import unittest
 from collections import defaultdict
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
@@ -326,6 +329,39 @@ class AppTest(unittest.TestCase):
         quakes = next(f for f in meta["feeds"] if f["name"] == "earthquakes")
         self.assertEqual(max(v for v in quakes["series"] if v), 7.1)
         self.assertEqual(quakes["headlines"][quakes["series"].index(7.1)], "East of Hokkaido, Japan")
+
+    def test_the_plain_file_copy_gives_the_same_answers_as_the_server(self):
+        from ask.page import build
+        client = self.client()
+        with tempfile.TemporaryDirectory() as folder:
+            self.assertEqual(build(WAREHOUSE, Path(folder)), [])
+            data = json.loads((Path(folder) / "data.json").read_text())
+            html = (Path(folder) / "index.html").read_text()
+            for path in re.findall(r'(?:src|data-from)="([^"]+)"|href="(static/[^"]+)"', html):
+                self.assertTrue((Path(folder) / "".join(path)).is_file(), path)  # relative, so it works in a subfolder
+        self.assertEqual(set(data["answers"]), set(data["prepared"]))
+        for question, prepared in data["answers"].items():
+            with self.subTest(question):
+                self.assertEqual(client.post("/api/ask", json={"question": question}).json(), prepared)
+
+    def test_the_page_still_builds_after_a_missed_day(self):
+        from ask.page import build
+        with tempfile.TemporaryDirectory() as folder:
+            data = Path(folder) / "data"
+            shutil.copytree(ROOT / "data", data)
+            last = max(p.name for p in (data / "_runs").glob("dt=*"))[3:]
+            later = str(date.fromisoformat(last) + timedelta(days=3))
+            for old in list(data.glob(f"*/dt={last}")):
+                shutil.copytree(old, old.with_name(f"dt={later}"))
+                for file in old.with_name(f"dt={later}").iterdir():
+                    file.write_text(file.read_text().replace(last, later))
+            warehouse = load(data)
+            self.assertEqual(str(warehouse.last_day), later)
+            self.assertEqual(build(warehouse, Path(folder) / "site"), [])
+
+    def test_answers_that_go_out_of_date_are_not_on_the_page(self):
+        prepared = self.client().get("/api/meta").json()["prepared"]
+        self.assertEqual({q["question"] for q in ITEMS.values()} - set(prepared), {ITEMS["after-range"]["question"]})
 
     def test_the_spending_cap_stops_new_questions(self):
         reserve = 2 * worst_call_usd()

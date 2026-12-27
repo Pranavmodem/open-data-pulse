@@ -447,7 +447,7 @@
     "list",
     "runs"
    ],
-   "text": "No snapshot ran on {dt}."
+   "text": "Days with no snapshot:"
   },
   {
    "id": "failed-feeds",
@@ -483,6 +483,7 @@
   },
   {
    "id": "after-range",
+   "frozen_only": true,
    "question": "What was the air quality in Dallas on January 5, 2027?",
    "answerable": false,
    "refusal": "outside_dates",

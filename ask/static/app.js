@@ -43,16 +43,34 @@ function table(a) {
   return el("div", { className: "scroll" }, el("table", { className: "result" }, el("thead", {}, head), el("tbody", {}, ...body)));
 }
 
+// Without a server, only the prepared answers are here. Offer the closest ones to anything else.
+const key = (q) => q.trim().replace(/\s+/g, " ").toLowerCase(), words = (q) => new Set(key(q).match(/[a-z0-9]{3,}/g));
+let answers = null;
+function lookUp(question) {
+  const found = answers.get(key(question));
+  if (found) return render(question, found);
+  const asked = words(question), overlap = (q) => { const w = words(q); return [...asked].filter((x) => w.has(x) && !COMMON.has(x)).length / Math.sqrt(w.size); };
+  const close = [...answers.values()].map((a) => [overlap(a.question), a.question]).filter(([n]) => n > 0).sort((a, b) => b[0] - a[0]).slice(0, 4);
+  render(question, { status: "refused", text: close.length ? "That one isn't prepared. The closest questions are:" : "That one isn't prepared. Pick a question from the list, or click a feed." });
+  $("out").firstChild.append(el("ul", { className: "close" }, ...close.map(([, q]) => el("li", {}, el("button", { type: "button", textContent: q, onclick: () => ask(q) })))));
+}
+const COMMON = new Set("the and was were how many what which did does that this had have has for from with are any all most".split(" "));
+
 async function ask(question) {
+  if (answers) { $("q").value = question; lookUp(question); return reveal(); }
   const button = $("form").querySelector(".row button");
   $("q").value = question; button.disabled = true; button.textContent = "Asking"; $("out").setAttribute("aria-busy", "true");
   const say = (text) => render(question, { status: "refused", text });
   try {
-    const r = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question }) });
+    const r = await fetch("api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question }) });
     const body = await r.json();
     r.ok ? render(question, body) : say(typeof body.detail === "string" ? body.detail : "Ask a shorter question.");
   } catch { say("The server didn't answer. Check your connection and try again."); }
   button.disabled = false; button.textContent = "Ask"; $("out").removeAttribute("aria-busy");
+  reveal();
+}
+
+function reveal() {
   if ($("out").getBoundingClientRect().top < 0 || $("out").getBoundingClientRect().top > innerHeight) $("form").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
 
@@ -108,7 +126,10 @@ const setTheme = (t) => { document.documentElement.dataset.theme = t; $("theme")
 $("theme").onclick = () => setTheme(document.documentElement.dataset.theme === "night" ? "day" : "night");
 try { setTheme(localStorage.getItem("theme") || "day"); } catch { setTheme("day"); }
 $("form").onsubmit = (e) => { e.preventDefault(); const q = $("q").value.trim(); if (q) ask(q); };
-fetch("/api/meta").then((r) => r.json()).then((m) => {
+fetch(document.body.dataset.from).then((r) => r.json()).then((m) => {
+  if (m.answers) answers = new Map(Object.entries(m.answers).map(([q, a]) => [key(q), a]));
+  $("count").textContent = m.prepared.length;
+  if (!m.live) $("ask-label").textContent = "Pick a question about these 21 feeds";
   $("totals").textContent = `${show(m.rows)} rows from ${m.feeds.length} public feeds, ${m.snapshots} daily snapshots`;
   $("mode").hidden = m.live;
   $("prepared").append(...m.prepared.map((q) => el("option", { value: q })));
