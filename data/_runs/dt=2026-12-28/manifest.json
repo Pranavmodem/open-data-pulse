@@ -1,0 +1,174 @@
+{
+  "run_date": "2026-12-28",
+  "finished_at": "2026-12-28T23:25:14+00:00",
+  "results": [
+    {
+      "source": "arxiv_agent_papers",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.5,
+      "highlight": "30 new papers. Newest: [RSIBench: Can AI Agents Improve Their Own Harnesses?](<https://arxiv.org/abs/2612.41450v1>)",
+      "error": null
+    },
+    {
+      "source": "hf_daily_papers",
+      "status": "ok",
+      "rows": 50,
+      "seconds": 0.21,
+      "highlight": "Top: [3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements](<https://huggingface.co/papers/2612.41291>) (240 upvotes)",
+      "error": null
+    },
+    {
+      "source": "hf_trending_models",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.14,
+      "highlight": "#1: [zai-org/GLM-5.4](<https://huggingface.co/zai-org/GLM-5.4>) (text-generation, 1.2K likes)",
+      "error": null
+    },
+    {
+      "source": "hf_trending_datasets",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.15,
+      "highlight": "#1: [aimar00/OpenFrontier-10K](<https://huggingface.co/datasets/aimar00/OpenFrontier-10K>) (5.0K downloads)",
+      "error": null
+    },
+    {
+      "source": "llm_catalog",
+      "status": "ok",
+      "rows": 491,
+      "seconds": 0.55,
+      "highlight": "491 models. Newest: MoonshotAI: Kimi K3.2 Flash (1.0M context, $0.3 in / $1.2 out per 1M tokens)",
+      "error": null
+    },
+    {
+      "source": "github_agent_repos",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 4.64,
+      "highlight": "Top new repo: [context-dot-dev/blood-browser](<https://github.com/context-dot-dev/blood-browser>) (4.2K stars in under a week)",
+      "error": null
+    },
+    {
+      "source": "ai_framework_releases",
+      "status": "ok",
+      "rows": 13,
+      "seconds": 4.09,
+      "highlight": "Latest: [Pydantic AI v2.85.0](<https://github.com/pydantic/pydantic-ai/releases/tag/v2.85.0>) (today)",
+      "error": null
+    },
+    {
+      "source": "ai_sdk_downloads",
+      "status": "ok",
+      "rows": 11,
+      "seconds": 1.81,
+      "highlight": "Most downloaded: `@modelcontextprotocol/sdk` 10.7M, `@anthropic-ai/sdk` 9.1M, `openai` 6.7M",
+      "error": null
+    },
+    {
+      "source": "data_tool_releases",
+      "status": "ok",
+      "rows": 13,
+      "seconds": 6.05,
+      "highlight": "Latest: [ClickHouse v26.8.79.8-lts](<https://github.com/ClickHouse/ClickHouse/releases/tag/v26.8.79.8-lts>) (today)",
+      "error": null
+    },
+    {
+      "source": "pypi_downloads",
+      "status": "ok",
+      "rows": 16,
+      "seconds": 19.68,
+      "highlight": "Yesterday: `pandas` 20.1M, `mcp` 12.5M, `openai` 11.1M, `pyarrow` 9.9M",
+      "error": null
+    },
+    {
+      "source": "docker_pulls",
+      "status": "ok",
+      "rows": 11,
+      "seconds": 1.35,
+      "highlight": "Most pulled since the last run: `library/postgres` (+32.4M)",
+      "error": null
+    },
+    {
+      "source": "devto_data_engineering",
+      "status": "ok",
+      "rows": 20,
+      "seconds": 0.29,
+      "highlight": "Top: [How 1.6 Billion AI Tokens Cost About $30](<https://dev.to/archstack/how-16-billion-ai-tokens-cost-about-30-187j>) (2 reactions)",
+      "error": null
+    },
+    {
+      "source": "hackernews_front_page",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.27,
+      "highlight": "Top: [Anthropic engineer confirms putting a trojan in Claude Desktop](<https://news.ycombinator.com/item?id=51080837>) (2809 points)",
+      "error": null
+    },
+    {
+      "source": "cloud_status",
+      "status": "ok",
+      "rows": 8,
+      "seconds": 1.99,
+      "highlight": "Degraded: [Confluent Cloud: Partial System Outage](<https://status.confluent.cloud>); [Cloudflare: Partially Degraded Service](<https://www.cloudflarestatus.com>)",
+      "error": null
+    },
+    {
+      "source": "cisa_kev",
+      "status": "ok",
+      "rows": 20,
+      "seconds": 0.29,
+      "highlight": "9 added in the week to 2026-12-28. Newest: [CVE-2026-155261](<https://nvd.nist.gov/vuln/detail/CVE-2026-155261>) (Rocket Software Rocket Terminal Emulator)",
+      "error": null
+    },
+    {
+      "source": "wikipedia_top_pages",
+      "status": "ok",
+      "rows": 25,
+      "seconds": 0.09,
+      "highlight": "Most read: [.xxx](<https://en.wikipedia.org/wiki/.xxx>) (525.7K), [King (2026 film)](<https://en.wikipedia.org/wiki/King_%282026_film%29>) (462.0K), [Avengers: Doomsday](<https://en.wikipedia.org/wiki/Avengers%3A_Doomsday>) (438.9K)",
+      "error": null
+    },
+    {
+      "source": "cloud_region_weather",
+      "status": "ok",
+      "rows": 10,
+      "seconds": 0.29,
+      "highlight": "Dallas 17°C / -0°C, clear. Hottest: São Paulo (sa-east-1) 33°C. Coldest: Columbus, OH (us-east-2) -1°C",
+      "error": null
+    },
+    {
+      "source": "air_quality",
+      "status": "ok",
+      "rows": 10,
+      "seconds": 0.55,
+      "highlight": "Worst air: Tokyo (AQI 144). Cleanest: Frankfurt (AQI 25)",
+      "error": null
+    },
+    {
+      "source": "earthquakes",
+      "status": "ok",
+      "rows": 37,
+      "seconds": 0.13,
+      "highlight": "37 quakes of M2.5+ in 24h. Largest: [M5.6 295 km E of Levuka, Fiji](<https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8z1>)",
+      "error": null
+    },
+    {
+      "source": "natural_events",
+      "status": "ok",
+      "rows": 6,
+      "seconds": 2.12,
+      "highlight": "6 open events: 5 sea and lake ice, 1 severe storms",
+      "error": null
+    },
+    {
+      "source": "fx_rates",
+      "status": "ok",
+      "rows": 29,
+      "seconds": 0.27,
+      "highlight": "1 USD = 0.9366 EUR, 0.7824 GBP, 93.5 INR, 162.6 JPY, 19.96 MXN (ECB, 2026-12-28)",
+      "error": null
+    }
+  ]
+}
