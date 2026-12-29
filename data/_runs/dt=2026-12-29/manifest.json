@@ -1,0 +1,174 @@
+{
+  "run_date": "2026-12-29",
+  "finished_at": "2026-12-29T20:49:44+00:00",
+  "results": [
+    {
+      "source": "arxiv_agent_papers",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.33,
+      "highlight": "30 new papers. Newest: [Reelvolve: Recursively Self-Evolving Code-Video Agents](<https://arxiv.org/abs/2612.45391v1>)",
+      "error": null
+    },
+    {
+      "source": "hf_daily_papers",
+      "status": "ok",
+      "rows": 50,
+      "seconds": 0.17,
+      "highlight": "Top: [One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction](<https://huggingface.co/papers/2612.41456>) (96 upvotes)",
+      "error": null
+    },
+    {
+      "source": "hf_trending_models",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.11,
+      "highlight": "#1: [TelegramMessenger/TinyASR](<https://huggingface.co/TelegramMessenger/TinyASR>) (automatic-speech-recognition, 1.8K likes)",
+      "error": null
+    },
+    {
+      "source": "hf_trending_datasets",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.11,
+      "highlight": "#1: [aimar00/OpenFrontier-10K](<https://huggingface.co/datasets/aimar00/OpenFrontier-10K>) (5.5K downloads)",
+      "error": null
+    },
+    {
+      "source": "llm_catalog",
+      "status": "ok",
+      "rows": 491,
+      "seconds": 0.11,
+      "highlight": "491 models. Newest: MoonshotAI: Kimi K3.2 Flash (1.0M context, $0.3 in / $1.2 out per 1M tokens)",
+      "error": null
+    },
+    {
+      "source": "github_agent_repos",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 5.52,
+      "highlight": "Top new repo: [context-dot-dev/blood-browser](<https://github.com/context-dot-dev/blood-browser>) (4.9K stars in under a week)",
+      "error": null
+    },
+    {
+      "source": "ai_framework_releases",
+      "status": "ok",
+      "rows": 13,
+      "seconds": 5.03,
+      "highlight": "Latest: [LangChain langchain-core==1.9.8](<https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.8>) (today)",
+      "error": null
+    },
+    {
+      "source": "ai_sdk_downloads",
+      "status": "ok",
+      "rows": 11,
+      "seconds": 1.33,
+      "highlight": "Most downloaded: `@modelcontextprotocol/sdk` 15.3M, `@anthropic-ai/sdk` 12.7M, `openai` 9.5M",
+      "error": null
+    },
+    {
+      "source": "data_tool_releases",
+      "status": "ok",
+      "rows": 13,
+      "seconds": 7.33,
+      "highlight": "Latest: [ClickHouse v26.8.80.15-lts](<https://github.com/ClickHouse/ClickHouse/releases/tag/v26.8.80.15-lts>) (today)",
+      "error": null
+    },
+    {
+      "source": "pypi_downloads",
+      "status": "ok",
+      "rows": 16,
+      "seconds": 21.02,
+      "highlight": "Yesterday: `pandas` 24.1M, `mcp` 16.6M, `openai` 15.2M, `pyarrow` 12.5M",
+      "error": null
+    },
+    {
+      "source": "docker_pulls",
+      "status": "ok",
+      "rows": 11,
+      "seconds": 1.58,
+      "highlight": "Most pulled since the last run: `library/postgres` (+25.7M)",
+      "error": null
+    },
+    {
+      "source": "devto_data_engineering",
+      "status": "ok",
+      "rows": 20,
+      "seconds": 0.21,
+      "highlight": "Top: [80 million rows paused for an hour: my LangGraph agent was back in 6.6 s, a fresh sandbox needed 37 s](<https://dev.to/thomasmetz/80-million-rows-paused-for-an-hour-my-langgraph-agent-was-back-in-66-s-a-fresh-sandbox-needed-37-amj>) (1 reactions)",
+      "error": null
+    },
+    {
+      "source": "hackernews_front_page",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.31,
+      "highlight": "Top: [Unauthorized exfiltration from a testing environment](<https://news.ycombinator.com/item?id=51104011>) (1260 points)",
+      "error": null
+    },
+    {
+      "source": "cloud_status",
+      "status": "ok",
+      "rows": 8,
+      "seconds": 1.71,
+      "highlight": "Degraded: [Confluent Cloud: Partial System Outage](<https://status.confluent.cloud>); [Cloudflare: Partially Degraded Service](<https://www.cloudflarestatus.com>)",
+      "error": null
+    },
+    {
+      "source": "cisa_kev",
+      "status": "ok",
+      "rows": 20,
+      "seconds": 0.18,
+      "highlight": "11 added in the week to 2026-12-29. Newest: [CVE-2026-52728](<https://nvd.nist.gov/vuln/detail/CVE-2026-52728>) (pluginsGLPI GenericObject)",
+      "error": null
+    },
+    {
+      "source": "wikipedia_top_pages",
+      "status": "ok",
+      "rows": 25,
+      "seconds": 0.14,
+      "highlight": "Most read: [.xxx](<https://en.wikipedia.org/wiki/.xxx>) (422.6K), [Avengers: Doomsday](<https://en.wikipedia.org/wiki/Avengers%3A_Doomsday>) (378.8K), [King (2026 film)](<https://en.wikipedia.org/wiki/King_%282026_film%29>) (372.7K)",
+      "error": null
+    },
+    {
+      "source": "cloud_region_weather",
+      "status": "ok",
+      "rows": 10,
+      "seconds": 0.15,
+      "highlight": "Dallas 15°C / 0°C, overcast. Hottest: São Paulo (sa-east-1) 36°C. Coldest: Columbus, OH (us-east-2) -1°C",
+      "error": null
+    },
+    {
+      "source": "air_quality",
+      "status": "ok",
+      "rows": 10,
+      "seconds": 0.58,
+      "highlight": "Worst air: São Paulo (AQI 195). Cleanest: Ashburn, VA (AQI 28)",
+      "error": null
+    },
+    {
+      "source": "earthquakes",
+      "status": "ok",
+      "rows": 33,
+      "seconds": 0.06,
+      "highlight": "33 quakes of M2.5+ in 24h. Largest: [M5.3 48 km E of ‘Ohonua, Tonga](<https://earthquake.usgs.gov/earthquakes/eventpage/us7000u97g>)",
+      "error": null
+    },
+    {
+      "source": "natural_events",
+      "status": "ok",
+      "rows": 6,
+      "seconds": 1.15,
+      "highlight": "6 open events: 5 sea and lake ice, 1 severe storms",
+      "error": null
+    },
+    {
+      "source": "fx_rates",
+      "status": "ok",
+      "rows": 29,
+      "seconds": 0.21,
+      "highlight": "1 USD = 0.9379 EUR, 0.7824 GBP, 93.58 INR, 162.8 JPY, 19.9 MXN (ECB, 2026-12-29)",
+      "error": null
+    }
+  ]
+}
