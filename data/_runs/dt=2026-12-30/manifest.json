@@ -1,0 +1,174 @@
+{
+  "run_date": "2026-12-30",
+  "finished_at": "2026-12-30T23:43:54+00:00",
+  "results": [
+    {
+      "source": "arxiv_agent_papers",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.5,
+      "highlight": "30 new papers. Newest: [Democratizing AI Safety Training: A Framework for Federated Inference Guardrail Deployed on Language Models](<https://arxiv.org/abs/2612.47121v1>)",
+      "error": null
+    },
+    {
+      "source": "hf_daily_papers",
+      "status": "ok",
+      "rows": 50,
+      "seconds": 0.31,
+      "highlight": "Top: [GWM-Elysium-v1: Towards Agent-Driven World Models for Real-Time Omni Streaming Interaction](<https://huggingface.co/papers/2612.45408>) (152 upvotes)",
+      "error": null
+    },
+    {
+      "source": "hf_trending_models",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.21,
+      "highlight": "#1: [TelegramMessenger/TinyASR](<https://huggingface.co/TelegramMessenger/TinyASR>) (automatic-speech-recognition, 3.0K likes)",
+      "error": null
+    },
+    {
+      "source": "hf_trending_datasets",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.22,
+      "highlight": "#1: [aimar00/OpenFrontier-10K](<https://huggingface.co/datasets/aimar00/OpenFrontier-10K>) (6.1K downloads)",
+      "error": null
+    },
+    {
+      "source": "llm_catalog",
+      "status": "ok",
+      "rows": 491,
+      "seconds": 0.11,
+      "highlight": "491 models. Newest: MoonshotAI: Kimi K3.2 Flash (1.0M context, $0.3 in / $1.2 out per 1M tokens)",
+      "error": null
+    },
+    {
+      "source": "github_agent_repos",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 3.72,
+      "highlight": "Top new repo: [context-dot-dev/blood-browser](<https://github.com/context-dot-dev/blood-browser>) (5.5K stars in under a week)",
+      "error": null
+    },
+    {
+      "source": "ai_framework_releases",
+      "status": "ok",
+      "rows": 13,
+      "seconds": 2.64,
+      "highlight": "Latest: [LangChain langchain-core==1.9.8](<https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.8>) (1d ago)",
+      "error": null
+    },
+    {
+      "source": "ai_sdk_downloads",
+      "status": "ok",
+      "rows": 11,
+      "seconds": 1.56,
+      "highlight": "Most downloaded: `@modelcontextprotocol/sdk` 15.8M, `@anthropic-ai/sdk` 13.2M, `openai` 10.1M",
+      "error": null
+    },
+    {
+      "source": "data_tool_releases",
+      "status": "ok",
+      "rows": 13,
+      "seconds": 4.08,
+      "highlight": "Latest: [ClickHouse v26.8.81.5-lts](<https://github.com/ClickHouse/ClickHouse/releases/tag/v26.8.81.5-lts>) (today)",
+      "error": null
+    },
+    {
+      "source": "pypi_downloads",
+      "status": "ok",
+      "rows": 16,
+      "seconds": 20.39,
+      "highlight": "Yesterday: `pandas` 23.9M, `mcp` 17.2M, `openai` 16.4M, `pyarrow` 13.2M",
+      "error": null
+    },
+    {
+      "source": "docker_pulls",
+      "status": "ok",
+      "rows": 11,
+      "seconds": 1.53,
+      "highlight": "Most pulled since the last run: `library/postgres` (+31.6M)",
+      "error": null
+    },
+    {
+      "source": "devto_data_engineering",
+      "status": "ok",
+      "rows": 20,
+      "seconds": 0.17,
+      "highlight": "Top: [Batch vs. Streaming: Which Fintech Metrics Need Real-Time Data?](<https://dev.to/ritikd/batch-vs-streaming-which-fintech-metrics-need-real-time-data-4a4g>) (1 reactions)",
+      "error": null
+    },
+    {
+      "source": "hackernews_front_page",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.33,
+      "highlight": "Top: [Ask HN: Is requiring Full Disk Access for a coding test normal now?](<https://news.ycombinator.com/item?id=51090202>) (1076 points)",
+      "error": null
+    },
+    {
+      "source": "cloud_status",
+      "status": "ok",
+      "rows": 8,
+      "seconds": 1.93,
+      "highlight": "Degraded: [GitHub: Partially Degraded Service](<https://www.githubstatus.com>); [Confluent Cloud: Partial System Outage](<https://status.confluent.cloud>); [Cloudflare: Partially Degraded Service](<https://www.cloudflarestatus.com>)",
+      "error": null
+    },
+    {
+      "source": "cisa_kev",
+      "status": "ok",
+      "rows": 20,
+      "seconds": 0.16,
+      "highlight": "15 added in the week to 2026-12-30. Newest: [CVE-2026-94182](<https://nvd.nist.gov/vuln/detail/CVE-2026-94182>) (PaperCut PaperCut NG/MF)",
+      "error": null
+    },
+    {
+      "source": "wikipedia_top_pages",
+      "status": "ok",
+      "rows": 25,
+      "seconds": 0.18,
+      "highlight": "Most read: [.xxx](<https://en.wikipedia.org/wiki/.xxx>) (433.8K), [Avengers: Doomsday](<https://en.wikipedia.org/wiki/Avengers%3A_Doomsday>) (332.4K), [National Payments Corporation of India](<https://en.wikipedia.org/wiki/National_Payments_Corporation_of_India>) (324.3K)",
+      "error": null
+    },
+    {
+      "source": "cloud_region_weather",
+      "status": "ok",
+      "rows": 10,
+      "seconds": 0.09,
+      "highlight": "Dallas 18°C / 5°C, overcast. Hottest: São Paulo (sa-east-1) 36°C. Coldest: Columbus, OH (us-east-2) -2°C",
+      "error": null
+    },
+    {
+      "source": "air_quality",
+      "status": "ok",
+      "rows": 10,
+      "seconds": 0.6,
+      "highlight": "Worst air: Mumbai (AQI 165). Cleanest: Boardman, OR (AQI 23)",
+      "error": null
+    },
+    {
+      "source": "earthquakes",
+      "status": "ok",
+      "rows": 68,
+      "seconds": 0.09,
+      "highlight": "68 quakes of M2.5+ in 24h. Largest: [M6 50 km WNW of San Antonio de los Cobres, Argentina](<https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9d2>)",
+      "error": null
+    },
+    {
+      "source": "natural_events",
+      "status": "ok",
+      "rows": 5,
+      "seconds": 0.56,
+      "highlight": "5 open events: 5 sea and lake ice",
+      "error": null
+    },
+    {
+      "source": "fx_rates",
+      "status": "ok",
+      "rows": 29,
+      "seconds": 0.17,
+      "highlight": "1 USD = 0.9437 EUR, 0.7875 GBP, 93.68 INR, 162.5 JPY, 19.93 MXN (ECB, 2026-12-30)",
+      "error": null
+    }
+  ]
+}

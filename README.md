@@ -9,42 +9,42 @@ A small data pipeline that takes a daily snapshot of 21 public feeds: AI researc
 
 A GitHub Actions job runs it every morning. It fetches the feeds in parallel, retries what fails, writes one date-partitioned JSONL file per feed, records a run manifest, and rebuilds this README.
 
-**Last run:** 2026-12-29 20:49 UTC
+**Last run:** 2026-12-30 23:43 UTC
 
 ## Today's digest
 
 ### AI and agents
 
-- **arXiv agent papers**: 30 new papers. Newest: [Reelvolve: Recursively Self-Evolving Code-Video Agents](<https://arxiv.org/abs/2612.45391v1>)
-- **Hugging Face daily papers**: Top: [One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction](<https://huggingface.co/papers/2612.41456>) (96 upvotes)
-- **Hugging Face trending models**: #1: [TelegramMessenger/TinyASR](<https://huggingface.co/TelegramMessenger/TinyASR>) (automatic-speech-recognition, 1.8K likes)
-- **Hugging Face trending datasets**: #1: [aimar00/OpenFrontier-10K](<https://huggingface.co/datasets/aimar00/OpenFrontier-10K>) (5.5K downloads)
+- **arXiv agent papers**: 30 new papers. Newest: [Democratizing AI Safety Training: A Framework for Federated Inference Guardrail Deployed on Language Models](<https://arxiv.org/abs/2612.47121v1>)
+- **Hugging Face daily papers**: Top: [GWM-Elysium-v1: Towards Agent-Driven World Models for Real-Time Omni Streaming Interaction](<https://huggingface.co/papers/2612.45408>) (152 upvotes)
+- **Hugging Face trending models**: #1: [TelegramMessenger/TinyASR](<https://huggingface.co/TelegramMessenger/TinyASR>) (automatic-speech-recognition, 3.0K likes)
+- **Hugging Face trending datasets**: #1: [aimar00/OpenFrontier-10K](<https://huggingface.co/datasets/aimar00/OpenFrontier-10K>) (6.1K downloads)
 - **LLM catalog and prices**: 491 models. Newest: MoonshotAI: Kimi K3.2 Flash (1.0M context, $0.3 in / $1.2 out per 1M tokens)
-- **New agent and MCP repos**: Top new repo: [context-dot-dev/blood-browser](<https://github.com/context-dot-dev/blood-browser>) (4.9K stars in under a week)
-- **Agent framework releases**: Latest: [LangChain langchain-core==1.9.8](<https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.8>) (today)
-- **AI SDK downloads (npm)**: Most downloaded: `@modelcontextprotocol/sdk` 15.3M, `@anthropic-ai/sdk` 12.7M, `openai` 9.5M
+- **New agent and MCP repos**: Top new repo: [context-dot-dev/blood-browser](<https://github.com/context-dot-dev/blood-browser>) (5.5K stars in under a week)
+- **Agent framework releases**: Latest: [LangChain langchain-core==1.9.8](<https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.8>) (1d ago)
+- **AI SDK downloads (npm)**: Most downloaded: `@modelcontextprotocol/sdk` 15.8M, `@anthropic-ai/sdk` 13.2M, `openai` 10.1M
 
 ### Data engineering
 
-- **Data tool releases**: Latest: [ClickHouse v26.8.80.15-lts](<https://github.com/ClickHouse/ClickHouse/releases/tag/v26.8.80.15-lts>) (today)
-- **Python package downloads**: Yesterday: `pandas` 24.1M, `mcp` 16.6M, `openai` 15.2M, `pyarrow` 12.5M
-- **Docker image pulls**: Most pulled since the last run: `library/postgres` (+25.7M)
-- **Data engineering articles**: Top: [80 million rows paused for an hour: my LangGraph agent was back in 6.6 s, a fresh sandbox needed 37 s](<https://dev.to/thomasmetz/80-million-rows-paused-for-an-hour-my-langgraph-agent-was-back-in-66-s-a-fresh-sandbox-needed-37-amj>) (1 reactions)
+- **Data tool releases**: Latest: [ClickHouse v26.8.81.5-lts](<https://github.com/ClickHouse/ClickHouse/releases/tag/v26.8.81.5-lts>) (today)
+- **Python package downloads**: Yesterday: `pandas` 23.9M, `mcp` 17.2M, `openai` 16.4M, `pyarrow` 13.2M
+- **Docker image pulls**: Most pulled since the last run: `library/postgres` (+31.6M)
+- **Data engineering articles**: Top: [Batch vs. Streaming: Which Fintech Metrics Need Real-Time Data?](<https://dev.to/ritikd/batch-vs-streaming-which-fintech-metrics-need-real-time-data-4a4g>) (1 reactions)
 
 ### Tech pulse
 
-- **Hacker News front page**: Top: [Unauthorized exfiltration from a testing environment](<https://news.ycombinator.com/item?id=51104011>) (1260 points)
-- **Platform status**: Degraded: [Confluent Cloud: Partial System Outage](<https://status.confluent.cloud>); [Cloudflare: Partially Degraded Service](<https://www.cloudflarestatus.com>)
-- **Known exploited vulnerabilities**: 11 added in the week to 2026-12-29. Newest: [CVE-2026-52728](<https://nvd.nist.gov/vuln/detail/CVE-2026-52728>) (pluginsGLPI GenericObject)
-- **Most-read Wikipedia articles**: Most read: [.xxx](<https://en.wikipedia.org/wiki/.xxx>) (422.6K), [Avengers: Doomsday](<https://en.wikipedia.org/wiki/Avengers%3A_Doomsday>) (378.8K), [King (2026 film)](<https://en.wikipedia.org/wiki/King_%282026_film%29>) (372.7K)
+- **Hacker News front page**: Top: [Ask HN: Is requiring Full Disk Access for a coding test normal now?](<https://news.ycombinator.com/item?id=51090202>) (1076 points)
+- **Platform status**: Degraded: [GitHub: Partially Degraded Service](<https://www.githubstatus.com>); [Confluent Cloud: Partial System Outage](<https://status.confluent.cloud>); [Cloudflare: Partially Degraded Service](<https://www.cloudflarestatus.com>)
+- **Known exploited vulnerabilities**: 15 added in the week to 2026-12-30. Newest: [CVE-2026-94182](<https://nvd.nist.gov/vuln/detail/CVE-2026-94182>) (PaperCut PaperCut NG/MF)
+- **Most-read Wikipedia articles**: Most read: [.xxx](<https://en.wikipedia.org/wiki/.xxx>) (433.8K), [Avengers: Doomsday](<https://en.wikipedia.org/wiki/Avengers%3A_Doomsday>) (332.4K), [National Payments Corporation of India](<https://en.wikipedia.org/wiki/National_Payments_Corporation_of_India>) (324.3K)
 
 ### World signals
 
-- **Weather in cloud-region cities**: Dallas 15°C / 0°C, overcast. Hottest: São Paulo (sa-east-1) 36°C. Coldest: Columbus, OH (us-east-2) -1°C
-- **Air quality in cloud-region cities**: Worst air: São Paulo (AQI 195). Cleanest: Ashburn, VA (AQI 28)
-- **Earthquakes**: 33 quakes of M2.5+ in 24h. Largest: [M5.3 48 km E of ‘Ohonua, Tonga](<https://earthquake.usgs.gov/earthquakes/eventpage/us7000u97g>)
-- **Natural hazards**: 6 open events: 5 sea and lake ice, 1 severe storms
-- **Exchange rates**: 1 USD = 0.9379 EUR, 0.7824 GBP, 93.58 INR, 162.8 JPY, 19.9 MXN (ECB, 2026-12-29)
+- **Weather in cloud-region cities**: Dallas 18°C / 5°C, overcast. Hottest: São Paulo (sa-east-1) 36°C. Coldest: Columbus, OH (us-east-2) -2°C
+- **Air quality in cloud-region cities**: Worst air: Mumbai (AQI 165). Cleanest: Boardman, OR (AQI 23)
+- **Earthquakes**: 68 quakes of M2.5+ in 24h. Largest: [M6 50 km WNW of San Antonio de los Cobres, Argentina](<https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9d2>)
+- **Natural hazards**: 5 open events: 5 sea and lake ice
+- **Exchange rates**: 1 USD = 0.9437 EUR, 0.7875 GBP, 93.68 INR, 162.5 JPY, 19.93 MXN (ECB, 2026-12-30)
 
 ## Sources
 
@@ -68,8 +68,8 @@ A GitHub Actions job runs it every morning. It fetches the feeds in parallel, re
 | [`wikipedia_top_pages`](data/wikipedia_top_pages) | Yesterday's 25 most-viewed English Wikipedia articles, from the Wikimedia pageviews API. [↗](<https://wikimedia.org/api/rest_v1/>) | 25 | ✅ ok |
 | [`cloud_region_weather`](data/cloud_region_weather) | Today's forecast for Dallas and the cities behind nine major AWS regions. [↗](<https://open-meteo.com/>) | 10 | ✅ ok |
 | [`air_quality`](data/air_quality) | Current US AQI, PM2.5, PM10 and ozone for the same cities. [↗](<https://open-meteo.com/en/docs/air-quality-api>) | 10 | ✅ ok |
-| [`earthquakes`](data/earthquakes) | Every magnitude 2.5+ earthquake in the past 24 hours, from the USGS feed. [↗](<https://earthquake.usgs.gov/earthquakes/feed/>) | 33 | ✅ ok |
-| [`natural_events`](data/natural_events) | Open wildfires, storms, volcanoes and other events NASA EONET tracked this week. [↗](<https://eonet.gsfc.nasa.gov/>) | 6 | ✅ ok |
+| [`earthquakes`](data/earthquakes) | Every magnitude 2.5+ earthquake in the past 24 hours, from the USGS feed. [↗](<https://earthquake.usgs.gov/earthquakes/feed/>) | 68 | ✅ ok |
+| [`natural_events`](data/natural_events) | Open wildfires, storms, volcanoes and other events NASA EONET tracked this week. [↗](<https://eonet.gsfc.nasa.gov/>) | 5 | ✅ ok |
 | [`fx_rates`](data/fx_rates) | European Central Bank reference rates against the US dollar. [↗](<https://frankfurter.dev/>) | 29 | ✅ ok |
 
 ## Pipeline health
@@ -78,6 +78,7 @@ Last 14 runs, newest first.
 
 | Date | Sources ok | Rows | Failed |
 | --- | ---: | ---: | --- |
+| 2026-12-30 | 21/21 | 950 | none |
 | 2026-12-29 | 21/21 | 916 | none |
 | 2026-12-28 | 21/21 | 920 | none |
 | 2026-12-27 | 21/21 | 926 | none |
@@ -91,7 +92,6 @@ Last 14 runs, newest first.
 | 2026-12-19 | 21/21 | 924 | none |
 | 2026-12-18 | 21/21 | 904 | none |
 | 2026-12-17 | 21/21 | 910 | none |
-| 2026-12-16 | 21/21 | 914 | none |
 
 ## How it works
 
