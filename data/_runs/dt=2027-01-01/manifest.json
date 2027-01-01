@@ -1,0 +1,174 @@
+{
+  "run_date": "2027-01-01",
+  "finished_at": "2027-01-01T20:53:56+00:00",
+  "results": [
+    {
+      "source": "arxiv_agent_papers",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.28,
+      "highlight": "30 new papers. Newest: [Silent Influence: How Minimal Inter-Agent Context Shapes LLM Behavior](<https://arxiv.org/abs/2612.51184v1>)",
+      "error": null
+    },
+    {
+      "source": "hf_daily_papers",
+      "status": "ok",
+      "rows": 50,
+      "seconds": 0.07,
+      "highlight": "Top: [WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations](<https://huggingface.co/papers/2612.47164>) (111 upvotes)",
+      "error": null
+    },
+    {
+      "source": "hf_trending_models",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.04,
+      "highlight": "#1: [TelegramMessenger/TinyASR](<https://huggingface.co/TelegramMessenger/TinyASR>) (automatic-speech-recognition, 4.1K likes)",
+      "error": null
+    },
+    {
+      "source": "hf_trending_datasets",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.04,
+      "highlight": "#1: [nvidia/simready-assets](<https://huggingface.co/datasets/nvidia/simready-assets>) (3.8M downloads)",
+      "error": null
+    },
+    {
+      "source": "llm_catalog",
+      "status": "ok",
+      "rows": 490,
+      "seconds": 0.06,
+      "highlight": "490 models, 1 new since the last run: River: River-1 Base",
+      "error": null
+    },
+    {
+      "source": "github_agent_repos",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 3.65,
+      "highlight": "Top new repo: [context-dot-dev/blood-browser](<https://github.com/context-dot-dev/blood-browser>) (6.3K stars in under a week)",
+      "error": null
+    },
+    {
+      "source": "ai_framework_releases",
+      "status": "ok",
+      "rows": 13,
+      "seconds": 2.8,
+      "highlight": "Latest: [LangChain langchain-core==1.9.8](<https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.8>) (3d ago)",
+      "error": null
+    },
+    {
+      "source": "ai_sdk_downloads",
+      "status": "ok",
+      "rows": 11,
+      "seconds": 1.56,
+      "highlight": "Most downloaded: `@modelcontextprotocol/sdk` 13.2M, `@anthropic-ai/sdk` 11.2M, `openai` 8.5M",
+      "error": null
+    },
+    {
+      "source": "data_tool_releases",
+      "status": "ok",
+      "rows": 13,
+      "seconds": 4.07,
+      "highlight": "Latest: [ClickHouse v26.8.83.3-lts](<https://github.com/ClickHouse/ClickHouse/releases/tag/v26.8.83.3-lts>) (today)",
+      "error": null
+    },
+    {
+      "source": "pypi_downloads",
+      "status": "ok",
+      "rows": 16,
+      "seconds": 18.8,
+      "highlight": "Yesterday: `pandas` 21.0M, `mcp` 15.3M, `openai` 15.1M, `pyarrow` 11.7M",
+      "error": null
+    },
+    {
+      "source": "docker_pulls",
+      "status": "ok",
+      "rows": 11,
+      "seconds": 0.78,
+      "highlight": "Most pulled since the last run: `library/postgres` (+21.8M)",
+      "error": null
+    },
+    {
+      "source": "devto_data_engineering",
+      "status": "ok",
+      "rows": 20,
+      "seconds": 0.1,
+      "highlight": "Top: [Your AI agent shouldn't read your whole dataset to answer \"what's in this file?\"](<https://dev.to/arunkatherashala/your-ai-agent-shouldnt-read-your-whole-dataset-to-answer-whats-in-this-file-4elb>) (5 reactions)",
+      "error": null
+    },
+    {
+      "source": "hackernews_front_page",
+      "status": "ok",
+      "rows": 30,
+      "seconds": 0.21,
+      "highlight": "Top: [River-1-Base: 2.66T-parameter open-weight model](<https://news.ycombinator.com/item?id=51136885>) (1049 points)",
+      "error": null
+    },
+    {
+      "source": "cloud_status",
+      "status": "ok",
+      "rows": 8,
+      "seconds": 1.29,
+      "highlight": "Degraded: [Confluent Cloud: Partial System Outage](<https://status.confluent.cloud>); [Cloudflare: Partially Degraded Service](<https://www.cloudflarestatus.com>)",
+      "error": null
+    },
+    {
+      "source": "cisa_kev",
+      "status": "ok",
+      "rows": 20,
+      "seconds": 0.15,
+      "highlight": "16 added in the week to 2026-12-31. Newest: [CVE-2026-160777](<https://nvd.nist.gov/vuln/detail/CVE-2026-160777>) (Halo Service Solutions HaloPSA)",
+      "error": null
+    },
+    {
+      "source": "wikipedia_top_pages",
+      "status": "ok",
+      "rows": 25,
+      "seconds": 0.27,
+      "highlight": "Most read: [.xxx](<https://en.wikipedia.org/wiki/.xxx>) (416.3K), [Avengers: Doomsday](<https://en.wikipedia.org/wiki/Avengers%3A_Doomsday>) (274.4K), [King (2026 film)](<https://en.wikipedia.org/wiki/King_%282026_film%29>) (220.7K)",
+      "error": null
+    },
+    {
+      "source": "cloud_region_weather",
+      "status": "ok",
+      "rows": 10,
+      "seconds": 0.13,
+      "highlight": "Dallas 24°C / 12°C, overcast. Hottest: Mumbai (ap-south-1) 35°C. Coldest: Ashburn, VA (us-east-1) -5°C",
+      "error": null
+    },
+    {
+      "source": "air_quality",
+      "status": "ok",
+      "rows": 10,
+      "seconds": 0.43,
+      "highlight": "Worst air: Mumbai (AQI 164). Cleanest: Dublin (AQI 24)",
+      "error": null
+    },
+    {
+      "source": "earthquakes",
+      "status": "ok",
+      "rows": 39,
+      "seconds": 0.13,
+      "highlight": "39 quakes of M2.5+ in 24h. Largest: [M5.2 117 km SSE of Pangai, Tonga](<https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9t0>)",
+      "error": null
+    },
+    {
+      "source": "natural_events",
+      "status": "empty",
+      "rows": 0,
+      "seconds": 2.94,
+      "highlight": "",
+      "error": null
+    },
+    {
+      "source": "fx_rates",
+      "status": "ok",
+      "rows": 29,
+      "seconds": 0.2,
+      "highlight": "1 USD = 0.9447 EUR, 0.787 GBP, 93.53 INR, 162.6 JPY, 20.03 MXN (ECB, 2026-12-31)",
+      "error": null
+    }
+  ]
+}

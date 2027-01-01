@@ -9,40 +9,40 @@ A small data pipeline that takes a daily snapshot of 21 public feeds: AI researc
 
 A GitHub Actions job runs it every morning. It fetches the feeds in parallel, retries what fails, writes one date-partitioned JSONL file per feed, records a run manifest, and rebuilds this README.
 
-**Last run:** 2026-12-31 20:35 UTC
+**Last run:** 2027-01-01 20:53 UTC
 
 ## Today's digest
 
 ### AI and agents
 
-- **arXiv agent papers**: 30 new papers. Newest: [GraphSim: A Library for GNN-based Rigid-Body Physics Prediction](<https://arxiv.org/abs/2612.49119v1>)
-- **Hugging Face daily papers**: Top: [WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations](<https://huggingface.co/papers/2612.47164>) (106 upvotes)
-- **Hugging Face trending models**: #1: [TelegramMessenger/TinyASR](<https://huggingface.co/TelegramMessenger/TinyASR>) (automatic-speech-recognition, 3.7K likes)
-- **Hugging Face trending datasets**: #1: [nvidia/simready-assets](<https://huggingface.co/datasets/nvidia/simready-assets>) (3.7M downloads)
-- **LLM catalog and prices**: 489 models, 1 new since the last run: Z.ai: GLM 5.4 (TEE)
-- **New agent and MCP repos**: Top new repo: [context-dot-dev/blood-browser](<https://github.com/context-dot-dev/blood-browser>) (5.9K stars in under a week)
-- **Agent framework releases**: Latest: [LangChain langchain-core==1.9.8](<https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.8>) (2d ago)
-- **AI SDK downloads (npm)**: Most downloaded: `@modelcontextprotocol/sdk` 15.4M, `@anthropic-ai/sdk` 13.0M, `openai` 10.0M
+- **arXiv agent papers**: 30 new papers. Newest: [Silent Influence: How Minimal Inter-Agent Context Shapes LLM Behavior](<https://arxiv.org/abs/2612.51184v1>)
+- **Hugging Face daily papers**: Top: [WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations](<https://huggingface.co/papers/2612.47164>) (111 upvotes)
+- **Hugging Face trending models**: #1: [TelegramMessenger/TinyASR](<https://huggingface.co/TelegramMessenger/TinyASR>) (automatic-speech-recognition, 4.1K likes)
+- **Hugging Face trending datasets**: #1: [nvidia/simready-assets](<https://huggingface.co/datasets/nvidia/simready-assets>) (3.8M downloads)
+- **LLM catalog and prices**: 490 models, 1 new since the last run: River: River-1 Base
+- **New agent and MCP repos**: Top new repo: [context-dot-dev/blood-browser](<https://github.com/context-dot-dev/blood-browser>) (6.3K stars in under a week)
+- **Agent framework releases**: Latest: [LangChain langchain-core==1.9.8](<https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.8>) (3d ago)
+- **AI SDK downloads (npm)**: Most downloaded: `@modelcontextprotocol/sdk` 13.2M, `@anthropic-ai/sdk` 11.2M, `openai` 8.5M
 
 ### Data engineering
 
-- **Data tool releases**: Latest: [ClickHouse v26.8.82.12-lts](<https://github.com/ClickHouse/ClickHouse/releases/tag/v26.8.82.12-lts>) (today)
-- **Python package downloads**: Yesterday: `pandas` 21.9M, `mcp` 15.5M, `openai` 15.1M, `pyarrow` 12.6M
-- **Docker image pulls**: Most pulled since the last run: `library/postgres` (+21.3M)
-- **Data engineering articles**: Top: [Find the AI agent queries that read your whole BigQuery table](<https://dev.to/ideamechanic/find-the-ai-agent-queries-that-read-your-whole-bigquery-table-be8>) (2 reactions)
+- **Data tool releases**: Latest: [ClickHouse v26.8.83.3-lts](<https://github.com/ClickHouse/ClickHouse/releases/tag/v26.8.83.3-lts>) (today)
+- **Python package downloads**: Yesterday: `pandas` 21.0M, `mcp` 15.3M, `openai` 15.1M, `pyarrow` 11.7M
+- **Docker image pulls**: Most pulled since the last run: `library/postgres` (+21.8M)
+- **Data engineering articles**: Top: [Your AI agent shouldn't read your whole dataset to answer "what's in this file?"](<https://dev.to/arunkatherashala/your-ai-agent-shouldnt-read-your-whole-dataset-to-answer-whats-in-this-file-4elb>) (5 reactions)
 
 ### Tech pulse
 
-- **Hacker News front page**: Top: [ChatGPT Desktop uploads local code with training and analytics off](<https://news.ycombinator.com/item?id=51133672>) (1106 points)
-- **Platform status**: Degraded: [Confluent Cloud: Partial System Outage](<https://status.confluent.cloud>); [Cloudflare: Partially Degraded Service](<https://www.cloudflarestatus.com>); [Anthropic: Partially Degraded Service](<https://status.anthropic.com>)
+- **Hacker News front page**: Top: [River-1-Base: 2.66T-parameter open-weight model](<https://news.ycombinator.com/item?id=51136885>) (1049 points)
+- **Platform status**: Degraded: [Confluent Cloud: Partial System Outage](<https://status.confluent.cloud>); [Cloudflare: Partially Degraded Service](<https://www.cloudflarestatus.com>)
 - **Known exploited vulnerabilities**: 16 added in the week to 2026-12-31. Newest: [CVE-2026-160777](<https://nvd.nist.gov/vuln/detail/CVE-2026-160777>) (Halo Service Solutions HaloPSA)
-- **Most-read Wikipedia articles**: Most read: [.xxx](<https://en.wikipedia.org/wiki/.xxx>) (729.4K), [Avengers: Doomsday](<https://en.wikipedia.org/wiki/Avengers%3A_Doomsday>) (314.0K), [King (2026 film)](<https://en.wikipedia.org/wiki/King_%282026_film%29>) (270.3K)
+- **Most-read Wikipedia articles**: Most read: [.xxx](<https://en.wikipedia.org/wiki/.xxx>) (416.3K), [Avengers: Doomsday](<https://en.wikipedia.org/wiki/Avengers%3A_Doomsday>) (274.4K), [King (2026 film)](<https://en.wikipedia.org/wiki/King_%282026_film%29>) (220.7K)
 
 ### World signals
 
-- **Weather in cloud-region cities**: Dallas 17°C / 7°C, fog. Hottest: São Paulo (sa-east-1) 38°C. Coldest: Columbus, OH (us-east-2) -5°C
-- **Air quality in cloud-region cities**: Worst air: São Paulo (AQI 168). Cleanest: Ashburn, VA (AQI 25)
-- **Earthquakes**: 63 quakes of M2.5+ in 24h. Largest: [M6 144 km S of Boyolangu, Indonesia](<https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9hv>)
+- **Weather in cloud-region cities**: Dallas 24°C / 12°C, overcast. Hottest: Mumbai (ap-south-1) 35°C. Coldest: Ashburn, VA (us-east-1) -5°C
+- **Air quality in cloud-region cities**: Worst air: Mumbai (AQI 164). Cleanest: Dublin (AQI 24)
+- **Earthquakes**: 39 quakes of M2.5+ in 24h. Largest: [M5.2 117 km SSE of Pangai, Tonga](<https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9t0>)
 - **Natural hazards**: _no data today_
 - **Exchange rates**: 1 USD = 0.9447 EUR, 0.787 GBP, 93.53 INR, 162.6 JPY, 20.03 MXN (ECB, 2026-12-31)
 
@@ -54,7 +54,7 @@ A GitHub Actions job runs it every morning. It fetches the feeds in parallel, re
 | [`hf_daily_papers`](data/hf_daily_papers) | Papers the Hugging Face community picked today, with upvotes and linked code. [↗](<https://huggingface.co/papers>) | 50 | ✅ ok |
 | [`hf_trending_models`](data/hf_trending_models) | The 30 models trending on the Hugging Face Hub. [↗](<https://huggingface.co/models?sort=trending>) | 30 | ✅ ok |
 | [`hf_trending_datasets`](data/hf_trending_datasets) | The 30 datasets trending on the Hugging Face Hub. [↗](<https://huggingface.co/datasets?sort=trending>) | 30 | ✅ ok |
-| [`llm_catalog`](data/llm_catalog) | Every model on OpenRouter with context window and price per million tokens; flags new models. [↗](<https://openrouter.ai/models>) | 489 | ✅ ok |
+| [`llm_catalog`](data/llm_catalog) | Every model on OpenRouter with context window and price per million tokens; flags new models. [↗](<https://openrouter.ai/models>) | 490 | ✅ ok |
 | [`github_agent_repos`](data/github_agent_repos) | Repos created this week under agent and MCP topics on GitHub, ranked by stars. [↗](<https://github.com/topics/ai-agents>) | 30 | ✅ ok |
 | [`ai_framework_releases`](data/ai_framework_releases) | Latest release of the main agent, LLM-serving and model frameworks. [↗](<https://github.com/>) | 13 | ✅ ok |
 | [`ai_sdk_downloads`](data/ai_sdk_downloads) | Yesterday's npm downloads for the main LLM and agent SDKs. [↗](<https://www.npmjs.com/>) | 11 | ✅ ok |
@@ -68,7 +68,7 @@ A GitHub Actions job runs it every morning. It fetches the feeds in parallel, re
 | [`wikipedia_top_pages`](data/wikipedia_top_pages) | Yesterday's 25 most-viewed English Wikipedia articles, from the Wikimedia pageviews API. [↗](<https://wikimedia.org/api/rest_v1/>) | 25 | ✅ ok |
 | [`cloud_region_weather`](data/cloud_region_weather) | Today's forecast for Dallas and the cities behind nine major AWS regions. [↗](<https://open-meteo.com/>) | 10 | ✅ ok |
 | [`air_quality`](data/air_quality) | Current US AQI, PM2.5, PM10 and ozone for the same cities. [↗](<https://open-meteo.com/en/docs/air-quality-api>) | 10 | ✅ ok |
-| [`earthquakes`](data/earthquakes) | Every magnitude 2.5+ earthquake in the past 24 hours, from the USGS feed. [↗](<https://earthquake.usgs.gov/earthquakes/feed/>) | 63 | ✅ ok |
+| [`earthquakes`](data/earthquakes) | Every magnitude 2.5+ earthquake in the past 24 hours, from the USGS feed. [↗](<https://earthquake.usgs.gov/earthquakes/feed/>) | 39 | ✅ ok |
 | [`natural_events`](data/natural_events) | Open wildfires, storms, volcanoes and other events NASA EONET tracked this week. [↗](<https://eonet.gsfc.nasa.gov/>) | 0 | ⚪ no rows |
 | [`fx_rates`](data/fx_rates) | European Central Bank reference rates against the US dollar. [↗](<https://frankfurter.dev/>) | 29 | ✅ ok |
 
@@ -78,6 +78,7 @@ Last 14 runs, newest first.
 
 | Date | Sources ok | Rows | Failed |
 | --- | ---: | ---: | --- |
+| 2027-01-01 | 20/21 | 915 | none |
 | 2026-12-31 | 20/21 | 938 | none |
 | 2026-12-30 | 21/21 | 950 | none |
 | 2026-12-29 | 21/21 | 916 | none |
@@ -91,7 +92,6 @@ Last 14 runs, newest first.
 | 2026-12-21 | 21/21 | 917 | none |
 | 2026-12-20 | 21/21 | 915 | none |
 | 2026-12-19 | 21/21 | 924 | none |
-| 2026-12-18 | 21/21 | 904 | none |
 
 ## How it works
 
